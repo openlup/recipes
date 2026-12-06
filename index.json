@@ -3,6 +3,55 @@
   "platformVersion": "1.7.0",
   "recipes": [
     {
+      "id": "accounting/netsuite",
+      "domain": "accounting",
+      "providerKind": "netsuite",
+      "displayName": "Oracle NetSuite (REST Web Services + SuiteQL)",
+      "summary": "Zero-SDK Oracle NetSuite REST Web Services and SuiteQL accounting export recipe with OAuth2 M2M JWT client assertions (RS256/PS256), strict accountId pinning, exact BigInt minor-unit conversion, and externalId idempotency.",
+      "providerApiVersion": "REST Web Services v1 + SuiteQL",
+      "status": "verified",
+      "regions": [
+        "US",
+        "global"
+      ],
+      "capabilityTags": [
+        "erp",
+        "oauth2-m2m-jwt",
+        "suiteql",
+        "invoice-export",
+        "credit-notes"
+      ],
+      "contractImports": [
+        "@openlup/platform/accounting",
+        "@openlup/platform/accounting/contracts",
+        "@openlup/platform/adapter-kit"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "none",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/accounting-exporter.ts",
+      "credentialKeys": [
+        "NETSUITE_ACCOUNT_ID",
+        "NETSUITE_CONSUMER_KEY",
+        "NETSUITE_CERTIFICATE_ID",
+        "NETSUITE_PRIVATE_KEY_PEM",
+        "NETSUITE_SUBSIDIARY_ID"
+      ],
+      "openlupPlatformRange": "^1.7.0",
+      "testedAgainstPlatformVersion": "1.7.0",
+      "manifestPath": "accounting/netsuite/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:c7095475c6439a991016854bd4e5b73d2e4501ab041441094ede4c2a4d4d84cb",
+        "recipe.json": "sha256:b376fd9738745e9d59646b5bd10eced31bb8f3112f23a073c8cf1da527d0e98d",
+        "server/adapter.ts": "sha256:e29196de01472b7ba0c9f18abd51f6d2451fcb5e7f8b2b61325fcaf7b3c76092",
+        "server/client-contract.ts": "sha256:6e347ab0d6772726a28f91a2e28c927dc92cb437c6649985c96271223d39204c",
+        "server/index.ts": "sha256:6f35edcf060f74ecfdfcddc46aacd73357c851e0ce19af1ea8036cce5f465e56",
+        "tests/conformance.test.ts": "sha256:32acf3771a94273b3fd09ee0730318bba155cd7102f9df3274c9c453e8f8ec0a",
+        "tests/fixtures.ts": "sha256:f86276095fe30c6f0c16490e6d67ece90501991d954c998703509b71ec2a2715",
+        "tests/mount-proof.test.ts": "sha256:a249419b4b3c95adced35741b9a72b0a4f3947f2d968b85b885a3664fd486428"
+      }
+    },
+    {
       "id": "accounting/quickbooks-online",
       "domain": "accounting",
       "providerKind": "quickbooks_online",
@@ -54,6 +103,57 @@
       }
     },
     {
+      "id": "accounting/sage-intacct",
+      "domain": "accounting",
+      "providerKind": "sage_intacct",
+      "displayName": "Sage Intacct (Modern REST API v1)",
+      "summary": "Zero-SDK Sage Intacct Modern REST API v1 accounting export recipe with OAuth2 refresh-token auth, multi-entity X-IA-API-Param-Entity header scoping, AR invoice/adjustment and GL journal export, and Core Query idempotent readback.",
+      "providerApiVersion": "REST API v1",
+      "status": "verified",
+      "regions": [
+        "US",
+        "CA",
+        "GB",
+        "AU"
+      ],
+      "capabilityTags": [
+        "erp",
+        "oauth2",
+        "multi-entity",
+        "invoice-export",
+        "credit-notes"
+      ],
+      "contractImports": [
+        "@openlup/platform/accounting",
+        "@openlup/platform/accounting/contracts",
+        "@openlup/platform/adapter-kit"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "none",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/accounting-exporter.ts",
+      "credentialKeys": [
+        "SAGE_INTACCT_CLIENT_ID",
+        "SAGE_INTACCT_CLIENT_SECRET",
+        "SAGE_INTACCT_REFRESH_TOKEN",
+        "SAGE_INTACCT_ENTITY_ID",
+        "SAGE_INTACCT_JOURNAL_SYMBOL"
+      ],
+      "openlupPlatformRange": "^1.7.0",
+      "testedAgainstPlatformVersion": "1.7.0",
+      "manifestPath": "accounting/sage-intacct/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:ad5f9562e82f658fbdf039dc422230724b2722eefcf3678fd249bd08211f1e84",
+        "recipe.json": "sha256:60e62995259bd22887ec34567afd86d2ee81dda02a6e25556b6886b34dba99c6",
+        "server/adapter.ts": "sha256:d3f0607754ba1b7ee53cf61021cde24991fe6b7df42b4f36bab61929837b4b20",
+        "server/client-contract.ts": "sha256:614e941ec18acb673b10da9932142d55be31b62384606d364c75aedd35368a39",
+        "server/index.ts": "sha256:40bffa1eb779aed1d08701f2b4ca0f2737dc7b4402b1ce8331d43260ce3c1dc9",
+        "tests/conformance.test.ts": "sha256:19a776acbcbe853e1a6128612f2424e07623980d94fe84d4e2ebe5b7c23ccd59",
+        "tests/fixtures.ts": "sha256:994f21fc268d6685eeb2d3f6abcbec00b161ccafec116e9a27e94ca83056479d",
+        "tests/mount-proof.test.ts": "sha256:ec0eb60c3926aa3a8a2787d3d57fa585419a2abd91daa4764361f628516d60f9"
+      }
+    },
+    {
       "id": "accounting/xero",
       "domain": "accounting",
       "providerKind": "xero",
@@ -102,6 +202,58 @@
         "tests/conformance.test.ts": "sha256:8e8198a5e37c8cd1b1db1d8c8165250945a36cce74a59f733679ea26125847b4",
         "tests/fixtures.ts": "sha256:5543118cbc6cafa70f9f4e6cf00793f0aebaa76bf812d3879b7a81a2267dd827",
         "tests/mount-proof.test.ts": "sha256:7335401233e5a4b51da6685656f94b822364c66ceef98ed31aed7f98b8f051f8"
+      }
+    },
+    {
+      "id": "accounting/zoho-books",
+      "domain": "accounting",
+      "providerKind": "zoho_books",
+      "displayName": "Zoho Books (REST API v3)",
+      "summary": "Zero-SDK Zoho Books REST API v3 accounting export recipe with configurable multi-region OAuth2 refresh-token auth, strict numeric organization_id query scoping, invoice/credit-note/journal export, and reference_number idempotent readback.",
+      "providerApiVersion": "REST API v3",
+      "status": "verified",
+      "regions": [
+        "US",
+        "EU",
+        "GB",
+        "IN",
+        "AU",
+        "global"
+      ],
+      "capabilityTags": [
+        "smb-accounting",
+        "oauth2",
+        "invoice-export",
+        "credit-notes"
+      ],
+      "contractImports": [
+        "@openlup/platform/accounting",
+        "@openlup/platform/accounting/contracts",
+        "@openlup/platform/adapter-kit"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "none",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/accounting-exporter.ts",
+      "credentialKeys": [
+        "ZOHO_BOOKS_ORGANIZATION_ID",
+        "ZOHO_BOOKS_CLIENT_ID",
+        "ZOHO_BOOKS_CLIENT_SECRET",
+        "ZOHO_BOOKS_REFRESH_TOKEN",
+        "ZOHO_BOOKS_DATA_CENTER"
+      ],
+      "openlupPlatformRange": "^1.7.0",
+      "testedAgainstPlatformVersion": "1.7.0",
+      "manifestPath": "accounting/zoho-books/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:78a8c425265faf722ae3f1e01f1301d474ce8d11ad70050e2f1ed89de2452d46",
+        "recipe.json": "sha256:6d429f39f83c7738f06f8ac69b803663d041b7ca4f438090b554716c2a59ef0a",
+        "server/adapter.ts": "sha256:46926b51209da48eb338d4c474f514e21a4b69e9e5e59aef4ec6797c40b127c6",
+        "server/client-contract.ts": "sha256:24add7b586dd00d10f12be731ae94dc09cea820ded166e0d87d2853b423e0ccd",
+        "server/index.ts": "sha256:5ae717d9959a126b10dba8b95e17dc4ed37d533fe08149980e9789938d76c9a4",
+        "tests/conformance.test.ts": "sha256:997733f9030c39fb6fdc23f45312b3ae77cab19b70067c5388554d07f9327e4e",
+        "tests/fixtures.ts": "sha256:939687e734d11b997d59383977277833246776ad806e50721efe0467bcededac",
+        "tests/mount-proof.test.ts": "sha256:4bdb01b1c858b55424e1e12ca6a1cb828b874480dbfeea3afd90c18551f69af6"
       }
     },
     {

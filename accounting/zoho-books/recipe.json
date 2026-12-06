@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "id": "accounting/zoho-books",
+  "domain": "accounting",
+  "providerKind": "zoho_books",
+  "displayName": "Zoho Books (REST API v3)",
+  "summary": "Zero-SDK Zoho Books REST API v3 accounting export recipe with configurable multi-region OAuth2 refresh-token auth, strict numeric organization_id query scoping, invoice/credit-note/journal export, and reference_number idempotent readback.",
+  "providerApiVersion": "REST API v3",
+  "regions": [
+    "US",
+    "EU",
+    "GB",
+    "IN",
+    "AU",
+    "global"
+  ],
+  "capabilityTags": [
+    "smb-accounting",
+    "oauth2",
+    "invoice-export",
+    "credit-notes"
+  ],
+  "status": "verified",
+  "openlupPlatformRange": "^1.7.0",
+  "testedAgainstPlatformVersion": "1.7.0",
+  "contractImports": [
+    "@openlup/platform/accounting",
+    "@openlup/platform/accounting/contracts",
+    "@openlup/platform/adapter-kit"
+  ],
+  "conformanceRunner": {
+    "importPath": "@openlup/platform/accounting/testing",
+    "exportName": "runAccountingAdapterConformance",
+    "mode": "full"
+  },
+  "sdkPolicy": "zero-dep-fetch",
+  "egressOrigins": [
+    "https://www.zohoapis.com",
+    "https://accounts.zoho.com",
+    "https://www.zohoapis.eu",
+    "https://accounts.zoho.eu",
+    "https://www.zohoapis.uk",
+    "https://accounts.zoho.uk",
+    "https://www.zohoapis.in",
+    "https://accounts.zoho.in",
+    "https://www.zohoapis.com.au",
+    "https://accounts.zoho.com.au"
+  ],
+  "webhookAuth": "none",
+  "browserSurface": {
+    "kind": "none"
+  },
+  "supportedCurrenciesPolicy": "host-configured",
+  "staticCapabilities": {
+    "contractVersion": "accounting.ledger_export.v1",
+    "providerKind": "zoho_books",
+    "supportedEntryKinds": [
+      "adjustment",
+      "fee",
+      "payout",
+      "refund",
+      "sale",
+      "tax_liability"
+    ],
+    "supportedCurrencies": [],
+    "supportsReadback": true,
+    "supportsIdempotencyKey": true,
+    "requiresCredentials": true
+  },
+  "wiring": {
+    "factoryExport": "createZohoBooksAdapter",
+    "configTypeExport": "CreateZohoBooksAdapterOptions",
+    "starterSeam": "owned/accounting-exporter.ts",
+    "starterMountSymbol": "createOwnedAccountingExporter"
+  },
+  "credentials": [
+    {
+      "configKey": "organizationId",
+      "envSuggestion": "ZOHO_BOOKS_ORGANIZATION_ID",
+      "secret": false,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "clientId",
+      "envSuggestion": "ZOHO_BOOKS_CLIENT_ID",
+      "secret": false,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "clientSecret",
+      "envSuggestion": "ZOHO_BOOKS_CLIENT_SECRET",
+      "secret": true,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "refreshToken",
+      "envSuggestion": "ZOHO_BOOKS_REFRESH_TOKEN",
+      "secret": true,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "dataCenter",
+      "envSuggestion": "ZOHO_BOOKS_DATA_CENTER",
+      "secret": false,
+      "required": false,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    }
+  ],
+  "liveQualification": {
+    "status": "offline-protocol-only",
+    "checklist": "LIVE_QUALIFICATION.md"
+  },
+  "files": {
+    "serverEntry": "server/index.ts",
+    "clientContract": "server/client-contract.ts",
+    "conformanceTest": "tests/conformance.test.ts",
+    "mountProofTest": "tests/mount-proof.test.ts",
+    "liveQualificationDoc": "LIVE_QUALIFICATION.md",
+    "allFiles": [
+      "LIVE_QUALIFICATION.md",
+      "recipe.json",
+      "server/adapter.ts",
+      "server/client-contract.ts",
+      "server/index.ts",
+      "tests/conformance.test.ts",
+      "tests/fixtures.ts",
+      "tests/mount-proof.test.ts"
+    ]
+  },
+  "proofCommands": {
+    "conformance": "npx vitest run recipes/accounting/zoho-books/tests/conformance.test.ts",
+    "mountProof": "npx vitest run recipes/accounting/zoho-books/tests/mount-proof.test.ts"
+  }
+}
