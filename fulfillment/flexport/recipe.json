@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "id": "fulfillment/flexport",
+  "domain": "fulfillment",
+  "providerKind": "flexport",
+  "displayName": "Flexport Logistics 3PL (REST + OAuth2)",
+  "summary": "Zero-SDK Flexport Logistics (formerly Deliverr) 3PL recipe with OAuth2 client-credentials token management, REST order dispatch/cancel/readback, reconciliation paging, and US state subdivision forwarding.",
+  "providerApiVersion": "Logistics REST v1",
+  "regions": [
+    "US",
+    "CA",
+    "global"
+  ],
+  "capabilityTags": [
+    "warehouse-3pl",
+    "rest",
+    "oauth2",
+    "us-state-subdivision"
+  ],
+  "status": "verified",
+  "openlupPlatformRange": "^1.7.0",
+  "testedAgainstPlatformVersion": "1.7.0",
+  "contractImports": [
+    "@openlup/platform/adapter-kit",
+    "@openlup/platform/fulfillment",
+    "@openlup/platform/fulfillment/contracts",
+    "@openlup/platform/fulfillment/testing"
+  ],
+  "conformanceRunner": {
+    "importPath": "@openlup/platform/fulfillment/testing",
+    "exportName": "runFulfillmentAdapterConformance",
+    "mode": "full"
+  },
+  "sdkPolicy": "zero-dep-fetch",
+  "egressOrigins": [
+    "https://api.flexport.com",
+    "https://sandbox.flexport.com"
+  ],
+  "webhookAuth": "none",
+  "browserSurface": {
+    "kind": "none"
+  },
+  "supportedCurrenciesPolicy": "not-applicable",
+  "staticCapabilities": {
+    "providerRef": "flexport",
+    "role": "warehouse",
+    "operations": {
+      "dispatch": {
+        "supported": true
+      },
+      "readback": {
+        "supported": true
+      },
+      "exactAbsence": {
+        "supported": false,
+        "reason": "not_exposed"
+      },
+      "verifyObservation": {
+        "supported": false,
+        "reason": "not_exposed"
+      },
+      "syncStock": {
+        "supported": false,
+        "reason": "not_exposed"
+      },
+      "syncProducts": {
+        "supported": false,
+        "reason": "not_exposed"
+      },
+      "labelCreate": {
+        "supported": false,
+        "reason": "not_exposed"
+      },
+      "labelRead": {
+        "supported": false,
+        "reason": "not_exposed"
+      },
+      "labelVoid": {
+        "supported": false,
+        "reason": "not_exposed"
+      },
+      "cancel": {
+        "supported": false,
+        "reason": "not_exposed"
+      },
+      "pickupPoint": {
+        "supported": false,
+        "reason": "not_exposed"
+      },
+      "courierPickup": {
+        "supported": false,
+        "reason": "not_exposed"
+      }
+    },
+    "authentication": "none",
+    "freshness": "not_available",
+    "defaultOff": true,
+    "selected": false,
+    "readiness": {
+      "ready": false,
+      "refusal": {
+        "reason": "not_ready",
+        "phase": "selection",
+        "retryable": false
+      }
+    },
+    "ownsDeliveredNotification": false,
+    "stockAuthority": "local_atp",
+    "inventory": {
+      "reservationOwner": "local",
+      "consumption": "finished_picking"
+    },
+    "stockMovements": false,
+    "independentSplits": false,
+    "transportSelection": "provider",
+    "labelReadOwner": "none",
+    "actionPolicy": {
+      "providerSpecificAdminActions": false,
+      "genericAdminActions": true,
+      "mutationSurface": "provider_adapter"
+    }
+  },
+  "wiring": {
+    "factoryExport": "createFlexportFulfillmentAdapter",
+    "configTypeExport": "CreateFlexportFulfillmentAdapterOptions",
+    "starterSeam": "owned/fulfillment-adapter.ts",
+    "starterMountSymbol": "createOwnedFulfillmentRegistry"
+  },
+  "credentials": [
+    {
+      "configKey": "clientId",
+      "envSuggestion": "FLEXPORT_CLIENT_ID",
+      "secret": false,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "clientSecret",
+      "envSuggestion": "FLEXPORT_CLIENT_SECRET",
+      "secret": true,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    }
+  ],
+  "liveQualification": {
+    "status": "offline-protocol-only",
+    "checklist": "LIVE_QUALIFICATION.md"
+  },
+  "files": {
+    "serverEntry": "server/index.ts",
+    "clientContract": "server/client-contract.ts",
+    "conformanceTest": "tests/conformance.test.ts",
+    "mountProofTest": "tests/mount-proof.test.ts",
+    "liveQualificationDoc": "LIVE_QUALIFICATION.md",
+    "allFiles": [
+      "LIVE_QUALIFICATION.md",
+      "recipe.json",
+      "server/adapter.ts",
+      "server/client-contract.ts",
+      "server/index.ts",
+      "tests/conformance.test.ts",
+      "tests/fixtures.ts",
+      "tests/mount-proof.test.ts"
+    ]
+  },
+  "proofCommands": {
+    "conformance": "npx vitest run fulfillment/flexport/tests/conformance.test.ts",
+    "mountProof": "npx vitest run fulfillment/flexport/tests/mount-proof.test.ts"
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "id": "fulfillment/shiphero",
+  "domain": "fulfillment",
+  "providerKind": "shiphero",
+  "displayName": "ShipHero WMS / 3PL (GraphQL API)",
+  "summary": "Zero-SDK ShipHero WMS/3PL recipe using GraphQL mutations/queries, base64 x-shiphero-hmac-sha256 webhook verification, order cancellation, reconciliation paging, and US state subdivision forwarding.",
+  "providerApiVersion": "GraphQL v1 (public-api.shiphero.com/graphql)",
+  "regions": [
+    "US",
+    "CA",
+    "global"
+  ],
+  "capabilityTags": [
+    "warehouse-3pl",
+    "wms",
+    "graphql",
+    "webhooks",
+    "us-state-subdivision"
+  ],
+  "status": "verified",
+  "openlupPlatformRange": "^1.7.0",
+  "testedAgainstPlatformVersion": "1.7.0",
+  "contractImports": [
+    "@openlup/platform/adapter-kit",
+    "@openlup/platform/fulfillment",
+    "@openlup/platform/fulfillment/contracts",
+    "@openlup/platform/fulfillment/testing"
+  ],
+  "conformanceRunner": {
+    "importPath": "@openlup/platform/fulfillment/testing",
+    "exportName": "runFulfillmentAdapterConformance",
+    "mode": "full"
+  },
+  "sdkPolicy": "zero-dep-fetch",
+  "egressOrigins": [
+    "https://public-api.shiphero.com"
+  ],
+  "webhookAuth": "hmac-sha256-raw",
+  "browserSurface": {
+    "kind": "none"
+  },
+  "supportedCurrenciesPolicy": "not-applicable",
+  "staticCapabilities": {
+    "providerRef": "shiphero",
+    "role": "warehouse",
+    "operations": {
+      "dispatch": {
+        "supported": true
+      },
+      "readback": {
+        "supported": true
+      },
+      "exactAbsence": {
+        "supported": false,
+        "reason": "not_exposed"
+      },
+      "verifyObservation": {
+        "supported": true
+      },
+      "syncStock": {
+        "supported": false,
+        "reason": "not_exposed"
+      },
+      "syncProducts": {
+        "supported": false,
+        "reason": "not_exposed"
+      },
+      "labelCreate": {
+        "supported": false,
+        "reason": "not_exposed"
+      },
+      "labelRead": {
+        "supported": false,
+        "reason": "not_exposed"
+      },
+      "labelVoid": {
+        "supported": false,
+        "reason": "not_exposed"
+      },
+      "cancel": {
+        "supported": false,
+        "reason": "not_exposed"
+      },
+      "pickupPoint": {
+        "supported": false,
+        "reason": "not_exposed"
+      },
+      "courierPickup": {
+        "supported": false,
+        "reason": "not_exposed"
+      }
+    },
+    "authentication": "token",
+    "freshness": "not_available",
+    "defaultOff": true,
+    "selected": false,
+    "readiness": {
+      "ready": false,
+      "refusal": {
+        "reason": "not_ready",
+        "phase": "selection",
+        "retryable": false
+      }
+    },
+    "ownsDeliveredNotification": false,
+    "stockAuthority": "local_atp",
+    "inventory": {
+      "reservationOwner": "local",
+      "consumption": "finished_picking"
+    },
+    "stockMovements": false,
+    "independentSplits": false,
+    "transportSelection": "provider",
+    "labelReadOwner": "none",
+    "actionPolicy": {
+      "providerSpecificAdminActions": false,
+      "genericAdminActions": true,
+      "mutationSurface": "provider_adapter"
+    }
+  },
+  "wiring": {
+    "factoryExport": "createShipHeroFulfillmentAdapter",
+    "configTypeExport": "CreateShipHeroFulfillmentAdapterOptions",
+    "webhookVerifierExport": "createShipHeroWebhookVerifier",
+    "starterSeam": "owned/fulfillment-adapter.ts",
+    "starterMountSymbol": "createOwnedFulfillmentRegistry",
+    "webhookRoute": {
+      "method": "POST",
+      "suggestedPath": "/api/bff/fulfillment/webhooks/shiphero",
+      "ackStatus": 200
+    }
+  },
+  "credentials": [
+    {
+      "configKey": "token",
+      "envSuggestion": "SHIPHERO_API_TOKEN",
+      "secret": true,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "webhookSigningSecrets",
+      "envSuggestion": "SHIPHERO_WEBHOOK_SECRET",
+      "secret": true,
+      "required": true,
+      "target": "webhook",
+      "modes": [
+        "test",
+        "live"
+      ]
+    }
+  ],
+  "liveQualification": {
+    "status": "offline-protocol-only",
+    "checklist": "LIVE_QUALIFICATION.md"
+  },
+  "files": {
+    "serverEntry": "server/index.ts",
+    "clientContract": "server/client-contract.ts",
+    "conformanceTest": "tests/conformance.test.ts",
+    "mountProofTest": "tests/mount-proof.test.ts",
+    "liveQualificationDoc": "LIVE_QUALIFICATION.md",
+    "allFiles": [
+      "LIVE_QUALIFICATION.md",
+      "recipe.json",
+      "server/adapter.ts",
+      "server/client-contract.ts",
+      "server/index.ts",
+      "server/webhook.ts",
+      "tests/conformance.test.ts",
+      "tests/fixtures.ts",
+      "tests/mount-proof.test.ts"
+    ]
+  },
+  "proofCommands": {
+    "conformance": "npx vitest run fulfillment/shiphero/tests/conformance.test.ts",
+    "mountProof": "npx vitest run fulfillment/shiphero/tests/mount-proof.test.ts"
+  }
+}
