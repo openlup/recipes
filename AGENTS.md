@@ -1,6 +1,6 @@
 # OpenLup Provider Recipes — Agent & Author Guide
 
-Status: self-contained orientation guide (promoted to `AGENTS.md` at repository root when `recipes/` splits via `git subtree split --prefix=recipes` into standalone `openlup/recipes`).
+Status: standalone orientation and author guide for `openlup/recipes`.
 
 Provider Recipes are small, zero-SDK (or structurally injected), source-owned adapters that implement OpenLup's neutral Tier 1 domain ports and run directly inside an adopter's store (`owned/adapters/<domain>/<provider>`).
 
@@ -36,15 +36,15 @@ Provider Recipes are small, zero-SDK (or structurally injected), source-owned ad
 npx --no -- openlup recipe scaffold --domain <domain> --provider <provider>
 
 # 2. Strict TypeScript check
-npx --no -- tsc -p recipes/tsconfig.json --noEmit
+npm run typecheck
 
 # 3. Offline Stages 1–3 tests
-npx vitest run recipes/<domain>/<provider>/tests/
+npx vitest run <domain>/<provider>/tests/
 
 # 4. Deterministic index & SHA-256 digest verification
-node --experimental-strip-types recipes/scripts/generate-index.ts --check
+npm run index:check
 
 # 5. Static isolation guardrails
-npx --no -- ast-grep scan --error=no-suppress-all --error=unused-suppression
-npx --no -- eslint recipes/<domain>/<provider>/
+npm run ast-grep
+npm run lint
 ```

@@ -1,0 +1,69 @@
+name: PR Recipe Verify
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Static ast-grep isolation rules
+        run: npm run ast-grep
+
+      - name: ESLint import boundary checks
+        run: npm run lint
+
+      - name: Validate recipe manifests
+        run: |
+          node --experimental-strip-types -e '
+            import { buildRecipeIndex } from "./scripts/generate-index.ts";
+            const res = buildRecipeIndex(process.cwd());
+            if (res.issues.length > 0 || !res.document) {
+              console.error(JSON.stringify(res.issues, null, 2));
+              process.exit(1);
+            }
+            console.log(`Validated ${res.document.recipes.length} recipe manifests.`);
+          '
+
+      - name: Run affected Vitest suites
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          CHANGED_FILES=$(git diff --name-only "origin/${BASE_REF}...HEAD")
+          echo "Changed files:"
+          echo "$CHANGED_FILES"
+
+          if echo "$CHANGED_FILES" | grep -qE '^(scripts/|schema/|package\.json|package-lock\.json|tsconfig\.json|vitest\.config\.ts|eslint\.config\.mjs|sgconfig\.yml)'; then
+            echo "Core tooling or config changed — running full test suite."
+            npm test
+          else
+            RECIPE_DIRS=$(echo "$CHANGED_FILES" | awk -F/ 'NF>=3 {print $1"/"$2}' | sort -u | while read -r d; do [ -f "$d/recipe.json" ] && echo "$d"; done | tr '\n' ' ')
+            if [ -n "$RECIPE_DIRS" ]; then
+              echo "Running tests for changed recipes: $RECIPE_DIRS"
+              npx vitest run $RECIPE_DIRS scripts/tests/generate-index.test.ts
+            else
+              echo "No recipe directories changed — running catalog script tests."
+              npx vitest run scripts/tests/generate-index.test.ts
+            fi
+          fi

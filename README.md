@@ -1,7 +1,7 @@
 # OpenLup Provider Recipes Catalog
 
-Status: active incubation catalog (strictly repo-splittable per the [provider recipe contract](https://github.com/openlup/openlup/blob/main/docs/platform/ARCHITECTURE_AND_EXTENSIONS.md#provider-recipe-contract)).  
-Reader guide: [Install or scaffold a provider recipe](https://github.com/openlup/openlup/blob/main/packages/core/docs/guide/how-to/extend/provider-recipes.md) · Author guide: [AGENTS.template.md](AGENTS.template.md).
+Status: standalone official OpenLup Provider Recipes catalog (strictly repo-splittable per the [provider recipe contract](https://github.com/openlup/openlup/blob/main/docs/platform/ARCHITECTURE_AND_EXTENSIONS.md#provider-recipe-contract)).  
+Reader guide: [Install or scaffold a provider recipe](https://github.com/openlup/openlup/blob/main/packages/core/docs/guide/how-to/extend/provider-recipes.md) · Author guide: [AGENTS.md](AGENTS.md) · Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Provider Recipes are lightweight, code-owned, zero-SDK (or structurally injected) integrations that implement OpenLup's neutral Tier 1 domain ports and run directly inside a merchant's store repository — with **0% app tax**, **zero third-party hosting**, and **full offline conformance + real-flow mount proofs**.
 
@@ -41,18 +41,21 @@ npx --no -- openlup recipe verify owned/adapters/payments/adyen --json
 ## Verify Recipes Locally (<1s)
 
 ```bash
-# 1. Strict TypeScript check (standalone, repo-splittable)
-npx --no -- tsc -p recipes/tsconfig.json --noEmit
+# 1. Strict TypeScript check
+npm run typecheck
 
 # 2. Offline Stages 1–3 tests (conformance + canaries + negative controls + mount proof across all 15 recipes + index generator)
-npx vitest run recipes/
+npm test
 
 # 3. Deterministic index & manifest verification
-node --experimental-strip-types recipes/scripts/generate-index.ts --check   # drop --check to regenerate recipes/index.json from manifests
+npm run index:check   # or `npm run index:sync` to regenerate index.json from manifests
 
 # 4. Static recipe-contract guardrails (zero ambient env reads, zero ambient fetch, import isolation)
-npx --no -- ast-grep scan --error=no-suppress-all --error=unused-suppression
-npx --no -- eslint recipes/
+npm run ast-grep
+npm run lint
+
+# Or run the full verification suite in one command:
+npm run verify
 ```
 
 ## Available Recipes

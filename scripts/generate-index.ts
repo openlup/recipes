@@ -60,7 +60,7 @@ export interface SyncRecipeIndexResult {
   readonly document?: RecipeIndexDocument;
 }
 
-const IGNORED_TOP_LEVEL_DIRS = new Set(["schema", "scripts", "node_modules"]);
+const IGNORED_TOP_LEVEL_DIRS = new Set(["schema", "scripts", "node_modules", "coverage"]);
 const SEMVER_PATTERN = /^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$/u;
 
 function asciiCompare(a: string, b: string): number {
@@ -371,7 +371,27 @@ function compareSemver(a: string, b: string): number {
   return asciiCompare(aPre, bPre);
 }
 
+function readDefaultPlatformVersion(recipesRoot: string): string {
+  const candidates = [
+    path.resolve(recipesRoot, "..", "packages", "platform", "package.json"),
+    path.resolve(recipesRoot, "node_modules", "@openlup", "platform", "package.json"),
+  ];
+  for (const candidate of candidates) {
+    if (!existsSync(candidate)) continue;
+    try {
+      const pkg = JSON.parse(readFileSync(candidate, "utf8")) as { version?: unknown };
+      if (typeof pkg.version === "string" && SEMVER_PATTERN.test(pkg.version)) {
+        return pkg.version;
+      }
+    } catch {
+      // ignore unreadable package.json and try next candidate
+    }
+  }
+  return "1.6.0";
+}
+
 function resolvePlatformVersion(
+  recipesRoot: string,
   entries: readonly RecipeIndexEntry[],
   explicitVersion?: string,
 ): string {
@@ -392,7 +412,7 @@ function resolvePlatformVersion(
     return highest;
   }
 
-  return "1.6.0";
+  return readDefaultPlatformVersion(recipesRoot);
 }
 
 export function buildRecipeIndex(
@@ -434,7 +454,7 @@ export function buildRecipeIndex(
   }
 
   entries.sort((a, b) => asciiCompare(a.id, b.id));
-  const platformVersion = resolvePlatformVersion(entries, options?.platformVersion);
+  const platformVersion = resolvePlatformVersion(recipesRoot, entries, options?.platformVersion);
 
   return {
     document: {

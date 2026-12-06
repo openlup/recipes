@@ -1,0 +1,41 @@
+name: RC Exemplar Canary
+
+on:
+  repository_dispatch:
+    types: [platform-rc]
+  workflow_dispatch:
+    inputs:
+      platform_version:
+        description: "Target @openlup/platform version or dist-tag (e.g. next or 1.8.0-rc.1)"
+        required: true
+        default: "next"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install base dependencies
+        run: npm ci
+
+      - name: Install candidate @openlup/platform
+        env:
+          PLATFORM_VERSION: ${{ github.event.client_payload.platform_version || inputs.platform_version || 'next' }}
+        run: |
+          echo "Testing recipes against @openlup/platform@${PLATFORM_VERSION}"
+          npm install --no-save "@openlup/platform@${PLATFORM_VERSION}"
+
+      - name: Run full verification suite
+        run: npm run verify

@@ -1,0 +1,5 @@
+node_modules/
+coverage/
+.vitest/
+.ast-grep/
+.DS_Store
