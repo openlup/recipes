@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "id": "payments/braintree",
+  "domain": "payments",
+  "providerKind": "braintree",
+  "displayName": "Braintree Payments (GraphQL API)",
+  "summary": "Zero-SDK Braintree GraphQL API (2024-08-01) recipe supporting cards, PayPal, Venmo, Apple/Google Pay wallets, unattended recurring vault charges, readback/void, and readback-authoritative webhooks.",
+  "providerApiVersion": "2024-08-01",
+  "regions": [
+    "US",
+    "CA",
+    "EU",
+    "GB",
+    "AU",
+    "global"
+  ],
+  "capabilityTags": [
+    "cards",
+    "paypal",
+    "venmo",
+    "wallets",
+    "recurring-unattended"
+  ],
+  "status": "verified",
+  "openlupPlatformRange": "^1.7.0",
+  "testedAgainstPlatformVersion": "1.7.0",
+  "contractImports": [
+    "@openlup/core/payment",
+    "@openlup/platform/adapter-kit",
+    "@openlup/platform/payments",
+    "@openlup/platform/payments/contracts",
+    "@openlup/platform/payments/testing"
+  ],
+  "conformanceRunner": {
+    "importPath": "@openlup/platform/payments/testing",
+    "exportName": "runPaymentAdapterConformance",
+    "mode": "safety"
+  },
+  "sdkPolicy": "zero-dep-fetch",
+  "egressOrigins": [
+    "https://payments.sandbox.braintree-api.com",
+    "https://payments.braintree-api.com"
+  ],
+  "webhookAuth": "none",
+  "browserSurface": {
+    "kind": "none"
+  },
+  "supportedCurrenciesPolicy": "host-configured",
+  "staticCapabilities": {
+    "providerKind": "braintree",
+    "captureFlows": [
+      {
+        "kind": "dropin_session",
+        "handoff": "client-confirmed",
+        "methodFamilies": [
+          "card",
+          "wallet"
+        ]
+      }
+    ],
+    "requiresStoredMandateEvidence": false,
+    "unattendedChargeFlow": "off_session_payment",
+    "payerContext": {
+      "requiresPayerBlock": false,
+      "customerRefFallsBackToContactEmail": false
+    },
+    "methodHealth": {
+      "requiresCustomerRef": true,
+      "requiredMethodKind": null,
+      "requiresPayerContact": false
+    },
+    "terminalOutcomeReporting": {
+      "kind": "status_field",
+      "silenceBecomesSuspectAfterMinutes": 360
+    },
+    "mandateUpsertIsSubscriptionScoped": false,
+    "supportedCurrencies": [],
+    "unattended": "supported",
+    "readback": "supported",
+    "close": "supported",
+    "exactAbsence": "unsupported",
+    "refundObservation": "supported",
+    "refundCreate": "unsupported",
+    "authorizationCaptureSplit": "unsupported"
+  },
+  "wiring": {
+    "factoryExport": "createBraintreePaymentAdapter",
+    "configTypeExport": "BraintreePaymentAdapterConfig",
+    "webhookVerifierExport": "createBraintreeWebhookVerifier",
+    "starterSeam": "owned/payment-rail.ts",
+    "starterMountSymbol": "createOwnedPaymentRail",
+    "webhookRoute": {
+      "method": "POST",
+      "suggestedPath": "/api/bff/payment/webhooks/braintree",
+      "ackStatus": 200,
+      "transportAuthNote": "Readback-authoritative: webhook carries a notification/transaction ID and the server queries authoritative transaction status via Braintree GraphQL node(id) before settling."
+    }
+  },
+  "credentials": [
+    {
+      "configKey": "publicKey",
+      "envSuggestion": "BRAINTREE_PUBLIC_KEY",
+      "secret": false,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "privateKey",
+      "envSuggestion": "BRAINTREE_PRIVATE_KEY",
+      "secret": true,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "merchantAccountId",
+      "envSuggestion": "BRAINTREE_MERCHANT_ACCOUNT_ID",
+      "secret": false,
+      "required": false,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    }
+  ],
+  "liveQualification": {
+    "status": "offline-protocol-only",
+    "checklist": "LIVE_QUALIFICATION.md"
+  },
+  "files": {
+    "serverEntry": "server/index.ts",
+    "clientContract": "server/client-contract.ts",
+    "conformanceTest": "tests/conformance.test.ts",
+    "mountProofTest": "tests/mount-proof.test.ts",
+    "liveQualificationDoc": "LIVE_QUALIFICATION.md",
+    "allFiles": [
+      "LIVE_QUALIFICATION.md",
+      "recipe.json",
+      "server/adapter.ts",
+      "server/client-contract.ts",
+      "server/index.ts",
+      "server/webhook.ts",
+      "tests/conformance.test.ts",
+      "tests/fixtures.ts",
+      "tests/mount-proof.test.ts"
+    ]
+  },
+  "proofCommands": {
+    "conformance": "npx vitest run payments/braintree/tests/conformance.test.ts",
+    "mountProof": "npx vitest run payments/braintree/tests/mount-proof.test.ts"
+  }
+}

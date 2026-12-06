@@ -620,6 +620,60 @@
       }
     },
     {
+      "id": "payments/braintree",
+      "domain": "payments",
+      "providerKind": "braintree",
+      "displayName": "Braintree Payments (GraphQL API)",
+      "summary": "Zero-SDK Braintree GraphQL API (2024-08-01) recipe supporting cards, PayPal, Venmo, Apple/Google Pay wallets, unattended recurring vault charges, readback/void, and readback-authoritative webhooks.",
+      "providerApiVersion": "2024-08-01",
+      "status": "verified",
+      "regions": [
+        "US",
+        "CA",
+        "EU",
+        "GB",
+        "AU",
+        "global"
+      ],
+      "capabilityTags": [
+        "cards",
+        "paypal",
+        "venmo",
+        "wallets",
+        "recurring-unattended"
+      ],
+      "contractImports": [
+        "@openlup/core/payment",
+        "@openlup/platform/adapter-kit",
+        "@openlup/platform/payments",
+        "@openlup/platform/payments/contracts",
+        "@openlup/platform/payments/testing"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "none",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/payment-rail.ts",
+      "credentialKeys": [
+        "BRAINTREE_PUBLIC_KEY",
+        "BRAINTREE_PRIVATE_KEY",
+        "BRAINTREE_MERCHANT_ACCOUNT_ID"
+      ],
+      "openlupPlatformRange": "^1.7.0",
+      "testedAgainstPlatformVersion": "1.7.0",
+      "manifestPath": "payments/braintree/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:dcd556eb718efadc4676485c03ee1122653d9a44ba32d4be219c97875752a203",
+        "recipe.json": "sha256:40fe24f72dd12951afb9b805a602d20f67cd7865493bd726c8937a7e9474767e",
+        "server/adapter.ts": "sha256:59911d908c9c10861cbb64e6f349af0d69c4c9d5bfc74d78df44b3cf66390d71",
+        "server/client-contract.ts": "sha256:5b9d6337caf4426e470bd988f0bfeaaff885c5462879b807e363ecbcab38a059",
+        "server/index.ts": "sha256:2cf8d6b5105f1587936cb5646d363fbb7c329f562b0ecc434f989291a55ea62b",
+        "server/webhook.ts": "sha256:b2f1ab09796af20dfcefd8d7ede777aa0347978dd8d1fa3654fdc96b64ecea53",
+        "tests/conformance.test.ts": "sha256:e81e54631c48890467bea71e5113b1e8df5f15791ae8595a69bf26ffa60b228f",
+        "tests/fixtures.ts": "sha256:20f0e581ad63adc73a4cc5a2828b9df7c81ba189834f598f62241a9c252eab19",
+        "tests/mount-proof.test.ts": "sha256:9cf77a58474caa238b0e702675ced4e82a0b8e2a0030a97a609018782c1ce021"
+      }
+    },
+    {
       "id": "payments/mollie",
       "domain": "payments",
       "providerKind": "mollie",
@@ -725,6 +779,59 @@
         "tests/conformance.test.ts": "sha256:31b976588e3cb746b758cbf5bfe9d608990b35dfea42a53d8e0f03ab043fc6aa",
         "tests/fixtures.ts": "sha256:4ea6e7fc47b919cb0bd3f77e8430475a9f1eea157eb5358759edb7aa76ceec40",
         "tests/mount-proof.test.ts": "sha256:5e98b1e1989cd583af4b9bbb0774756f72cd875f25ec897305bebf0ee18542ce"
+      }
+    },
+    {
+      "id": "payments/square",
+      "domain": "payments",
+      "providerKind": "square",
+      "displayName": "Square Payments (REST v2)",
+      "summary": "Zero-SDK Square Payments & Cards API (REST v2, 2025-01-23) recipe supporting hosted checkout links, recurring unattended card-on-file charges, synchronous readback/cancel, and HMAC-SHA256 webhook verification.",
+      "providerApiVersion": "2025-01-23",
+      "status": "verified",
+      "regions": [
+        "US",
+        "CA",
+        "GB",
+        "AU",
+        "JP",
+        "EU"
+      ],
+      "capabilityTags": [
+        "cards",
+        "wallets",
+        "recurring-unattended",
+        "webhooks"
+      ],
+      "contractImports": [
+        "@openlup/core/payment",
+        "@openlup/platform/adapter-kit",
+        "@openlup/platform/payments",
+        "@openlup/platform/payments/contracts",
+        "@openlup/platform/payments/testing"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "hmac-sha256-raw",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/payment-rail.ts",
+      "credentialKeys": [
+        "SQUARE_ACCESS_TOKEN",
+        "SQUARE_LOCATION_ID",
+        "SQUARE_WEBHOOK_SIGNATURE_KEY"
+      ],
+      "openlupPlatformRange": "^1.7.0",
+      "testedAgainstPlatformVersion": "1.7.0",
+      "manifestPath": "payments/square/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:28d5c2e249ab680b5c0f633d5d56ce6978deaab77d926aa1069ffb78a3d18afe",
+        "recipe.json": "sha256:184b16354196b2ec5afda1e104582a4fe17517a370fbf65298604917c465ae52",
+        "server/adapter.ts": "sha256:e0164b4a3af2932a66693378839a5274ac3f84e8e28eded6a044a291471d12bf",
+        "server/client-contract.ts": "sha256:0072800f1717c4160fa835e01e06cd4efd3f05e0e502253057bc22eea1bf1f37",
+        "server/index.ts": "sha256:90eb8999b3c3fca6a34fe3acb8bf4d410bff31969ac5b89fa378a14b81d9557f",
+        "server/webhook.ts": "sha256:acd52fdfdcf2877329a928b28c5184732521f5d1598b3f33222e4bbea1a2289b",
+        "tests/conformance.test.ts": "sha256:4bc65b5b48ff127ee9926165de5ffefd0c4a8bb580448cd7c16f4800020676c4",
+        "tests/fixtures.ts": "sha256:e180c5e815563da8307e19f58cf2b2284fc4b6ac07a49897764a45d1f92e9626",
+        "tests/mount-proof.test.ts": "sha256:5063e0d10361cc2e8cf373c3625bd4de99dcb1dbe5ad274b3332859acd8117bc"
       }
     },
     {
@@ -1010,6 +1117,51 @@
         "tests/conformance.test.ts": "sha256:e43f69f58048f58ee77c86c69cd02b8221d8a8116f8f235018c510032542a9bd",
         "tests/fixtures.ts": "sha256:b517c63331f39bf8d8154fae61370200762eba759998d3c8b084967c24b71e15",
         "tests/mount-proof.test.ts": "sha256:11d9f8146d3eea9738d2c0f821819b00fab2d323da3d53ee910a316233a8fb77"
+      }
+    },
+    {
+      "id": "tax/numeral",
+      "domain": "tax",
+      "providerKind": "numeral",
+      "displayName": "Numeral US Sales Tax (REST v1)",
+      "summary": "Zero-SDK Numeral US Sales Tax REST v1 exclusive-tax recipe with Bearer auth over pinned HTTPS, US state and ZIP nexus mapping, POST /v1/tax/calculations quotes, transaction commit, partial refunds, and full voids.",
+      "providerApiVersion": "REST v1",
+      "status": "verified",
+      "regions": [
+        "US"
+      ],
+      "capabilityTags": [
+        "exclusive-tax",
+        "us-sales-tax",
+        "nexus-calculation"
+      ],
+      "contractImports": [
+        "@openlup/core/pricing",
+        "@openlup/platform/adapter-kit",
+        "@openlup/platform/catalog/contracts",
+        "@openlup/platform/tax",
+        "@openlup/platform/tax/contracts"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "none",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/tax-adapter.ts",
+      "credentialKeys": [
+        "NUMERAL_API_KEY"
+      ],
+      "openlupPlatformRange": "^1.7.0",
+      "testedAgainstPlatformVersion": "1.7.0",
+      "manifestPath": "tax/numeral/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:7cbc1d1bd6154a0c50d873a5019b840ddf2053c6390316c9fe28ed9211ae9eb7",
+        "recipe.json": "sha256:6576e8bf26cd3240b4569955a9134876a604691b53cf9bc8bcca1666cd2e98c7",
+        "server/adapter.ts": "sha256:092b3c47b12c46d969a2751999226de93ce7a5f1e9032134659b94c99f5e5158",
+        "server/client-contract.ts": "sha256:9d82ee575f245f3c656fc2e7c45992b9a9b85478a53db81f0d2c4257c7524e84",
+        "server/digests.ts": "sha256:6da903c72360c82ac786d4b0aff20f426ffc1989bf1f4ddd955dcdf825557d6e",
+        "server/index.ts": "sha256:caa950b42d0371a53a719331d0f9d567901bfe8488199a87531ad0824e08cb13",
+        "tests/conformance.test.ts": "sha256:2a647596e4aefb4bb5432a4ac89312c0bf9f8f20c3f6ebf9ebf0feefb65c815e",
+        "tests/fixtures.ts": "sha256:80dc0b17882d23146c285214a456eda6b933484a5600e37b3e3688470d89128e",
+        "tests/mount-proof.test.ts": "sha256:ae828283d8c5f428e6670155b515b0c1f8e19011498acfed810caefa2618a640"
       }
     }
   ]
