@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "platformVersion": "1.6.0",
+  "platformVersion": "1.7.0",
   "recipes": [
     {
       "id": "accounting/quickbooks-online",
@@ -621,6 +621,54 @@
       }
     },
     {
+      "id": "shipping/fedex",
+      "domain": "shipping",
+      "providerKind": "fedex",
+      "displayName": "FedEx Rate & Transit Times (REST v1)",
+      "summary": "Zero-SDK FedEx Rate & Transit Times REST v1 OAuth2 recipe with single-flight client_credentials auth, pinned HTTPS egress, multi-parcel quoting, exact BigInt/Intl minor-unit rates, and zero-I/O address/capability validation.",
+      "providerApiVersion": "Rate v1",
+      "status": "verified",
+      "regions": [
+        "US",
+        "CA",
+        "EU",
+        "global"
+      ],
+      "capabilityTags": [
+        "live-rates",
+        "carrier-direct",
+        "oauth2",
+        "us-domestic",
+        "international"
+      ],
+      "contractImports": [
+        "@openlup/platform/shipping",
+        "@openlup/platform/adapter-kit"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "none",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/quote-shipping.ts",
+      "credentialKeys": [
+        "FEDEX_CLIENT_ID",
+        "FEDEX_CLIENT_SECRET",
+        "FEDEX_ACCOUNT_NUMBER"
+      ],
+      "openlupPlatformRange": "^1.7.0",
+      "testedAgainstPlatformVersion": "1.7.0",
+      "manifestPath": "shipping/fedex/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:9b3e095245874020b0e88cd27ed0fa95414467f9a0dcb08be0cd9f3eaadf9a0e",
+        "recipe.json": "sha256:950291333f91913009cdf354eccb99d128b38a2e319eb0532f8953830585165d",
+        "server/adapter.ts": "sha256:48c71adf5392577d36c68d8b47db478a753479dcb16577f0b7b682e370e7cc2f",
+        "server/client-contract.ts": "sha256:da60be1e06f68f5dad2db3538fe86e0d00d415b3e56a4b569865acb2c386ddba",
+        "server/index.ts": "sha256:6f2c1d2a6e9012518dd97740f569c00ffc33ebaade396d0efcb936a64d04cff1",
+        "tests/conformance.test.ts": "sha256:8b4e115883904248440fad4075e940ba516f73a1ab2f317b64a045dd4448d0d9",
+        "tests/fixtures.ts": "sha256:ff16411aaddd14d84801d227df6f22d87b4152df5c20a66bdb0f0a7cd3e7eec4",
+        "tests/mount-proof.test.ts": "sha256:81ccbc27b587fce752ee7dcb8df2f965780a075b817c3e5546f2edfb824705df"
+      }
+    },
+    {
       "id": "shipping/shipengine",
       "domain": "shipping",
       "providerKind": "shipengine",
@@ -664,6 +712,54 @@
         "tests/conformance.test.ts": "sha256:e1f092000618acaa88cdf51c1d13845a416bae4109a998f3e8f9faf1fe068dbc",
         "tests/fixtures.ts": "sha256:4e398f739522ed37d0586b0dca6764c822626003221aa83934c760feecfb6024",
         "tests/mount-proof.test.ts": "sha256:8e563c2d7d3f1c6e455b3473b19fa13e6c57ad773a92fa82f51c7f776e802c98"
+      }
+    },
+    {
+      "id": "shipping/ups",
+      "domain": "shipping",
+      "providerKind": "ups",
+      "displayName": "UPS Rating API (REST v2409)",
+      "summary": "Zero-SDK UPS Rating v2409 REST OAuth2 recipe with single-flight client_credentials auth, pinned HTTPS egress, Shop multi-service quoting, exact BigInt/Intl minor-unit rates, and zero-I/O address/capability validation.",
+      "providerApiVersion": "Rating v2409",
+      "status": "verified",
+      "regions": [
+        "US",
+        "CA",
+        "EU",
+        "global"
+      ],
+      "capabilityTags": [
+        "live-rates",
+        "carrier-direct",
+        "oauth2",
+        "us-domestic",
+        "international"
+      ],
+      "contractImports": [
+        "@openlup/platform/shipping",
+        "@openlup/platform/adapter-kit"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "none",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/quote-shipping.ts",
+      "credentialKeys": [
+        "UPS_CLIENT_ID",
+        "UPS_CLIENT_SECRET",
+        "UPS_ACCOUNT_NUMBER"
+      ],
+      "openlupPlatformRange": "^1.7.0",
+      "testedAgainstPlatformVersion": "1.7.0",
+      "manifestPath": "shipping/ups/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:a08ab7ddde98e0690cb39aa74024544908a2ef0db53679d9bc2da0ce4a1eddc9",
+        "recipe.json": "sha256:9dae4a586d44d605453988715e2b9a8c5a66e30f4a5306577eacee5973db6f78",
+        "server/adapter.ts": "sha256:e598ef13622242ec63b873bfce8b992ff5bb8fe2ea397f8d77c1c96050cd93de",
+        "server/client-contract.ts": "sha256:43ba100b7b47902b2925c3d340ac933e3da79fd4ac9b18390c71a73d1f0ea446",
+        "server/index.ts": "sha256:e56c8484776eb31ffe3d68203f1fadda6feabcd4983298d9fe2a4998898ef793",
+        "tests/conformance.test.ts": "sha256:dda7d5a652e6de983a52213ba1bf5c1711de92b29fd8c4d78189f64602a09b67",
+        "tests/fixtures.ts": "sha256:f16b7b5cc01781d6b12009507c504a8c7422109a1fec8d66aa47dbea86ba1ad1",
+        "tests/mount-proof.test.ts": "sha256:442904dd98cbdf51ee20a569c0dbd8f0da7a44a32cccb378b772ab152d5994b1"
       }
     },
     {
