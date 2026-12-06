@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "id": "payments/square",
+  "domain": "payments",
+  "providerKind": "square",
+  "displayName": "Square Payments (REST v2)",
+  "summary": "Zero-SDK Square Payments & Cards API (REST v2, 2025-01-23) recipe supporting hosted checkout links, recurring unattended card-on-file charges, synchronous readback/cancel, and HMAC-SHA256 webhook verification.",
+  "providerApiVersion": "2025-01-23",
+  "regions": [
+    "US",
+    "CA",
+    "GB",
+    "AU",
+    "JP",
+    "EU"
+  ],
+  "capabilityTags": [
+    "cards",
+    "wallets",
+    "recurring-unattended",
+    "webhooks"
+  ],
+  "status": "verified",
+  "openlupPlatformRange": "^1.7.0",
+  "testedAgainstPlatformVersion": "1.7.0",
+  "contractImports": [
+    "@openlup/core/payment",
+    "@openlup/platform/adapter-kit",
+    "@openlup/platform/payments",
+    "@openlup/platform/payments/contracts",
+    "@openlup/platform/payments/testing"
+  ],
+  "conformanceRunner": {
+    "importPath": "@openlup/platform/payments/testing",
+    "exportName": "runPaymentAdapterConformance",
+    "mode": "safety"
+  },
+  "sdkPolicy": "zero-dep-fetch",
+  "egressOrigins": [
+    "https://connect.squareup.com",
+    "https://connect.squareupsandbox.com"
+  ],
+  "webhookAuth": "hmac-sha256-raw",
+  "browserSurface": {
+    "kind": "none"
+  },
+  "supportedCurrenciesPolicy": "host-configured",
+  "staticCapabilities": {
+    "providerKind": "square",
+    "captureFlows": [
+      {
+        "kind": "hosted_checkout",
+        "handoff": "redirect",
+        "methodFamilies": [
+          "card",
+          "wallet"
+        ]
+      }
+    ],
+    "requiresStoredMandateEvidence": false,
+    "unattendedChargeFlow": "off_session_payment",
+    "payerContext": {
+      "requiresPayerBlock": false,
+      "customerRefFallsBackToContactEmail": false
+    },
+    "methodHealth": {
+      "requiresCustomerRef": true,
+      "requiredMethodKind": null,
+      "requiresPayerContact": false
+    },
+    "terminalOutcomeReporting": {
+      "kind": "status_field",
+      "silenceBecomesSuspectAfterMinutes": 360
+    },
+    "mandateUpsertIsSubscriptionScoped": false,
+    "supportedCurrencies": [],
+    "unattended": "supported",
+    "readback": "supported",
+    "close": "supported",
+    "exactAbsence": "unsupported",
+    "refundObservation": "supported",
+    "refundCreate": "unsupported",
+    "authorizationCaptureSplit": "unsupported"
+  },
+  "wiring": {
+    "factoryExport": "createSquarePaymentAdapter",
+    "configTypeExport": "SquarePaymentAdapterConfig",
+    "webhookVerifierExport": "createSquareWebhookVerifier",
+    "starterSeam": "owned/payment-rail.ts",
+    "starterMountSymbol": "createOwnedPaymentRail",
+    "webhookRoute": {
+      "method": "POST",
+      "suggestedPath": "/api/bff/payment/webhooks/square",
+      "ackStatus": 200,
+      "transportAuthNote": "Square signs notificationUrl + rawBody with base64 HMAC-SHA256 in x-square-hmacsha256-signature."
+    }
+  },
+  "credentials": [
+    {
+      "configKey": "accessToken",
+      "envSuggestion": "SQUARE_ACCESS_TOKEN",
+      "secret": true,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "locationId",
+      "envSuggestion": "SQUARE_LOCATION_ID",
+      "secret": false,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "webhookSignatureKeys",
+      "envSuggestion": "SQUARE_WEBHOOK_SIGNATURE_KEY",
+      "secret": true,
+      "required": true,
+      "target": "webhook",
+      "modes": [
+        "test",
+        "live"
+      ]
+    }
+  ],
+  "liveQualification": {
+    "status": "offline-protocol-only",
+    "checklist": "LIVE_QUALIFICATION.md"
+  },
+  "files": {
+    "serverEntry": "server/index.ts",
+    "clientContract": "server/client-contract.ts",
+    "conformanceTest": "tests/conformance.test.ts",
+    "mountProofTest": "tests/mount-proof.test.ts",
+    "liveQualificationDoc": "LIVE_QUALIFICATION.md",
+    "allFiles": [
+      "LIVE_QUALIFICATION.md",
+      "recipe.json",
+      "server/adapter.ts",
+      "server/client-contract.ts",
+      "server/index.ts",
+      "server/webhook.ts",
+      "tests/conformance.test.ts",
+      "tests/fixtures.ts",
+      "tests/mount-proof.test.ts"
+    ]
+  },
+  "proofCommands": {
+    "conformance": "npx vitest run payments/square/tests/conformance.test.ts",
+    "mountProof": "npx vitest run payments/square/tests/mount-proof.test.ts"
+  }
+}
