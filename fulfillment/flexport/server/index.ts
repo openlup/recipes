@@ -1,0 +1,25 @@
+export {
+  FLEXPORT_MAPPER_VERSION,
+  FLEXPORT_PROVIDER_REF,
+  createFlexportFulfillmentAdapter,
+  flexportFulfillmentCapabilities,
+  mapFlexportStatus,
+  projectFlexportStaticCapabilities,
+  type CreateFlexportFulfillmentAdapterOptions,
+  type MappedFlexportStatus,
+} from "./adapter.js";
+export {
+  FLEXPORT_ORIGINS,
+  FlexportTransportError,
+  assertSafeFlexportOrderId,
+  createFlexportHttpClient,
+  resolvePinnedFlexportOrigin,
+  type FlexportAuthConfig,
+  type FlexportClient,
+  type FlexportCreateOrderPayload,
+  type FlexportEnvironment,
+  type FlexportFetchLike,
+  type FlexportHttpClientOptions,
+  type FlexportOrderRecord,
+  type FlexportShipmentRecord,
+} from "./client-contract.js";

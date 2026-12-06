@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "id": "fulfillment/shipmonk",
+  "domain": "fulfillment",
+  "providerKind": "shipmonk",
+  "displayName": "ShipMonk 3PL (REST API v1)",
+  "summary": "Zero-SDK ShipMonk 3PL recipe (REST API v1) with Api-Key auth, hex HMAC-SHA256 webhook verification, order create/cancel/readback, reconciliation paging, and US state subdivision forwarding.",
+  "providerApiVersion": "REST v1",
+  "regions": [
+    "US",
+    "CA",
+    "EU",
+    "GB"
+  ],
+  "capabilityTags": [
+    "warehouse-3pl",
+    "rest",
+    "webhooks",
+    "us-state-subdivision"
+  ],
+  "status": "verified",
+  "openlupPlatformRange": "^1.7.0",
+  "testedAgainstPlatformVersion": "1.7.0",
+  "contractImports": [
+    "@openlup/platform/adapter-kit",
+    "@openlup/platform/fulfillment",
+    "@openlup/platform/fulfillment/contracts",
+    "@openlup/platform/fulfillment/testing"
+  ],
+  "conformanceRunner": {
+    "importPath": "@openlup/platform/fulfillment/testing",
+    "exportName": "runFulfillmentAdapterConformance",
+    "mode": "full"
+  },
+  "sdkPolicy": "zero-dep-fetch",
+  "egressOrigins": [
+    "https://api.shipmonk.com",
+    "https://sandbox-api.shipmonk.com"
+  ],
+  "webhookAuth": "hmac-sha256-raw",
+  "browserSurface": {
+    "kind": "none"
+  },
+  "supportedCurrenciesPolicy": "not-applicable",
+  "staticCapabilities": {
+    "providerRef": "shipmonk",
+    "role": "warehouse",
+    "operations": {
+      "dispatch": {
+        "supported": true
+      },
+      "readback": {
+        "supported": true
+      },
+      "exactAbsence": {
+        "supported": false,
+        "reason": "not_exposed"
+      },
+      "verifyObservation": {
+        "supported": true
+      },
+      "syncStock": {
+        "supported": false,
+        "reason": "not_exposed"
+      },
+      "syncProducts": {
+        "supported": false,
+        "reason": "not_exposed"
+      },
+      "labelCreate": {
+        "supported": false,
+        "reason": "not_exposed"
+      },
+      "labelRead": {
+        "supported": false,
+        "reason": "not_exposed"
+      },
+      "labelVoid": {
+        "supported": false,
+        "reason": "not_exposed"
+      },
+      "cancel": {
+        "supported": false,
+        "reason": "not_exposed"
+      },
+      "pickupPoint": {
+        "supported": false,
+        "reason": "not_exposed"
+      },
+      "courierPickup": {
+        "supported": false,
+        "reason": "not_exposed"
+      }
+    },
+    "authentication": "token",
+    "freshness": "not_available",
+    "defaultOff": true,
+    "selected": false,
+    "readiness": {
+      "ready": false,
+      "refusal": {
+        "reason": "not_ready",
+        "phase": "selection",
+        "retryable": false
+      }
+    },
+    "ownsDeliveredNotification": false,
+    "stockAuthority": "local_atp",
+    "inventory": {
+      "reservationOwner": "local",
+      "consumption": "finished_picking"
+    },
+    "stockMovements": false,
+    "independentSplits": false,
+    "transportSelection": "provider",
+    "labelReadOwner": "none",
+    "actionPolicy": {
+      "providerSpecificAdminActions": false,
+      "genericAdminActions": true,
+      "mutationSurface": "provider_adapter"
+    }
+  },
+  "wiring": {
+    "factoryExport": "createShipMonkFulfillmentAdapter",
+    "configTypeExport": "CreateShipMonkFulfillmentAdapterOptions",
+    "webhookVerifierExport": "createShipMonkWebhookVerifier",
+    "starterSeam": "owned/fulfillment-adapter.ts",
+    "starterMountSymbol": "createOwnedFulfillmentRegistry",
+    "webhookRoute": {
+      "method": "POST",
+      "suggestedPath": "/api/bff/fulfillment/webhooks/shipmonk",
+      "ackStatus": 200
+    }
+  },
+  "credentials": [
+    {
+      "configKey": "apiKey",
+      "envSuggestion": "SHIPMONK_API_KEY",
+      "secret": true,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "storeId",
+      "envSuggestion": "SHIPMONK_STORE_ID",
+      "secret": false,
+      "required": false,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "webhookSigningSecrets",
+      "envSuggestion": "SHIPMONK_WEBHOOK_SECRET",
+      "secret": true,
+      "required": true,
+      "target": "webhook",
+      "modes": [
+        "test",
+        "live"
+      ]
+    }
+  ],
+  "liveQualification": {
+    "status": "offline-protocol-only",
+    "checklist": "LIVE_QUALIFICATION.md"
+  },
+  "files": {
+    "serverEntry": "server/index.ts",
+    "clientContract": "server/client-contract.ts",
+    "conformanceTest": "tests/conformance.test.ts",
+    "mountProofTest": "tests/mount-proof.test.ts",
+    "liveQualificationDoc": "LIVE_QUALIFICATION.md",
+    "allFiles": [
+      "LIVE_QUALIFICATION.md",
+      "recipe.json",
+      "server/adapter.ts",
+      "server/client-contract.ts",
+      "server/index.ts",
+      "server/webhook.ts",
+      "tests/conformance.test.ts",
+      "tests/fixtures.ts",
+      "tests/mount-proof.test.ts"
+    ]
+  },
+  "proofCommands": {
+    "conformance": "npx vitest run fulfillment/shipmonk/tests/conformance.test.ts",
+    "mountProof": "npx vitest run fulfillment/shipmonk/tests/mount-proof.test.ts"
+  }
+}

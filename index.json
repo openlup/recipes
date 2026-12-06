@@ -415,6 +415,105 @@
       }
     },
     {
+      "id": "fulfillment/extensiv",
+      "domain": "fulfillment",
+      "providerKind": "extensiv",
+      "displayName": "Extensiv 3PL Central (WMS REST + OAuth2)",
+      "summary": "Zero-SDK Extensiv 3PL Central WMS recipe with OAuth2 token exchange, customerId/facilityId scoping, order create/cancel/readback, RQL-scoped reconciliation paging, and US state subdivision forwarding.",
+      "providerApiVersion": "3PL Central REST v1",
+      "status": "verified",
+      "regions": [
+        "US",
+        "CA",
+        "global"
+      ],
+      "capabilityTags": [
+        "warehouse-3pl",
+        "wms",
+        "rest",
+        "oauth2",
+        "us-state-subdivision"
+      ],
+      "contractImports": [
+        "@openlup/platform/adapter-kit",
+        "@openlup/platform/fulfillment",
+        "@openlup/platform/fulfillment/contracts",
+        "@openlup/platform/fulfillment/testing"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "none",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/fulfillment-adapter.ts",
+      "credentialKeys": [
+        "EXTENSIV_CLIENT_ID",
+        "EXTENSIV_CLIENT_SECRET",
+        "EXTENSIV_TPL_GUID",
+        "EXTENSIV_USER_LOGIN_ID",
+        "EXTENSIV_CUSTOMER_ID",
+        "EXTENSIV_FACILITY_ID"
+      ],
+      "openlupPlatformRange": "^1.7.0",
+      "testedAgainstPlatformVersion": "1.7.0",
+      "manifestPath": "fulfillment/extensiv/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:c5d8cf60ec5e936b3ea0422c683e97e292a855bb62150c9052976e52dd3a9511",
+        "recipe.json": "sha256:1cbf40a180cb4f27799ea60f4f49487f54d5fc23379dfa010d1bb141b273b423",
+        "server/adapter.ts": "sha256:da975e149d796185f5c86c9ffb755e84ebd8b95d2e3d2df3b9642953edc888f8",
+        "server/client-contract.ts": "sha256:af2dd8a11b0adecd5237f837c75d1b1051824deb44d53916b0ffc5920a755b79",
+        "server/index.ts": "sha256:0a8f4c4ea28c92b3ea08ecc101a923ada1abb9dc90af04cfbeb73e831aad589b",
+        "tests/conformance.test.ts": "sha256:3a47f1c1af60788739bd267ada92616646118db45a16420ad5b6a5cbbc5e5899",
+        "tests/fixtures.ts": "sha256:3f1bb1aa361079f867ab89a84f0198333dfd0410e4bb2c4a9c78ce8b6c3ac9f3",
+        "tests/mount-proof.test.ts": "sha256:a743b4e4391ae2004f4e91b7513be5cd20ed9e1c2f0306bfad47dca5c5f0cba1"
+      }
+    },
+    {
+      "id": "fulfillment/flexport",
+      "domain": "fulfillment",
+      "providerKind": "flexport",
+      "displayName": "Flexport Logistics 3PL (REST + OAuth2)",
+      "summary": "Zero-SDK Flexport Logistics (formerly Deliverr) 3PL recipe with OAuth2 client-credentials token management, REST order dispatch/cancel/readback, reconciliation paging, and US state subdivision forwarding.",
+      "providerApiVersion": "Logistics REST v1",
+      "status": "verified",
+      "regions": [
+        "US",
+        "CA",
+        "global"
+      ],
+      "capabilityTags": [
+        "warehouse-3pl",
+        "rest",
+        "oauth2",
+        "us-state-subdivision"
+      ],
+      "contractImports": [
+        "@openlup/platform/adapter-kit",
+        "@openlup/platform/fulfillment",
+        "@openlup/platform/fulfillment/contracts",
+        "@openlup/platform/fulfillment/testing"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "none",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/fulfillment-adapter.ts",
+      "credentialKeys": [
+        "FLEXPORT_CLIENT_ID",
+        "FLEXPORT_CLIENT_SECRET"
+      ],
+      "openlupPlatformRange": "^1.7.0",
+      "testedAgainstPlatformVersion": "1.7.0",
+      "manifestPath": "fulfillment/flexport/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:8409c742ce547b99c3dd3baa0b9ff5811ed8cb6746dcdbe1dd3c40e0ca8d668d",
+        "recipe.json": "sha256:304b9053a98f7f378407f47fc5ab35c485371700b9c19aa768523d4a3d69861a",
+        "server/adapter.ts": "sha256:8998d116efddba8441a8bbad4949137d8caa59a8bf9ada94a50804f59d6782cd",
+        "server/client-contract.ts": "sha256:2375650da7730cad60054f28384bf8b193a593945dd1d3e3e89207c201cbd4f7",
+        "server/index.ts": "sha256:6cedd351add6868a707c29f6aa6c2424a66fea0d5b71afecb8b2fe76c27d3a2d",
+        "tests/conformance.test.ts": "sha256:e867151820c349b56f108e612f4769a1f3f949d09c9e680a9be47d11a8ad378e",
+        "tests/fixtures.ts": "sha256:f52c693f417f5f90bff1c6ad4d80a5c817000742ad03d420488026317b0cb6ac",
+        "tests/mount-proof.test.ts": "sha256:8b448489e83ad5d9900660e95183e43b304a15a8852944e381876ebd03a90656"
+      }
+    },
+    {
       "id": "fulfillment/shipbob",
       "domain": "fulfillment",
       "providerKind": "shipbob",
@@ -464,6 +563,105 @@
         "tests/conformance.test.ts": "sha256:205bc8c48577a3f13225a33f82c66189598f77c7c43c795c2f0b6b9238d55ebc",
         "tests/fixtures.ts": "sha256:39c72803a4114acf4907cbe0be6b4074eee1edca8e96766cda778e880e574eb0",
         "tests/mount-proof.test.ts": "sha256:2a6c5f1ca810322c25499e305b773b3c2a1fc10cae43484788782e946db6b645"
+      }
+    },
+    {
+      "id": "fulfillment/shiphero",
+      "domain": "fulfillment",
+      "providerKind": "shiphero",
+      "displayName": "ShipHero WMS / 3PL (GraphQL API)",
+      "summary": "Zero-SDK ShipHero WMS/3PL recipe using GraphQL mutations/queries, base64 x-shiphero-hmac-sha256 webhook verification, order cancellation, reconciliation paging, and US state subdivision forwarding.",
+      "providerApiVersion": "GraphQL v1 (public-api.shiphero.com/graphql)",
+      "status": "verified",
+      "regions": [
+        "US",
+        "CA",
+        "global"
+      ],
+      "capabilityTags": [
+        "warehouse-3pl",
+        "wms",
+        "graphql",
+        "webhooks",
+        "us-state-subdivision"
+      ],
+      "contractImports": [
+        "@openlup/platform/adapter-kit",
+        "@openlup/platform/fulfillment",
+        "@openlup/platform/fulfillment/contracts",
+        "@openlup/platform/fulfillment/testing"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "hmac-sha256-raw",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/fulfillment-adapter.ts",
+      "credentialKeys": [
+        "SHIPHERO_API_TOKEN",
+        "SHIPHERO_WEBHOOK_SECRET"
+      ],
+      "openlupPlatformRange": "^1.7.0",
+      "testedAgainstPlatformVersion": "1.7.0",
+      "manifestPath": "fulfillment/shiphero/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:d6b2302549f403ff87b4b39b0414635345ca5c6fa912e97b5258b4bad04bd5a9",
+        "recipe.json": "sha256:9d85a7c981ca5c1b3ee576c5c90013c7a0da08b284819b8f35189b121a1b7159",
+        "server/adapter.ts": "sha256:28a44f8612d81496267e05e86063f5d77e6a9dd38ca9ff5c15ac731bed71ad62",
+        "server/client-contract.ts": "sha256:e8ed99e864431b368bbcd6b8936c815f215ce95449c07fb20a07ccef0c1a5b82",
+        "server/index.ts": "sha256:208c79080c1994ae74bcafb0d6df82d18cbbc291b3ca7daaeb05840f785cc938",
+        "server/webhook.ts": "sha256:f2c8f9dbba9b5837a5f4c67faed76c8845af230382ee1ae143d193dec48becc9",
+        "tests/conformance.test.ts": "sha256:bbddf5718867d15f28a88a30023a1bf00e1bd05011ac292306f4a74043268fd5",
+        "tests/fixtures.ts": "sha256:1ae0a360c03fc155a27a94bc3a980965f2974dc89ac691a00ceb9812fe4ee5d2",
+        "tests/mount-proof.test.ts": "sha256:e660701702155b3bf1d99982864466a88840bc5bbe9a45dc46600727d683296d"
+      }
+    },
+    {
+      "id": "fulfillment/shipmonk",
+      "domain": "fulfillment",
+      "providerKind": "shipmonk",
+      "displayName": "ShipMonk 3PL (REST API v1)",
+      "summary": "Zero-SDK ShipMonk 3PL recipe (REST API v1) with Api-Key auth, hex HMAC-SHA256 webhook verification, order create/cancel/readback, reconciliation paging, and US state subdivision forwarding.",
+      "providerApiVersion": "REST v1",
+      "status": "verified",
+      "regions": [
+        "US",
+        "CA",
+        "EU",
+        "GB"
+      ],
+      "capabilityTags": [
+        "warehouse-3pl",
+        "rest",
+        "webhooks",
+        "us-state-subdivision"
+      ],
+      "contractImports": [
+        "@openlup/platform/adapter-kit",
+        "@openlup/platform/fulfillment",
+        "@openlup/platform/fulfillment/contracts",
+        "@openlup/platform/fulfillment/testing"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "hmac-sha256-raw",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/fulfillment-adapter.ts",
+      "credentialKeys": [
+        "SHIPMONK_API_KEY",
+        "SHIPMONK_STORE_ID",
+        "SHIPMONK_WEBHOOK_SECRET"
+      ],
+      "openlupPlatformRange": "^1.7.0",
+      "testedAgainstPlatformVersion": "1.7.0",
+      "manifestPath": "fulfillment/shipmonk/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:cc5b2f79768964cb30653018bf3aa7651730f69e59099865e3f1efdcd6d1698e",
+        "recipe.json": "sha256:1de6c92048ea2340dfbc4526e441ea9b2a92f7406a83e27f45a61c2865fdc795",
+        "server/adapter.ts": "sha256:95f9050c88b13f3f881cf78db453aebf0578787f8d73f6f7020e324dd540fdc2",
+        "server/client-contract.ts": "sha256:495b2624438fff7ef2288a6c2319ef99fcc68782c1b16cab0c1c085bd3befa6b",
+        "server/index.ts": "sha256:8898544db30950a4bffc398a03d0325d9d65d4aa8edacf172c53031d6423af5c",
+        "server/webhook.ts": "sha256:ce4ac5e3c6a593ba4aa6c5d22e7ac97762e0d81de18d783e307eb94de1d7f172",
+        "tests/conformance.test.ts": "sha256:5b810e892f0fe873495b8f86ea184bb6e9428a55b283de76781ec85bccb6b077",
+        "tests/fixtures.ts": "sha256:02b730cb0ce4a8434a3c68a62c9dc5b57c52c65b724c5577e12e6a0f2e9fe91e",
+        "tests/mount-proof.test.ts": "sha256:cce9d521ddb894626d3f58b36152b403a411825d2771924fe46c34b7930e87df"
       }
     },
     {
