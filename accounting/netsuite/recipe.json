@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "id": "accounting/netsuite",
+  "domain": "accounting",
+  "providerKind": "netsuite",
+  "displayName": "Oracle NetSuite (REST Web Services + SuiteQL)",
+  "summary": "Zero-SDK Oracle NetSuite REST Web Services and SuiteQL accounting export recipe with OAuth2 M2M JWT client assertions (RS256/PS256), strict accountId pinning, exact BigInt minor-unit conversion, and externalId idempotency.",
+  "providerApiVersion": "REST Web Services v1 + SuiteQL",
+  "regions": [
+    "US",
+    "global"
+  ],
+  "capabilityTags": [
+    "erp",
+    "oauth2-m2m-jwt",
+    "suiteql",
+    "invoice-export",
+    "credit-notes"
+  ],
+  "status": "verified",
+  "openlupPlatformRange": "^1.7.0",
+  "testedAgainstPlatformVersion": "1.7.0",
+  "contractImports": [
+    "@openlup/platform/accounting",
+    "@openlup/platform/accounting/contracts",
+    "@openlup/platform/adapter-kit"
+  ],
+  "conformanceRunner": {
+    "importPath": "@openlup/platform/accounting/testing",
+    "exportName": "runAccountingAdapterConformance",
+    "mode": "full"
+  },
+  "sdkPolicy": "zero-dep-fetch",
+  "egressOrigins": [
+    "https://{accountId}.suitetalk.api.netsuite.com"
+  ],
+  "webhookAuth": "none",
+  "browserSurface": {
+    "kind": "none"
+  },
+  "supportedCurrenciesPolicy": "host-configured",
+  "staticCapabilities": {
+    "contractVersion": "accounting.ledger_export.v1",
+    "providerKind": "netsuite",
+    "supportedEntryKinds": [
+      "adjustment",
+      "fee",
+      "payout",
+      "refund",
+      "sale",
+      "tax_liability"
+    ],
+    "supportedCurrencies": [],
+    "supportsReadback": true,
+    "supportsIdempotencyKey": true,
+    "requiresCredentials": true
+  },
+  "wiring": {
+    "factoryExport": "createNetSuiteAdapter",
+    "configTypeExport": "CreateNetSuiteAdapterOptions",
+    "starterSeam": "owned/accounting-exporter.ts",
+    "starterMountSymbol": "createOwnedAccountingExporter"
+  },
+  "credentials": [
+    {
+      "configKey": "accountId",
+      "envSuggestion": "NETSUITE_ACCOUNT_ID",
+      "secret": false,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "consumerKey",
+      "envSuggestion": "NETSUITE_CONSUMER_KEY",
+      "secret": false,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "certificateId",
+      "envSuggestion": "NETSUITE_CERTIFICATE_ID",
+      "secret": false,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "privateKeyPem",
+      "envSuggestion": "NETSUITE_PRIVATE_KEY_PEM",
+      "secret": true,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "subsidiaryId",
+      "envSuggestion": "NETSUITE_SUBSIDIARY_ID",
+      "secret": false,
+      "required": false,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    }
+  ],
+  "liveQualification": {
+    "status": "offline-protocol-only",
+    "checklist": "LIVE_QUALIFICATION.md"
+  },
+  "files": {
+    "serverEntry": "server/index.ts",
+    "clientContract": "server/client-contract.ts",
+    "conformanceTest": "tests/conformance.test.ts",
+    "mountProofTest": "tests/mount-proof.test.ts",
+    "liveQualificationDoc": "LIVE_QUALIFICATION.md",
+    "allFiles": [
+      "LIVE_QUALIFICATION.md",
+      "recipe.json",
+      "server/adapter.ts",
+      "server/client-contract.ts",
+      "server/index.ts",
+      "tests/conformance.test.ts",
+      "tests/fixtures.ts",
+      "tests/mount-proof.test.ts"
+    ]
+  },
+  "proofCommands": {
+    "conformance": "npx vitest run recipes/accounting/netsuite/tests/conformance.test.ts",
+    "mountProof": "npx vitest run recipes/accounting/netsuite/tests/mount-proof.test.ts"
+  }
+}
