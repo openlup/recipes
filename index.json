@@ -547,6 +547,103 @@
       }
     },
     {
+      "id": "communications/customerio",
+      "domain": "communications",
+      "providerKind": "customerio",
+      "displayName": "Customer.io Lifecycle Messaging (Track API v2)",
+      "summary": "Zero-SDK Customer.io Track API v2 recipe implementing EcommerceEventsPort and ConsentPushPort with US/EU regional origin pinning, Basic Auth, Retry-After cooldown, and canonical HMAC-SHA256 webhooks.",
+      "providerApiVersion": "Track v2",
+      "status": "verified",
+      "regions": [
+        "US",
+        "EU",
+        "NA",
+        "global"
+      ],
+      "capabilityTags": [
+        "ecommerce-events",
+        "consent-push",
+        "lifecycle-messaging",
+        "multi-region",
+        "webhooks"
+      ],
+      "contractImports": [
+        "@openlup/platform/adapter-kit",
+        "@openlup/platform/communications"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "hmac-sha256-canonical",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/marketing-sync.ts",
+      "credentialKeys": [
+        "CUSTOMERIO_SITE_ID",
+        "CUSTOMERIO_TRACK_API_KEY",
+        "CUSTOMERIO_WEBHOOK_SECRET"
+      ],
+      "openlupPlatformRange": "^1.8.0",
+      "testedAgainstPlatformVersion": "1.8.0",
+      "manifestPath": "communications/customerio/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:fa00e3fc1e2a6c3da65d32ac48cfd7c7ad0bc51718d17ea8401d0d7d2ae5dfe1",
+        "recipe.json": "sha256:b4c36e260ba1002d63246155dc27f4282b632a4c0aee880b780bd1cd45e9ae8a",
+        "server/adapter.ts": "sha256:c6bc0039ffe86d3979a21ca19f27ed2390f8e4586f0ebc9d5e3ce96316e7e1bd",
+        "server/client-contract.ts": "sha256:eace896c48f916f7078b4056740e5739b96c170c7fea1be2f785c41fd263858e",
+        "server/index.ts": "sha256:12c72db9b6bdd58b5859ab29afa258133bf480da5ee425bcfb09fbd026ec61c7",
+        "server/webhook.ts": "sha256:ff8368f3efe5c9af2c88df9ad475765e9073e538f04e78a19c346b835ebeb0da",
+        "tests/conformance.test.ts": "sha256:ed62f2a14a91ee8d2b9f61cd3f8d86f944579c892a0878f5c5eb6b3f1066d649",
+        "tests/fixtures.ts": "sha256:60d03b804c5553738e119240f639c75c0b70e06f826f4eb4ea3e38370640e25c",
+        "tests/mount-proof.test.ts": "sha256:891b57823b58818de9ec0bbda650fdc8a360bbd59b517788812685ea19e7e28e"
+      }
+    },
+    {
+      "id": "communications/omnisend",
+      "domain": "communications",
+      "providerKind": "omnisend",
+      "displayName": "Omnisend Ecommerce Marketing (REST API 2026-03-15)",
+      "summary": "Zero-SDK Omnisend REST API recipe implementing EcommerceEventsPort and multi-channel ConsentPushPort over pinned HTTPS with X-API-KEY auth, Omnisend-Version header, Retry-After cooldown, and HMAC-SHA256 webhooks.",
+      "providerApiVersion": "2026-03-15",
+      "status": "verified",
+      "regions": [
+        "US",
+        "NA",
+        "EU",
+        "global"
+      ],
+      "capabilityTags": [
+        "ecommerce-events",
+        "consent-push",
+        "email-marketing",
+        "sms-marketing",
+        "webhooks"
+      ],
+      "contractImports": [
+        "@openlup/platform/adapter-kit",
+        "@openlup/platform/communications"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "hmac-sha256-raw",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/marketing-sync.ts",
+      "credentialKeys": [
+        "OMNISEND_API_KEY",
+        "OMNISEND_WEBHOOK_SECRET"
+      ],
+      "openlupPlatformRange": "^1.8.0",
+      "testedAgainstPlatformVersion": "1.8.0",
+      "manifestPath": "communications/omnisend/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:942c374c1de4775e0855f0c716c41209757180bff473ba3c5803417768c48ad4",
+        "recipe.json": "sha256:a2bbb50f70afa9245fe8964b0c03b1da592125591bc8a62d89d06a76966aa15d",
+        "server/adapter.ts": "sha256:f967384eb7e882f8ed45e940706c71b95d943e1afaded4a17706efbbbe50b9fd",
+        "server/client-contract.ts": "sha256:7f1136095661fdff44a76fc2639b21be93b1d8a50f76a087504e4d7444858d89",
+        "server/index.ts": "sha256:4a687c9efd20fb4064f537472288e917d53b481819a469355554bc18afe34df9",
+        "server/webhook.ts": "sha256:0313b676acbfcc6aa7a0c59c391698f5429565327e55ea98d741accd2dc60941",
+        "tests/conformance.test.ts": "sha256:17cef8fd7d336c062c9f5785db7af8b3d06e1797c511f5b9df59f951c7c9ee9f",
+        "tests/fixtures.ts": "sha256:023e91498d8dae7911b6254f713f8696cf767b88c80af5b2547bca469d34b9c5",
+        "tests/mount-proof.test.ts": "sha256:f868f0d4c65657e04f5d77ff8ce2472cbf9902dc2220d09e29f00d34d77a872e"
+      }
+    },
+    {
       "id": "communications/postmark",
       "domain": "communications",
       "providerKind": "postmark",
@@ -592,6 +689,106 @@
         "tests/conformance.test.ts": "sha256:295b37e47e6980cd2c95c09e64b82d1bca56173c739cf253b957d54bcbcc99db",
         "tests/fixtures.ts": "sha256:9e4df8369f179097effc9b0e26cbecb56b1d73e1faca4aa72e8c92e4c74afd7a",
         "tests/mount-proof.test.ts": "sha256:7f3872c20e903279dde0349d233048436ea4b679d1726c38c731ccc397cc0341"
+      }
+    },
+    {
+      "id": "communications/postscript",
+      "domain": "communications",
+      "providerKind": "postscript",
+      "displayName": "Postscript SMS Marketing (API v2)",
+      "summary": "Zero-SDK Postscript SMS Marketing API v2 recipe implementing SmsTransport and TCPA ConsentPushPort over pinned HTTPS with Bearer auth, Retry-After cooldown, and raw-body HMAC-SHA256 webhook verification.",
+      "providerApiVersion": "v2",
+      "status": "verified",
+      "regions": [
+        "US",
+        "NA"
+      ],
+      "capabilityTags": [
+        "sms",
+        "marketing-sms",
+        "transactional-sms",
+        "consent-push",
+        "tcpa",
+        "webhooks"
+      ],
+      "contractImports": [
+        "@openlup/platform/adapter-kit",
+        "@openlup/platform/communications",
+        "@openlup/platform/communications/contracts"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "hmac-sha256-raw",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/sms-transport.ts",
+      "credentialKeys": [
+        "POSTSCRIPT_API_KEY",
+        "POSTSCRIPT_KEYWORD_ID",
+        "POSTSCRIPT_WEBHOOK_SECRET"
+      ],
+      "openlupPlatformRange": "^1.8.0",
+      "testedAgainstPlatformVersion": "1.8.0",
+      "manifestPath": "communications/postscript/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:76c93d83703030e56cd159781a42eeb530cce7ef71e32a88504f6a7f1f194e7c",
+        "recipe.json": "sha256:41bd93bb5d1766f67aa3d02f68c846cd1ccde8df5fd7774f7b6c4d21f6591162",
+        "server/adapter.ts": "sha256:3bb8852fa6f73ba0154f931a843e1ea40ab1946033dd4820d57a175f9e188888",
+        "server/client-contract.ts": "sha256:5de126d9bc2a7f6c9bdaa454eecc024f27a6e2e795904759ea6b45cac48bc8b3",
+        "server/index.ts": "sha256:96e3f51066f250db8cf28852b14b0e8fb5104eace3ba53ca8c01c454ecb2d35a",
+        "server/webhook.ts": "sha256:2c22b77eed8287081180a9c73af91bd9d8eaf9a7ea3038a4153acc635d4df5c4",
+        "tests/conformance.test.ts": "sha256:59157ad3862c79167581bb7b69e15ee2cf78aa47c10284473ad0b8a899900300",
+        "tests/fixtures.ts": "sha256:78f8bdb53a36522ebc6f3575af3f051d1ea2d3b07697ace50f9ab5339412712a",
+        "tests/mount-proof.test.ts": "sha256:d646052ae2ccedb716a504c275e81207f84d1752f4a75ec45f260be2d28e538e"
+      }
+    },
+    {
+      "id": "communications/twilio",
+      "domain": "communications",
+      "providerKind": "twilio",
+      "displayName": "Twilio Programmable Messaging (SMS REST 2010-04-01)",
+      "summary": "Exemplar zero-SDK Twilio SMS recipe implementing SmsTransport over pinned HTTPS with Basic Auth, E.164 and TCPA consent guards, Retry-After cooldown, and X-Twilio-Signature HMAC-SHA1 webhook verification.",
+      "providerApiVersion": "2010-04-01",
+      "status": "exemplar",
+      "regions": [
+        "US",
+        "NA",
+        "global"
+      ],
+      "capabilityTags": [
+        "sms",
+        "transactional-sms",
+        "marketing-sms",
+        "otp",
+        "dunning",
+        "messaging-service",
+        "webhooks"
+      ],
+      "contractImports": [
+        "@openlup/platform/adapter-kit",
+        "@openlup/platform/communications/contracts"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "hmac-sha1",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/sms-transport.ts",
+      "credentialKeys": [
+        "TWILIO_ACCOUNT_SID",
+        "TWILIO_AUTH_TOKEN",
+        "TWILIO_MESSAGING_SERVICE_SID",
+        "TWILIO_AUTH_TOKEN"
+      ],
+      "openlupPlatformRange": "^1.8.0",
+      "testedAgainstPlatformVersion": "1.8.0",
+      "manifestPath": "communications/twilio/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:d763f68d4ae4174e7eae0bfeaadc1e9b7ba781bf85fe895bee847be2881a30b1",
+        "recipe.json": "sha256:8c00028c0f839c12d8bde7d8bc1dc81d01560c69793cb8e666943c244f4606d1",
+        "server/adapter.ts": "sha256:7ad8ddf01f499f15ff01145db765606a6742538acb09290e8619bdb9e45f184d",
+        "server/client-contract.ts": "sha256:246849ad13308982caab80f466b5ef4c3a4df90da511f5ac752555abdca10932",
+        "server/index.ts": "sha256:eff658e0fddbdf16c4143a159e0067dc0f858acb33565e5e8a3e51c676cba718",
+        "server/webhook.ts": "sha256:dcb34adaf1cdee7578dde10770750196c768c34a78c78f064491f90e1db6c242",
+        "tests/conformance.test.ts": "sha256:77661931f58fb3afc6b99a24afa9b9563276419732d32a8612609d7f68870e7c",
+        "tests/fixtures.ts": "sha256:d0912f5e8944eef05c7d01d1b726def9632072c8b60c9ddc0c80e6d409f98c32",
+        "tests/mount-proof.test.ts": "sha256:67121219e8880004c63c13d03720c75ce2ee6e5fc718a1fcf239aac710f6de72"
       }
     },
     {

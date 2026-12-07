@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "id": "communications/twilio",
+  "domain": "communications",
+  "providerKind": "twilio",
+  "displayName": "Twilio Programmable Messaging (SMS REST 2010-04-01)",
+  "summary": "Exemplar zero-SDK Twilio SMS recipe implementing SmsTransport over pinned HTTPS with Basic Auth, E.164 and TCPA consent guards, Retry-After cooldown, and X-Twilio-Signature HMAC-SHA1 webhook verification.",
+  "providerApiVersion": "2010-04-01",
+  "regions": [
+    "US",
+    "NA",
+    "global"
+  ],
+  "capabilityTags": [
+    "sms",
+    "transactional-sms",
+    "marketing-sms",
+    "otp",
+    "dunning",
+    "messaging-service",
+    "webhooks"
+  ],
+  "status": "exemplar",
+  "openlupPlatformRange": "^1.8.0",
+  "testedAgainstPlatformVersion": "1.8.0",
+  "contractImports": [
+    "@openlup/platform/adapter-kit",
+    "@openlup/platform/communications/contracts"
+  ],
+  "conformanceRunner": {
+    "importPath": "@openlup/platform/communications/testing",
+    "exportName": "runSmsTransportConformance"
+  },
+  "sdkPolicy": "zero-dep-fetch",
+  "egressOrigins": [
+    "https://api.twilio.com"
+  ],
+  "webhookAuth": "hmac-sha1",
+  "browserSurface": {
+    "kind": "none"
+  },
+  "supportedCurrenciesPolicy": "not-applicable",
+  "staticCapabilities": {
+    "providerKind": "twilio",
+    "transactional": true,
+    "marketing": true,
+    "otp": true,
+    "dunning": true,
+    "messagingServiceId": true,
+    "idempotencyKey": true,
+    "webhookAuth": "hmac-sha1",
+    "egressGuarded": true
+  },
+  "wiring": {
+    "factoryExport": "createTwilioSmsTransport",
+    "configTypeExport": "CreateTwilioSmsTransportOptions",
+    "webhookVerifierExport": "createTwilioWebhookHandler",
+    "starterSeam": "owned/sms-transport.ts",
+    "starterMountSymbol": "createOwnedSmsTransport",
+    "webhookRoute": {
+      "method": "POST",
+      "suggestedPath": "/api/bff/communications/webhooks/twilio",
+      "ackStatus": 200,
+      "ackBody": "ok",
+      "transportAuthNote": "Twilio signs POST form webhooks using X-Twilio-Signature (base64 HMAC-SHA1 of the exact public HTTPS URL concatenated with sorted form key/value pairs)."
+    }
+  },
+  "credentials": [
+    {
+      "configKey": "accountSid",
+      "envSuggestion": "TWILIO_ACCOUNT_SID",
+      "secret": false,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "authToken",
+      "envSuggestion": "TWILIO_AUTH_TOKEN",
+      "secret": true,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "defaultMessagingServiceSid",
+      "envSuggestion": "TWILIO_MESSAGING_SERVICE_SID",
+      "secret": false,
+      "required": false,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "authTokens",
+      "envSuggestion": "TWILIO_AUTH_TOKEN",
+      "secret": true,
+      "required": true,
+      "target": "webhook",
+      "modes": [
+        "test",
+        "live"
+      ]
+    }
+  ],
+  "liveQualification": {
+    "status": "offline-protocol-only",
+    "checklist": "LIVE_QUALIFICATION.md"
+  },
+  "files": {
+    "serverEntry": "server/index.ts",
+    "clientContract": "server/client-contract.ts",
+    "conformanceTest": "tests/conformance.test.ts",
+    "mountProofTest": "tests/mount-proof.test.ts",
+    "liveQualificationDoc": "LIVE_QUALIFICATION.md",
+    "allFiles": [
+      "LIVE_QUALIFICATION.md",
+      "recipe.json",
+      "server/adapter.ts",
+      "server/client-contract.ts",
+      "server/index.ts",
+      "server/webhook.ts",
+      "tests/conformance.test.ts",
+      "tests/fixtures.ts",
+      "tests/mount-proof.test.ts"
+    ]
+  },
+  "proofCommands": {
+    "conformance": "npx vitest run recipes/communications/twilio/tests/conformance.test.ts",
+    "mountProof": "npx vitest run recipes/communications/twilio/tests/mount-proof.test.ts"
+  }
+}
