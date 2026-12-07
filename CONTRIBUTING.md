@@ -47,6 +47,14 @@ Or run the entire verification suite with:
 npm run verify
 ```
 
-## `index.json` Auto-Sync on Merge
+## `index.json` Auto-Sync & CI Workflows
 
-You do **not** need to hand-edit `index.json`. If you regenerate it locally (`npm run index:sync`) to verify your manifest, that's great; on merge to `main`, the `post-merge-index` GitHub Actions workflow automatically runs `npm run index:sync` and commits any `index.json` update so parallel recipe PRs never conflict on `index.json`.
+You do **not** need to hand-edit `index.json`. If you regenerate it locally (`npm run index:sync`) to verify your manifest, that's great; on merge to `main`, `post-merge-index.yml` automatically runs `npm run index:sync` and commits any `index.json` update so parallel recipe PRs never conflict on `index.json`.
+
+Automated workflows in `.github/workflows/`:
+
+- [`pr-recipe-verify.yml`](.github/workflows/pr-recipe-verify.yml): runs `typecheck`, `ast-grep`, `lint`, manifest validation, and affected Vitest suites (or full `npm test` on tooling/config changes) on every PR to `main`.
+- [`post-merge-index.yml`](.github/workflows/post-merge-index.yml): regenerates and commits `index.json` after merges to `main`.
+- [`rc-exemplar-canary.yml`](.github/workflows/rc-exemplar-canary.yml): tests all 41 recipes against candidate `@openlup/platform` release tags (`repository_dispatch` / `workflow_dispatch`).
+- [`nightly-compat-matrix.yml`](.github/workflows/nightly-compat-matrix.yml): runs `npm run verify` nightly against `@openlup/platform@latest` and updates `compatibility-matrix.json`.
+- [`upstream-drift-watch.yml`](.github/workflows/upstream-drift-watch.yml): runs `scripts/check-upstream-drift.ts --markdown` weekly to flag upstream provider API drift and catalog freshness.

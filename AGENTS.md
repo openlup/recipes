@@ -1,6 +1,6 @@
 # OpenLup Provider Recipes — Agent & Author Guide
 
-Status: standalone orientation and author guide for `openlup/recipes`.
+Status: standalone orientation and author guide for `openlup/recipes` (**41 recipes across 13 domains**, `@openlup/platform@^1.8.0`).
 
 Provider Recipes are small, zero-SDK (or structurally injected), source-owned adapters that implement OpenLup's neutral Tier 1 domain ports and run directly inside an adopter's store (`owned/adapters/<domain>/<provider>`).
 
@@ -52,4 +52,9 @@ npm run index:check
 # 5. Static isolation guardrails
 npm run ast-grep
 npm run lint
+
+# Or run the full verification suite in one command:
+npm run verify
 ```
+
+CI governance runs via 5 workflows in `.github/workflows/`: `pr-recipe-verify.yml`, `post-merge-index.yml`, `rc-exemplar-canary.yml`, `nightly-compat-matrix.yml`, and `upstream-drift-watch.yml` (see [README.md](README.md#ci-workflows-githubworkflows) and [CONTRIBUTING.md](CONTRIBUTING.md#indexjson-auto-sync--ci-workflows)).
