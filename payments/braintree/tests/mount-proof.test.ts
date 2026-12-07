@@ -143,6 +143,126 @@ describe("recipes/payments/braintree — Stage 3 real-flow mount proof (+ negati
     expect(() => emptyRegistry.requireAdapter("braintree")).toThrow();
   });
 
+  it("executes mounted createRefund, captureAuthorization, and event-delta refund webhook through PaymentProviderRegistry", async () => {
+    const fetchSpy = vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {
+      const body = JSON.parse(String(init?.body ?? "{}")) as { query: string; variables?: Record<string, unknown> };
+      if (body.query.includes("captureTransaction")) {
+        return new Response(
+          JSON.stringify({
+            data: {
+              captureTransaction: {
+                transaction: {
+                  id: "bt_cap_mount_01",
+                  status: "SETTLED",
+                  amount: { value: "64.99", currencyCode: "USD" },
+                  updatedAt: BRAINTREE_TEST_OCCURRED_AT,
+                },
+              },
+            },
+          }),
+          { status: 200, headers: { "content-type": "application/json" } },
+        );
+      }
+      if (body.query.includes("refundTransaction")) {
+        return new Response(
+          JSON.stringify({
+            data: {
+              refundTransaction: {
+                refund: {
+                  id: "bt_rf_mount_01",
+                  status: "SUBMITTED_FOR_SETTLEMENT",
+                  amount: { value: "20.00", currencyCode: "USD" },
+                },
+              },
+            },
+          }),
+          { status: 200, headers: { "content-type": "application/json" } },
+        );
+      }
+      if (body.query.includes("node(id: $id)")) {
+        return new Response(
+          JSON.stringify({
+            data: {
+              node: {
+                id: "bt_tx_mount_01",
+                status: "SETTLED",
+                amount: { value: "64.99", currencyCode: "USD" },
+                orderId: "intent-bt-mount-1",
+                customFields: [
+                  { name: "intentRef", value: "intent-bt-mount-1" },
+                  { name: "attemptRef", value: "attempt-bt-mount-1" },
+                ],
+                refunds: [
+                  { id: "bt_rf_mount_01", status: "SETTLED", amount: { value: "20.00", currencyCode: "USD" } },
+                ],
+                updatedAt: BRAINTREE_TEST_OCCURRED_AT,
+              },
+            },
+          }),
+          { status: 200, headers: { "content-type": "application/json" } },
+        );
+      }
+      throw new Error(`Unexpected GraphQL query: ${body.query}`);
+    });
+
+    const braintreeAdapter = createBraintreePaymentAdapter({
+      client: createBraintreeHttpClient({
+        mode: "test",
+        credentials: {
+          publicKey: BRAINTREE_TEST_CANARIES.publicKey,
+          privateKey: BRAINTREE_TEST_CANARIES.privateKey,
+        },
+        fetchImpl: fetchSpy as unknown as typeof fetch,
+      }),
+      mode: "test",
+      supportedCurrencies: ["USD"],
+    });
+
+    const registry = createPaymentProviderRegistry([braintreeAdapter]);
+    const mounted = registry.requireAdapter("braintree");
+
+    const captured = await mounted.captureAuthorization!({
+      providerAuthorizationRef: "bt_tx_mount_01",
+      providerIdempotencyKey: "idem-bt-mount-cap-1",
+      money: { amountMinor: 6499, currency: "USD" },
+      authorizedMoney: { amountMinor: 6499, currency: "USD" },
+    });
+    expect(captured).toMatchObject({
+      kind: "captured",
+      providerCaptureRef: "bt_cap_mount_01",
+      status: "succeeded",
+      money: { amountMinor: 6499, currency: "USD" },
+    });
+
+    const refunded = await mounted.createRefund!({
+      providerPaymentRef: "bt_tx_mount_01",
+      providerIdempotencyKey: "idem-bt-mount-ref-1",
+      money: { amountMinor: 2000, currency: "USD" },
+      reason: "partial_return",
+    });
+    expect(refunded).toMatchObject({
+      kind: "accepted",
+      providerRefundRef: "bt_rf_mount_01",
+      status: "pending",
+      money: { amountMinor: 2000, currency: "USD" },
+    });
+
+    const verifiedRefund = await mounted.verifyPort.verifyAndNormalize({
+      rawBody: new TextEncoder().encode("transaction_id=bt_tx_mount_01&refund_id=bt_rf_mount_01"),
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      receivedAt: BRAINTREE_TEST_OCCURRED_AT,
+    });
+    expect(verifiedRefund.kind).toBe("money");
+    if (verifiedRefund.kind !== "money") throw new Error("expected money");
+    expect(verifiedRefund.outcome).toBe("refunded");
+    expect(verifiedRefund.refund).toEqual({
+      kind: "event-delta",
+      operationId: "bt_rf_mount_01",
+      originalPaymentMoney: { amountMinor: 6499, currency: "USD" },
+      refundedMoney: { amountMinor: 2000, currency: "USD" },
+    });
+  });
+
   it("mounts Braintree into createPostgresProviderPaymentRail and prevents secret/PII leakage into SQL", async () => {
     const fetchSpy = vi.fn(async () =>
       new Response(

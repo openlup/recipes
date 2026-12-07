@@ -84,12 +84,41 @@ export interface AdyenCancelPaymentResponse {
   reference?: string;
 }
 
+export interface AdyenRefundPaymentRequest {
+  merchantAccount: string;
+  amount: AdyenAmount;
+  reference: string;
+  merchantRefundReason?: string;
+}
+
+export interface AdyenRefundPaymentResponse {
+  pspReference: string;
+  paymentPspReference: string;
+  status: "received";
+  amount: AdyenAmount;
+  reference?: string;
+}
+
+export interface AdyenCapturePaymentRequest {
+  merchantAccount: string;
+  amount: AdyenAmount;
+  reference: string;
+}
+
+export interface AdyenCapturePaymentResponse {
+  pspReference: string;
+  paymentPspReference: string;
+  status: "received";
+  amount: AdyenAmount;
+  reference?: string;
+}
+
 export interface AdyenRequestOptions {
   idempotencyKey: string;
   signal?: AbortSignal;
 }
 
-/** Narrow 3-method structural contract consumed by createAdyenPaymentAdapter. */
+/** Narrow structural contract consumed by createAdyenPaymentAdapter. */
 export interface AdyenCheckoutClient {
   createSession(
     request: AdyenCreateSessionRequest,
@@ -104,6 +133,16 @@ export interface AdyenCheckoutClient {
     request: AdyenCancelPaymentRequest,
     options: AdyenRequestOptions,
   ): Promise<AdyenCancelPaymentResponse>;
+  refundPayment?(
+    pspReference: string,
+    request: AdyenRefundPaymentRequest,
+    options: AdyenRequestOptions,
+  ): Promise<AdyenRefundPaymentResponse>;
+  capturePayment?(
+    pspReference: string,
+    request: AdyenCapturePaymentRequest,
+    options: AdyenRequestOptions,
+  ): Promise<AdyenCapturePaymentResponse>;
 }
 
 export interface AdyenHttpClientConfig {
@@ -353,6 +392,22 @@ export function createAdyenHttpClient(config: AdyenHttpClientConfig): Required<A
       const safeRef = assertSafeAdyenPathSegment(pspReference, "pspReference");
       return postJson<AdyenCancelPaymentResponse>(
         `/payments/${encodeURIComponent(safeRef)}/cancels`,
+        request,
+        options,
+      );
+    },
+    async refundPayment(pspReference, request, options) {
+      const safeRef = assertSafeAdyenPathSegment(pspReference, "pspReference");
+      return postJson<AdyenRefundPaymentResponse>(
+        `/payments/${encodeURIComponent(safeRef)}/refunds`,
+        request,
+        options,
+      );
+    },
+    async capturePayment(pspReference, request, options) {
+      const safeRef = assertSafeAdyenPathSegment(pspReference, "pspReference");
+      return postJson<AdyenCapturePaymentResponse>(
+        `/payments/${encodeURIComponent(safeRef)}/captures`,
         request,
         options,
       );

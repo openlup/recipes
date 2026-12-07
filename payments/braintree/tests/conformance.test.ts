@@ -69,10 +69,13 @@ describe("recipes/payments/braintree — Stage 1 & Stage 2 conformance + securit
 
     expect(fixture.cancelRequests.length).toBeGreaterThanOrEqual(2);
     expect(fixture.unattendedRequests.length).toBeGreaterThan(0);
+    expect(fixture.refundRequests.length).toBeGreaterThanOrEqual(2);
+    expect(fixture.captureRequests.length).toBeGreaterThanOrEqual(2);
 
-    expect("refundCreate" in fixture.adapter).toBe(false);
-    expect("refundCreate" in fixture.adapter.attemptPort).toBe(false);
-    expect("refundCreate" in fixture.adapter.readbackPort).toBe(false);
+    expect(typeof fixture.adapter.createRefund).toBe("function");
+    expect(typeof fixture.adapter.captureAuthorization).toBe("function");
+    expect(report.cases.filter((row) => row.name === "refundCreate capability and refusals")).toHaveLength(2);
+    expect(report.cases.filter((row) => row.name === "authorizationCaptureSplit capability and refusals")).toHaveLength(2);
 
     assertNoCanaryLeak(report);
     fixture.fake.assertDrained();
@@ -228,6 +231,9 @@ describe("recipes/payments/braintree — Stage 1 & Stage 2 conformance + securit
         async chargePaymentMethod() {
           throw new Error("unused");
         },
+        async chargeUsBankAccount() {
+          throw new Error("unused");
+        },
         async createClientToken() {
           throw new Error("unused");
         },
@@ -236,6 +242,12 @@ describe("recipes/payments/braintree — Stage 1 & Stage 2 conformance + securit
           return nextTx as never;
         },
         async reverseTransaction() {
+          throw new Error("unused");
+        },
+        async refundTransaction() {
+          throw new Error("unused");
+        },
+        async captureTransaction() {
           throw new Error("unused");
         },
       },
@@ -293,6 +305,192 @@ describe("recipes/payments/braintree — Stage 1 & Stage 2 conformance + securit
       methodKind: "venmo",
       status: "active",
     });
+
+    // Targeted refund_id notification emits event-delta for the matching refund node; unknown refund_id refuses as signature.
+    nextTx = {
+      id: "bt_tx_multi_ref",
+      status: "SETTLED",
+      amount: { value: "50.00", currencyCode: "USD" },
+      refunds: [
+        { id: "bt_rf_a", status: "SETTLED", amount: { value: "10.00", currencyCode: "USD" } },
+        { id: "bt_rf_b", status: "SETTLED", amount: { value: "15.00", currencyCode: "USD" } },
+      ],
+      updatedAt: BRAINTREE_TEST_OCCURRED_AT,
+    };
+    const targetedDelta = await adapter.verifyPort.verifyAndNormalize({
+      rawBody: new TextEncoder().encode(
+        JSON.stringify({ transactionId: "bt_tx_multi_ref", refundId: "bt_rf_b" }),
+      ),
+      headers: { "content-type": "application/json" },
+      receivedAt: BRAINTREE_TEST_OCCURRED_AT,
+    });
+    expect(targetedDelta.kind).toBe("money");
+    if (targetedDelta.kind !== "money") throw new Error("expected money");
+    expect(targetedDelta.outcome).toBe("refunded");
+    expect(targetedDelta.refund).toEqual({
+      kind: "event-delta",
+      operationId: "bt_rf_b",
+      originalPaymentMoney: { amountMinor: 5000, currency: "USD" },
+      refundedMoney: { amountMinor: 1500, currency: "USD" },
+    });
+
+    expect(
+      await adapter.verifyPort.verifyAndNormalize({
+        rawBody: new TextEncoder().encode("transaction_id=bt_tx_multi_ref&refund_id=bt_rf_unknown"),
+        headers: { "content-type": "application/x-www-form-urlencoded" },
+        receivedAt: BRAINTREE_TEST_OCCURRED_AT,
+      }),
+    ).toEqual({ kind: "refusal", reason: "signature" });
+
+    // Multi-refund snapshot without refund_id falls back to cumulative-snapshot.
+    const multiSnapshot = await adapter.verifyPort.verifyAndNormalize(
+      buildBraintreeWebhookInput("bt_tx_multi_ref"),
+    );
+    expect(multiSnapshot.kind).toBe("money");
+    if (multiSnapshot.kind !== "money") throw new Error("expected money");
+    expect(multiSnapshot.refund).toEqual({
+      kind: "cumulative-snapshot",
+      operationId: "braintree:refund:bt_tx_multi_ref:2500",
+      originalPaymentMoney: { amountMinor: 5000, currency: "USD" },
+      refundedMoney: { amountMinor: 2500, currency: "USD" },
+    });
+  });
+
+  it("executes GraphQL chargeUsBankAccount (ACH), refundTransaction, and captureTransaction with zero-I/O pre-dispatch refusals", async () => {
+    const calls: Array<{ query: string; variables: Record<string, unknown> }> = [];
+    const liveFetch = vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {
+      const body = JSON.parse(String(init?.body ?? "{}")) as {
+        query: string;
+        variables: Record<string, unknown>;
+      };
+      calls.push(body);
+      if (body.query.includes("chargeUsBankAccount")) {
+        return new Response(
+          JSON.stringify({
+            data: {
+              chargeUsBankAccount: {
+                transaction: {
+                  id: "bt_tx_ach_01",
+                  status: "SUBMITTED_FOR_SETTLEMENT",
+                  amount: { value: "42.50", currencyCode: "USD" },
+                  paymentMethod: { id: "bt_pm_ach_01", details: { __typename: "UsBankAccountDetails" } },
+                  createdAt: BRAINTREE_TEST_OCCURRED_AT,
+                  updatedAt: BRAINTREE_TEST_OCCURRED_AT,
+                },
+              },
+            },
+          }),
+          { status: 200, headers: { "content-type": "application/json" } },
+        );
+      }
+      if (body.query.includes("refundTransaction")) {
+        return new Response(
+          JSON.stringify({
+            data: {
+              refundTransaction: {
+                refund: {
+                  id: "bt_rf_http_01",
+                  status: "SUBMITTED_FOR_SETTLEMENT",
+                  amount: { value: "12.50", currencyCode: "USD" },
+                },
+              },
+            },
+          }),
+          { status: 200, headers: { "content-type": "application/json" } },
+        );
+      }
+      if (body.query.includes("captureTransaction")) {
+        return new Response(
+          JSON.stringify({
+            data: {
+              captureTransaction: {
+                transaction: {
+                  id: "bt_cap_http_01",
+                  status: "SETTLED",
+                  amount: { value: "42.50", currencyCode: "USD" },
+                  updatedAt: BRAINTREE_TEST_OCCURRED_AT,
+                },
+              },
+            },
+          }),
+          { status: 200, headers: { "content-type": "application/json" } },
+        );
+      }
+      throw new Error(`Unexpected GraphQL query: ${body.query}`);
+    });
+
+    const adapter = createBraintreePaymentAdapter({
+      client: createBraintreeHttpClient({
+        mode: "test",
+        credentials: {
+          publicKey: BRAINTREE_TEST_CANARIES.publicKey,
+          privateKey: BRAINTREE_TEST_CANARIES.privateKey,
+        },
+        fetchImpl: liveFetch as unknown as typeof fetch,
+      }),
+      mode: "test",
+      supportedCurrencies: ["USD"],
+    });
+
+    // 1. ACH vault charge via chargeUsBankAccount
+    const achExec = await adapter.attemptPort.execute({
+      attemptRef: "att-bt-ach-1",
+      intentRef: "int-bt-ach-1",
+      fingerprint: "fp-bt-ach-1",
+      providerIdempotencyKey: "idem-bt-ach-1",
+      money: { amountMinor: 4250, currency: "USD" },
+      mode: "test",
+      purpose: "renewal-unattended",
+      orderMode: "subscription_cycle",
+      customerRef: "bt_cust_ach_1",
+      methodSelection: { family: "ach" },
+      storedMethod: { reference: "bt_pm_ach_01", mandate: {} },
+    });
+    expect(achExec.dispatch).toEqual({ kind: "dispatched", providerPaymentRef: "bt_tx_ach_01" });
+    expect(calls[0]!.query).toContain("chargeUsBankAccount");
+
+    // 2. createRefund via refundTransaction
+    const refundRes = await adapter.createRefund!({
+      providerPaymentRef: "bt_tx_ach_01",
+      providerIdempotencyKey: "idem-bt-ref-1",
+      money: { amountMinor: 1250, currency: "USD" },
+      reason: "duplicate_charge",
+    });
+    expect(refundRes).toMatchObject({
+      kind: "accepted",
+      providerRefundRef: "bt_rf_http_01",
+      status: "pending",
+      money: { amountMinor: 1250, currency: "USD" },
+    });
+    expect(calls[1]!.query).toContain("refundTransaction");
+
+    // 3. captureAuthorization via captureTransaction
+    const captureRes = await adapter.captureAuthorization!({
+      providerAuthorizationRef: "bt_tx_ach_01",
+      providerIdempotencyKey: "idem-bt-cap-1",
+      money: { amountMinor: 4250, currency: "USD" },
+      authorizedMoney: { amountMinor: 4250, currency: "USD" },
+      finalCapture: true,
+    });
+    expect(captureRes).toMatchObject({
+      kind: "captured",
+      providerCaptureRef: "bt_cap_http_01",
+      status: "succeeded",
+      money: { amountMinor: 4250, currency: "USD" },
+    });
+    expect(calls[2]!.query).toContain("captureTransaction");
+
+    // 4. Zero-I/O refusal when capture exceeds authorizedMoney
+    const callsBefore = calls.length;
+    const exceeded = await adapter.captureAuthorization!({
+      providerAuthorizationRef: "bt_tx_ach_01",
+      providerIdempotencyKey: "idem-bt-cap-over",
+      money: { amountMinor: 4251, currency: "USD" },
+      authorizedMoney: { amountMinor: 4250, currency: "USD" },
+    });
+    expect(exceeded.kind).toBe("refused");
+    expect(calls.length).toBe(callsBefore);
+    assertNoCanaryLeak({ achExec, refundRes, captureRes, exceeded });
   });
 
   it("rejects planted-defect negative controls in runPaymentAdapterConformance", async () => {
@@ -301,14 +499,11 @@ describe("recipes/payments/braintree — Stage 1 & Stage 2 conformance + securit
       ...subject,
       adapter: {
         ...subject.adapter,
-        readbackPort: {
-          ...subject.adapter.readbackPort,
-          refundCreate: async () => undefined,
-        },
+        createRefund: undefined,
       },
     }));
     await expect(runPaymentAdapterConformance(brokenSubjects)).rejects.toThrow(
-      "payment_adapter_conformance:refundCreate structurally unsupported",
+      "payment_adapter_conformance:refundCreate method present",
     );
   });
 });

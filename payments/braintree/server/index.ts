@@ -24,7 +24,9 @@ export {
   toSafeBraintreeDiagnosticCode,
 } from "./client-contract.js";
 export type {
+  BraintreeCaptureTransactionRequest,
   BraintreeChargePaymentMethodRequest,
+  BraintreeChargeUsBankAccountRequest,
   BraintreeClient,
   BraintreeClientTokenResource,
   BraintreeCreateClientTokenRequest,
@@ -35,6 +37,7 @@ export type {
   BraintreeMode,
   BraintreeMoney,
   BraintreeRefundNode,
+  BraintreeRefundTransactionRequest,
   BraintreeRequestOptions,
   BraintreeTransactionResource,
   BraintreeTransactionStatus,

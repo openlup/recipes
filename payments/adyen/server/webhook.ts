@@ -3,6 +3,7 @@ import { classifyPaymentFailure, type PaymentFailureHint } from "@openlup/core/p
 import { MAX_WEBHOOK_BODY_BYTES, timingSafeStringEqual } from "@openlup/platform/http";
 import type {
   PaymentMoney,
+  PaymentRefundObservation,
   PaymentRefusalEnvelope,
   PaymentVerifyNormalizePort,
   VerifiedMethodEvidence,
@@ -182,6 +183,40 @@ function parseStrictMoney(
   return { amountMinor: amount.value, currency: amount.currency };
 }
 
+function parseOriginalPaymentMoney(
+  additionalData: Record<string, unknown>,
+  refundedMoney: PaymentMoney,
+): { status: "absent" } | { status: "invalid" } | { status: "valid"; money: PaymentMoney } {
+  const rawValue =
+    additionalData.authorisedAmountValue ?? additionalData["metadata.originalAmountMinor"];
+  const rawCurrency =
+    additionalData.authorisedAmountCurrency ?? additionalData["metadata.originalAmountCurrency"];
+  if (rawValue === undefined && rawCurrency === undefined) {
+    return { status: "absent" };
+  }
+  let parsedValue: number;
+  if (typeof rawValue === "number") {
+    parsedValue = rawValue;
+  } else if (typeof rawValue === "string" && /^[1-9][0-9]*$/u.test(rawValue.trim())) {
+    parsedValue = Number(rawValue.trim());
+  } else {
+    return { status: "invalid" };
+  }
+  if (!Number.isSafeInteger(parsedValue) || parsedValue < refundedMoney.amountMinor) {
+    return { status: "invalid" };
+  }
+  const currency =
+    rawCurrency === undefined
+      ? refundedMoney.currency
+      : typeof rawCurrency === "string"
+        ? rawCurrency.trim()
+        : "";
+  if (currency !== refundedMoney.currency) {
+    return { status: "invalid" };
+  }
+  return { status: "valid", money: { amountMinor: parsedValue, currency } };
+}
+
 export function createAdyenWebhookVerifier(
   config: AdyenWebhookVerifierConfig,
 ): PaymentVerifyNormalizePort {
@@ -354,8 +389,10 @@ export function createAdyenWebhookVerifier(
       }
 
       let outcome: VerifiedPaymentEvidence["outcome"];
+      let evidenceMoney: PaymentMoney = money;
       let capturedAmountBasis: VerifiedPaymentEvidence["capturedAmountBasis"];
       let refusalEnvelope: PaymentRefusalEnvelope | undefined;
+      let refundObservation: PaymentRefundObservation | undefined;
       let reusableMethod: VerifiedReusableMethod | undefined;
 
       switch (eventCode) {
@@ -400,13 +437,30 @@ export function createAdyenWebhookVerifier(
           break;
         }
         case "REFUND": {
-          if (success !== "true") {
-            return refusal("unsupported-event");
+          if (success === "true") {
+            const originalCheck = parseOriginalPaymentMoney(additionalData, money);
+            if (originalCheck.status === "invalid") {
+              return refusal("malformed");
+            }
+            const originalPaymentMoney =
+              originalCheck.status === "valid" ? originalCheck.money : money;
+            evidenceMoney = originalPaymentMoney;
+            outcome = "refunded";
+            refundObservation = {
+              kind: "event-delta",
+              operationId: pspReference,
+              originalPaymentMoney,
+              refundedMoney: money,
+            };
+          } else {
+            outcome = "failed";
+            refusalEnvelope = mapAdyenRefusal(readString(item, "reason"), "refund_failed");
           }
-          // Adyen REFUND webhooks carry only the delta amount without echoing
-          // originalPaymentMoney; emit outcome: "refunded" honestly without
-          // fabricating original payment totals.
-          outcome = "refunded";
+          break;
+        }
+        case "REFUND_FAILED": {
+          outcome = "failed";
+          refusalEnvelope = mapAdyenRefusal(readString(item, "reason"), "refund_failed");
           break;
         }
         case "CHARGEBACK":
@@ -433,13 +487,15 @@ export function createAdyenWebhookVerifier(
         intentRef,
         attemptRef,
         outcome,
-        money,
+        money: evidenceMoney,
+        ...(refundObservation ? { refund: refundObservation } : {}),
       });
 
       const auditPayload: Record<string, unknown> = {
         eventCode,
         paymentMethod: paymentMethod ?? null,
         merchantReference: merchantReference || null,
+        ...(refundObservation ? { refundOperationId: refundObservation.operationId } : {}),
       };
 
       const evidence: VerifiedPaymentEvidence = {
@@ -453,9 +509,10 @@ export function createAdyenWebhookVerifier(
         intentRef,
         attemptRef,
         outcome,
-        money,
+        money: evidenceMoney,
         ...(capturedAmountBasis ? { capturedAmountBasis } : {}),
         ...(refusalEnvelope ? { refusal: refusalEnvelope } : {}),
+        ...(refundObservation ? { refund: refundObservation } : {}),
         ...(reusableMethod ? { reusableMethod } : {}),
       };
 
