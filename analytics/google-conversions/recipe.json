@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "id": "analytics/google-conversions",
+  "domain": "analytics",
+  "providerKind": "google_conversions",
+  "displayName": "Google GA4 Measurement Protocol (Enhanced Conversions)",
+  "summary": "Zero-SDK Google GA4 Measurement Protocol v2 & Enhanced Conversions recipe over pinned HTTPS with SHA-256 user_data hashing, Consent Mode v2 signals, transaction_id/event_id deduplication, and Retry-After cooldown.",
+  "providerApiVersion": "GA4 Measurement Protocol v2",
+  "regions": [
+    "US",
+    "global"
+  ],
+  "capabilityTags": [
+    "conversion-events",
+    "ga4",
+    "enhanced-conversions",
+    "sha256-pii",
+    "deduplication",
+    "batch",
+    "consent-gated"
+  ],
+  "status": "verified",
+  "openlupPlatformRange": "^1.8.0",
+  "testedAgainstPlatformVersion": "1.8.0",
+  "contractImports": [
+    "@openlup/platform/marketing",
+    "@openlup/platform/marketing/contracts",
+    "@openlup/platform/marketing/server",
+    "@openlup/platform/adapter-kit"
+  ],
+  "conformanceRunner": {
+    "importPath": "@openlup/platform/marketing/testing",
+    "exportName": "runConversionEventPortConformance"
+  },
+  "sdkPolicy": "zero-dep-fetch",
+  "egressOrigins": [
+    "https://www.google-analytics.com"
+  ],
+  "webhookAuth": "none",
+  "browserSurface": {
+    "kind": "none"
+  },
+  "supportedCurrenciesPolicy": "host-configured",
+  "staticCapabilities": {
+    "providerKind": "google_conversions",
+    "supportedEvents": [
+      "add_to_cart",
+      "begin_checkout",
+      "custom",
+      "lead",
+      "purchase",
+      "refund",
+      "subscribe",
+      "view_item"
+    ],
+    "supportsBatch": true,
+    "maxBatchSize": 25,
+    "supportsDeduplication": true,
+    "requiresHashedIdentifiers": true
+  },
+  "wiring": {
+    "factoryExport": "createGoogleConversionsAdapter",
+    "configTypeExport": "CreateGoogleConversionsAdapterOptions",
+    "starterSeam": "owned/conversion-events.ts",
+    "starterMountSymbol": "createOwnedConversionEventPort"
+  },
+  "credentials": [
+    {
+      "configKey": "measurementId",
+      "envSuggestion": "GOOGLE_GA4_MEASUREMENT_ID",
+      "secret": false,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "apiSecret",
+      "envSuggestion": "GOOGLE_GA4_API_SECRET",
+      "secret": true,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    }
+  ],
+  "liveQualification": {
+    "status": "offline-protocol-only",
+    "checklist": "LIVE_QUALIFICATION.md"
+  },
+  "files": {
+    "serverEntry": "server/index.ts",
+    "clientContract": "server/client-contract.ts",
+    "conformanceTest": "tests/conformance.test.ts",
+    "mountProofTest": "tests/mount-proof.test.ts",
+    "liveQualificationDoc": "LIVE_QUALIFICATION.md",
+    "allFiles": [
+      "LIVE_QUALIFICATION.md",
+      "recipe.json",
+      "server/adapter.ts",
+      "server/client-contract.ts",
+      "server/index.ts",
+      "tests/conformance.test.ts",
+      "tests/fixtures.ts",
+      "tests/mount-proof.test.ts"
+    ]
+  },
+  "proofCommands": {
+    "conformance": "npx vitest run analytics/google-conversions/tests/conformance.test.ts",
+    "mountProof": "npx vitest run analytics/google-conversions/tests/mount-proof.test.ts"
+  }
+}

@@ -1,0 +1,26 @@
+export {
+  DEFAULT_POSTHOG_MAX_BATCH_SIZE,
+  POSTHOG_PROVIDER_KIND,
+  POSTHOG_STATIC_CAPABILITIES,
+  POSTHOG_SUPPORTED_EVENTS,
+  createPostHogConversionAdapter,
+  mapConversionEventToPostHogRecord,
+  projectPostHogStaticCapabilities,
+  type CreatePostHogConversionAdapterOptions,
+} from "./adapter.js";
+export {
+  POSTHOG_ALLOWED_DEFAULT_ORIGINS,
+  POSTHOG_EU_ORIGIN,
+  POSTHOG_US_ORIGIN,
+  PostHogClientError,
+  assertValidPostHogApiKey,
+  assertValidPostHogOrigin,
+  createPostHogHttpClient,
+  type FetchLike,
+  type PostHogBatchRequestBody,
+  type PostHogBatchResponseBody,
+  type PostHogClient,
+  type PostHogEventProperties,
+  type PostHogEventRecord,
+  type PostHogHttpClientOptions,
+} from "./client-contract.js";

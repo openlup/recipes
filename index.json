@@ -301,6 +301,202 @@
       }
     },
     {
+      "id": "analytics/google-conversions",
+      "domain": "analytics",
+      "providerKind": "google_conversions",
+      "displayName": "Google GA4 Measurement Protocol (Enhanced Conversions)",
+      "summary": "Zero-SDK Google GA4 Measurement Protocol v2 & Enhanced Conversions recipe over pinned HTTPS with SHA-256 user_data hashing, Consent Mode v2 signals, transaction_id/event_id deduplication, and Retry-After cooldown.",
+      "providerApiVersion": "GA4 Measurement Protocol v2",
+      "status": "verified",
+      "regions": [
+        "US",
+        "global"
+      ],
+      "capabilityTags": [
+        "conversion-events",
+        "ga4",
+        "enhanced-conversions",
+        "sha256-pii",
+        "deduplication",
+        "batch",
+        "consent-gated"
+      ],
+      "contractImports": [
+        "@openlup/platform/marketing",
+        "@openlup/platform/marketing/contracts",
+        "@openlup/platform/marketing/server",
+        "@openlup/platform/adapter-kit"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "none",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/conversion-events.ts",
+      "credentialKeys": [
+        "GOOGLE_GA4_MEASUREMENT_ID",
+        "GOOGLE_GA4_API_SECRET"
+      ],
+      "openlupPlatformRange": "^1.8.0",
+      "testedAgainstPlatformVersion": "1.8.0",
+      "manifestPath": "analytics/google-conversions/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:3211774d7f08ebc7590048ed1bc376995e6c164b839d30fda2a71a4633fd6448",
+        "recipe.json": "sha256:cf98f00753da1bcb0c6aea0da7d3426ec7b3125ac0fa6e514f9e0f6fd9d82270",
+        "server/adapter.ts": "sha256:f6e8f26522b334e3b6558504a9de7dac52e7638e3fb34202c6be890e9f60b533",
+        "server/client-contract.ts": "sha256:bedd1b9125eff78ceeeb679feff56d7f4a8171b5c214145042fa3743756d3934",
+        "server/index.ts": "sha256:e811c73bbd6b7a57819e7f6ee2995b9726a7cb5d1924db05d1e03d6aac20340d",
+        "tests/conformance.test.ts": "sha256:2ada3345dd0f1b350e25e283eb8638e1b01af231c3dfced2e5f26415d9f049ce",
+        "tests/fixtures.ts": "sha256:0a92d1bff4dead95edd269c8b0448fabd49899d031d36f9c30e1eb4d1f3db81e",
+        "tests/mount-proof.test.ts": "sha256:f7b83bf900f9cb5c992aecf299151c8b63c4e97d2e0641f0f4acffee3339dba7"
+      }
+    },
+    {
+      "id": "analytics/meta-capi",
+      "domain": "analytics",
+      "providerKind": "meta_capi",
+      "displayName": "Meta Conversions API (Graph API v21.0)",
+      "summary": "Exemplar zero-SDK Meta Conversions API v21.0 recipe over pinned HTTPS with Bearer token auth, SHA-256 PII normalization, consent gating, event_id deduplication, test_event_code support, and Retry-After cooldown.",
+      "providerApiVersion": "Graph API v21.0",
+      "status": "exemplar",
+      "regions": [
+        "US",
+        "global"
+      ],
+      "capabilityTags": [
+        "conversion-events",
+        "capi",
+        "sha256-pii",
+        "deduplication",
+        "batch",
+        "consent-gated"
+      ],
+      "contractImports": [
+        "@openlup/platform/marketing",
+        "@openlup/platform/marketing/contracts",
+        "@openlup/platform/marketing/server",
+        "@openlup/platform/adapter-kit"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "none",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/conversion-events.ts",
+      "credentialKeys": [
+        "META_CAPI_PIXEL_ID",
+        "META_CAPI_ACCESS_TOKEN",
+        "META_CAPI_TEST_EVENT_CODE"
+      ],
+      "openlupPlatformRange": "^1.8.0",
+      "testedAgainstPlatformVersion": "1.8.0",
+      "manifestPath": "analytics/meta-capi/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:1a0375a84efe54a1104272cbcceb7c9b96822aab9969ff93dae6eb5084846026",
+        "recipe.json": "sha256:bbfa0f0a36c1a0632745e4782382bd80a8ecf5f1d3012700f5963239308c9d10",
+        "server/adapter.ts": "sha256:cd1a2429b158c39d8381ae8630605e12b50b1bdd5b17220aa09a09d505dff0f8",
+        "server/client-contract.ts": "sha256:eeab937df17f359d2fc25697381250e2bb5dca29e55b9c659ad4b21ac3766339",
+        "server/index.ts": "sha256:095876abe9bea7dfb0c892a89268be5d77e66c64f748b22d30cf125c5ace43a3",
+        "tests/conformance.test.ts": "sha256:06067866b5f3f8ede381b4811995e8ce301a988335c8a03d1cd3332bfe56b332",
+        "tests/fixtures.ts": "sha256:c5c7642b44752ec534c2f55181aec09b20dbf99bab3849b53225bd27ef285c00",
+        "tests/mount-proof.test.ts": "sha256:4f447d85da3bca626bd444f44293f7a5cfddc37631e0f95b033a93abe00875bb"
+      }
+    },
+    {
+      "id": "analytics/posthog",
+      "domain": "analytics",
+      "providerKind": "posthog",
+      "displayName": "PostHog Capture & Batch API",
+      "summary": "Zero-SDK PostHog Capture & Batch API recipe over host-configurable pinned HTTPS (US/EU cloud or self-hosted) with $insert_id deduplication, SHA-256 hashed distinct_id/properties, consent gating, and Retry-After cooldown.",
+      "providerApiVersion": "Capture/Batch API v1",
+      "status": "verified",
+      "regions": [
+        "US",
+        "EU",
+        "global"
+      ],
+      "capabilityTags": [
+        "conversion-events",
+        "posthog",
+        "sha256-pii",
+        "deduplication",
+        "batch",
+        "consent-gated"
+      ],
+      "contractImports": [
+        "@openlup/platform/marketing",
+        "@openlup/platform/marketing/contracts",
+        "@openlup/platform/marketing/server",
+        "@openlup/platform/adapter-kit"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "none",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/conversion-events.ts",
+      "credentialKeys": [
+        "POSTHOG_PROJECT_API_KEY",
+        "POSTHOG_HOST"
+      ],
+      "openlupPlatformRange": "^1.8.0",
+      "testedAgainstPlatformVersion": "1.8.0",
+      "manifestPath": "analytics/posthog/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:b5a3f2b25f1189074647100c042e399335b56ba0cceb52e74120464bf4b0dc4f",
+        "recipe.json": "sha256:9235f8cc0fa639d47e0ca226673c92e1d856ccbc55337c0b8f561887445b4b94",
+        "server/adapter.ts": "sha256:a64260508e803459e49c0aeecfdc99fab6257108e0945d1fe2cd30f580dc99d8",
+        "server/client-contract.ts": "sha256:b835f3e23e250ce47543a660a0ee5c5eba837f5ceb2c7bed9cc5e7534fa45d49",
+        "server/index.ts": "sha256:4b1c1b340a4e8e9c7337f77ac4a8d272193ab6f35d0852a555263ef1a68ff014",
+        "tests/conformance.test.ts": "sha256:142731b7c1277c584189edfcfb687109494d82eb8935f9da3eaa543ad3caf828",
+        "tests/fixtures.ts": "sha256:e38db9cae8ddb04e8ea743030bb9cb444063fc7f9a362a252b105232979de3b2",
+        "tests/mount-proof.test.ts": "sha256:7401b523436a0ee1304540edd40989f3b1d6e67ef9a4ae4d63858cbac6c93418"
+      }
+    },
+    {
+      "id": "analytics/tiktok-events",
+      "domain": "analytics",
+      "providerKind": "tiktok_events",
+      "displayName": "TikTok Events API (v1.3)",
+      "summary": "Zero-SDK TikTok Events API v1.3 recipe over pinned HTTPS with Access-Token header auth, event_source web, SHA-256 PII normalization, consent gating, event_id deduplication, test_event_code support, and Retry-After cooldown.",
+      "providerApiVersion": "Events API v1.3",
+      "status": "verified",
+      "regions": [
+        "US",
+        "global"
+      ],
+      "capabilityTags": [
+        "conversion-events",
+        "tiktok",
+        "sha256-pii",
+        "deduplication",
+        "batch",
+        "consent-gated"
+      ],
+      "contractImports": [
+        "@openlup/platform/marketing",
+        "@openlup/platform/marketing/contracts",
+        "@openlup/platform/marketing/server",
+        "@openlup/platform/adapter-kit"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "none",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/conversion-events.ts",
+      "credentialKeys": [
+        "TIKTOK_PIXEL_CODE",
+        "TIKTOK_EVENTS_ACCESS_TOKEN",
+        "TIKTOK_TEST_EVENT_CODE"
+      ],
+      "openlupPlatformRange": "^1.8.0",
+      "testedAgainstPlatformVersion": "1.8.0",
+      "manifestPath": "analytics/tiktok-events/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:293763bf28b7f512e0b9f457253a0d27d65a6b1986c06fe8df93c9556aaa42be",
+        "recipe.json": "sha256:982632f541514cadc7878df0db1fbdc0fdd446ecaee1f6a77c8c900f3df92847",
+        "server/adapter.ts": "sha256:c77bb4cfeb8a2b01aa2ab83cbe19631c6e297f8c5403d39115f26ff9e2a5330c",
+        "server/client-contract.ts": "sha256:1f593705346b8013bfa3809b9567e196ea47413768ca849749612816bced2dba",
+        "server/index.ts": "sha256:64bcf6c2da4d39e6ac5ad71436ff40e38c9c2cd0305463301f391d3191e31a53",
+        "tests/conformance.test.ts": "sha256:544f1a2d29307600b0ce9f388192267be8d75d1feff78017da7b73d513b0d299",
+        "tests/fixtures.ts": "sha256:20566c03ea6365b4f6556b43d36a5a32cb316eb1b6fad2953e63c1001b8fa7c7",
+        "tests/mount-proof.test.ts": "sha256:1b6925138cdcec3e730a692b9cdf7bceb579cebbb5287f5553457f3d314efd6d"
+      }
+    },
+    {
       "id": "channels/shopify",
       "domain": "channels",
       "providerKind": "shopify",
