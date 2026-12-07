@@ -1,0 +1,25 @@
+name: Upstream Drift Watch
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  drift-watch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Run upstream drift and catalog freshness report
+        run: |
+          node --experimental-strip-types scripts/check-upstream-drift.ts --markdown >> "$GITHUB_STEP_SUMMARY"
