@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "id": "invoicing/fakturownia",
+  "domain": "invoicing",
+  "providerKind": "fakturownia",
+  "displayName": "Fakturownia REST API (v1)",
+  "summary": "Zero-SDK Fakturownia REST API v1 InvoiceProviderPort exemplar with idempotent oid issue/full-reversal correction, exact absence/found proof readback, fail-closed zero-I/O remote void refusal, and pinned account HTTPS egress.",
+  "providerApiVersion": "v1",
+  "regions": [
+    "PL",
+    "EU"
+  ],
+  "capabilityTags": [
+    "invoicing",
+    "vat-invoice",
+    "credit-note",
+    "idempotent-recovery",
+    "eu-invoicing"
+  ],
+  "status": "exemplar",
+  "openlupPlatformRange": "^1.8.0",
+  "testedAgainstPlatformVersion": "1.8.0",
+  "contractImports": [
+    "@openlup/platform/invoicing/contracts",
+    "@openlup/platform/adapter-kit"
+  ],
+  "conformanceRunner": {
+    "importPath": "@openlup/platform/invoicing",
+    "exportName": "runInvoiceAdapterConformance"
+  },
+  "sdkPolicy": "zero-dep-fetch",
+  "egressOrigins": [
+    "https://{account}.fakturownia.pl"
+  ],
+  "webhookAuth": "none",
+  "browserSurface": {
+    "kind": "none"
+  },
+  "supportedCurrenciesPolicy": "not-applicable",
+  "staticCapabilities": {
+    "version": "invoicing.capabilities.v1",
+    "providerRef": "fakturownia",
+    "fiscalScope": {
+      "scopeRef": "fakturownia.rest.v1",
+      "version": "1"
+    },
+    "policies": {
+      "identifierRef": "host.identifier.v1",
+      "taxRef": "host.tax.v1",
+      "roundingRef": "host.rounding.v1"
+    },
+    "documentKinds": [
+      "vat",
+      "receipt",
+      "correction"
+    ],
+    "correctionKinds": [
+      "full_reversal"
+    ],
+    "numberingOwner": "provider",
+    "sellerTiming": "first_claim",
+    "operations": {
+      "issue": {
+        "supported": true
+      },
+      "correction": {
+        "supported": true
+      },
+      "recovery": {
+        "supported": true
+      },
+      "readback": {
+        "supported": true
+      },
+      "exactAbsence": {
+        "supported": true
+      },
+      "artifact": {
+        "supported": false,
+        "reason": "host_required"
+      },
+      "clearance": {
+        "supported": false,
+        "reason": "host_required"
+      },
+      "settlement": {
+        "supported": false,
+        "reason": "host_required"
+      },
+      "companyLookup": {
+        "supported": false,
+        "reason": "host_required"
+      },
+      "remoteVoid": {
+        "supported": false,
+        "reason": "not_implemented"
+      }
+    },
+    "defaultOff": true
+  },
+  "wiring": {
+    "factoryExport": "createFakturowniaInvoiceProvider",
+    "configTypeExport": "FakturowniaInvoiceProviderOptions",
+    "starterSeam": "owned/invoice-provider.ts",
+    "starterMountSymbol": "createOwnedInvoiceProvider"
+  },
+  "credentials": [
+    {
+      "configKey": "accountSubdomain",
+      "envSuggestion": "FAKTUROWNIA_ACCOUNT_SUBDOMAIN",
+      "secret": false,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "apiToken",
+      "envSuggestion": "FAKTUROWNIA_API_TOKEN",
+      "secret": true,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "departmentId",
+      "envSuggestion": "FAKTUROWNIA_DEPARTMENT_ID",
+      "secret": false,
+      "required": false,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    }
+  ],
+  "liveQualification": {
+    "status": "offline-protocol-only",
+    "checklist": "LIVE_QUALIFICATION.md"
+  },
+  "files": {
+    "serverEntry": "server/index.ts",
+    "clientContract": "server/client-contract.ts",
+    "conformanceTest": "tests/conformance.test.ts",
+    "mountProofTest": "tests/mount-proof.test.ts",
+    "liveQualificationDoc": "LIVE_QUALIFICATION.md",
+    "allFiles": [
+      "LIVE_QUALIFICATION.md",
+      "recipe.json",
+      "server/adapter.ts",
+      "server/client-contract.ts",
+      "server/index.ts",
+      "tests/conformance.test.ts",
+      "tests/fixtures.ts",
+      "tests/mount-proof.test.ts"
+    ]
+  },
+  "proofCommands": {
+    "conformance": "npx vitest run invoicing/fakturownia/tests/conformance.test.ts",
+    "mountProof": "npx vitest run invoicing/fakturownia/tests/mount-proof.test.ts"
+  }
+}

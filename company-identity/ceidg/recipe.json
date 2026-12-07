@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "id": "company-identity/ceidg",
+  "domain": "company-identity",
+  "providerKind": "ceidg_pl",
+  "displayName": "Poland CEIDG v2 & MF VAT White List",
+  "summary": "Zero-SDK Polish company identity recipe combining public Ministry of Finance VAT White List lookup with optional CEIDG v2 Bearer enrichment, strict NIP/REGON checksum validation, and pinned HTTPS egress.",
+  "providerApiVersion": "CEIDG v2 / MF VAT White List v1",
+  "regions": [
+    "PL"
+  ],
+  "capabilityTags": [
+    "company-identity",
+    "nip-validation",
+    "regon-validation",
+    "vat-whitelist",
+    "poland-registry"
+  ],
+  "status": "verified",
+  "openlupPlatformRange": "^1.8.0",
+  "testedAgainstPlatformVersion": "1.8.0",
+  "contractImports": [
+    "@openlup/core/company-identity",
+    "@openlup/platform/company-identity/contracts",
+    "@openlup/platform/company-identity/server",
+    "@openlup/platform/adapter-kit"
+  ],
+  "conformanceRunner": {
+    "importPath": "@openlup/platform/recipe-guardrails",
+    "exportName": "validateRecipeManifest"
+  },
+  "sdkPolicy": "zero-dep-fetch",
+  "egressOrigins": [
+    "https://wl-api.mf.gov.pl",
+    "https://dane.biznes.gov.pl"
+  ],
+  "webhookAuth": "none",
+  "browserSurface": {
+    "kind": "none"
+  },
+  "supportedCurrenciesPolicy": "not-applicable",
+  "staticCapabilities": {
+    "contractVersion": "company_identity.lookup.v1",
+    "providerKind": "ceidg_pl",
+    "supportedCountries": [
+      "PL"
+    ],
+    "supportedIdentifierKinds": [
+      "nip",
+      "vat",
+      "tax_id",
+      "regon"
+    ],
+    "requiresCredentials": false,
+    "supportsOptionalCeidgEnrichment": true,
+    "providesVatStatus": true,
+    "providesRegon": true
+  },
+  "wiring": {
+    "factoryExport": "createCeidgCompanyIdentityAdapter",
+    "configTypeExport": "CeidgCompanyIdentityAdapterOptions",
+    "starterSeam": "owned/company-identity.ts",
+    "starterMountSymbol": "createOwnedCompanyIdentityLookup"
+  },
+  "credentials": [
+    {
+      "configKey": "ceidgApiToken",
+      "envSuggestion": "CEIDG_API_TOKEN",
+      "secret": true,
+      "required": false,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    }
+  ],
+  "liveQualification": {
+    "status": "offline-protocol-only",
+    "checklist": "LIVE_QUALIFICATION.md"
+  },
+  "files": {
+    "serverEntry": "server/index.ts",
+    "clientContract": "server/client-contract.ts",
+    "conformanceTest": "tests/conformance.test.ts",
+    "mountProofTest": "tests/mount-proof.test.ts",
+    "liveQualificationDoc": "LIVE_QUALIFICATION.md",
+    "allFiles": [
+      "LIVE_QUALIFICATION.md",
+      "recipe.json",
+      "server/adapter.ts",
+      "server/client-contract.ts",
+      "server/index.ts",
+      "tests/conformance.test.ts",
+      "tests/fixtures.ts",
+      "tests/mount-proof.test.ts"
+    ]
+  },
+  "proofCommands": {
+    "conformance": "npx vitest run company-identity/ceidg/tests/conformance.test.ts",
+    "mountProof": "npx vitest run company-identity/ceidg/tests/mount-proof.test.ts"
+  }
+}

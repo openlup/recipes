@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "id": "company-identity/vies-vat",
+  "domain": "company-identity",
+  "providerKind": "vies_vat",
+  "displayName": "European Commission VIES VAT REST API (v1)",
+  "summary": "Zero-SDK, zero-secret European Commission VIES VAT REST API v1 exemplar implementing CompanyIdentityLookupPort with EU VAT normalization, GR-to-EL mapping, Retry-After cooldown, and pinned ec.europa.eu egress.",
+  "providerApiVersion": "v1",
+  "regions": [
+    "EU"
+  ],
+  "capabilityTags": [
+    "company-identity",
+    "vat-validation",
+    "eu-vies",
+    "zero-secret",
+    "public-registry"
+  ],
+  "status": "exemplar",
+  "openlupPlatformRange": "^1.8.0",
+  "testedAgainstPlatformVersion": "1.8.0",
+  "contractImports": [
+    "@openlup/core/company-identity",
+    "@openlup/platform/company-identity/contracts",
+    "@openlup/platform/company-identity/server",
+    "@openlup/platform/adapter-kit"
+  ],
+  "conformanceRunner": {
+    "importPath": "@openlup/platform/recipe-guardrails",
+    "exportName": "validateRecipeManifest"
+  },
+  "sdkPolicy": "zero-dep-fetch",
+  "egressOrigins": [
+    "https://ec.europa.eu"
+  ],
+  "webhookAuth": "none",
+  "browserSurface": {
+    "kind": "none"
+  },
+  "supportedCurrenciesPolicy": "not-applicable",
+  "staticCapabilities": {
+    "contractVersion": "company_identity.lookup.v1",
+    "providerKind": "vies_vat",
+    "supportedCountries": [
+      "AT",
+      "BE",
+      "BG",
+      "CY",
+      "CZ",
+      "DE",
+      "DK",
+      "EE",
+      "EL",
+      "ES",
+      "FI",
+      "FR",
+      "GR",
+      "HR",
+      "HU",
+      "IE",
+      "IT",
+      "LT",
+      "LU",
+      "LV",
+      "MT",
+      "NL",
+      "PL",
+      "PT",
+      "RO",
+      "SE",
+      "SI",
+      "SK",
+      "XI"
+    ],
+    "supportedIdentifierKinds": [
+      "vat",
+      "eu_vat",
+      "tax_id"
+    ],
+    "requiresCredentials": false,
+    "providesVatStatus": true,
+    "providesRegisteredAddress": true
+  },
+  "wiring": {
+    "factoryExport": "createViesVatCompanyIdentityAdapter",
+    "configTypeExport": "ViesVatCompanyIdentityAdapterOptions",
+    "starterSeam": "owned/company-identity.ts",
+    "starterMountSymbol": "createOwnedCompanyIdentityLookup"
+  },
+  "credentials": [],
+  "liveQualification": {
+    "status": "offline-protocol-only",
+    "checklist": "LIVE_QUALIFICATION.md"
+  },
+  "files": {
+    "serverEntry": "server/index.ts",
+    "clientContract": "server/client-contract.ts",
+    "conformanceTest": "tests/conformance.test.ts",
+    "mountProofTest": "tests/mount-proof.test.ts",
+    "liveQualificationDoc": "LIVE_QUALIFICATION.md",
+    "allFiles": [
+      "LIVE_QUALIFICATION.md",
+      "recipe.json",
+      "server/adapter.ts",
+      "server/client-contract.ts",
+      "server/index.ts",
+      "tests/conformance.test.ts",
+      "tests/fixtures.ts",
+      "tests/mount-proof.test.ts"
+    ]
+  },
+  "proofCommands": {
+    "conformance": "npx vitest run company-identity/vies-vat/tests/conformance.test.ts",
+    "mountProof": "npx vitest run company-identity/vies-vat/tests/mount-proof.test.ts"
+  }
+}
