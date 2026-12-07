@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "communications/omnisend",
+  "domain": "communications",
+  "providerKind": "omnisend",
+  "displayName": "Omnisend Ecommerce Marketing (REST API 2026-03-15)",
+  "summary": "Zero-SDK Omnisend REST API recipe implementing EcommerceEventsPort and multi-channel ConsentPushPort over pinned HTTPS with X-API-KEY auth, Omnisend-Version header, Retry-After cooldown, and HMAC-SHA256 webhooks.",
+  "providerApiVersion": "2026-03-15",
+  "regions": [
+    "US",
+    "NA",
+    "EU",
+    "global"
+  ],
+  "capabilityTags": [
+    "ecommerce-events",
+    "consent-push",
+    "email-marketing",
+    "sms-marketing",
+    "webhooks"
+  ],
+  "status": "verified",
+  "openlupPlatformRange": "^1.8.0",
+  "testedAgainstPlatformVersion": "1.8.0",
+  "contractImports": [
+    "@openlup/platform/adapter-kit",
+    "@openlup/platform/communications"
+  ],
+  "conformanceRunner": {
+    "importPath": "@openlup/platform/communications/testing",
+    "exportName": "runEcommerceEventsPortConformance"
+  },
+  "sdkPolicy": "zero-dep-fetch",
+  "egressOrigins": [
+    "https://api.omnisend.com"
+  ],
+  "webhookAuth": "hmac-sha256-raw",
+  "browserSurface": {
+    "kind": "none"
+  },
+  "supportedCurrenciesPolicy": "not-applicable",
+  "staticCapabilities": {
+    "providerKind": "omnisend",
+    "apiVersion": "2026-03-15",
+    "ecommerceEvents": true,
+    "consentPushChannels": [
+      "email",
+      "sms"
+    ],
+    "webhookAuth": "hmac-sha256-raw",
+    "egressGuarded": true
+  },
+  "wiring": {
+    "factoryExport": "createOmnisendEcommerceEventsPort",
+    "configTypeExport": "CreateOmnisendEcommerceEventsPortOptions",
+    "webhookVerifierExport": "createOmnisendWebhookHandler",
+    "starterSeam": "owned/marketing-sync.ts",
+    "starterMountSymbol": "createOwnedMarketingSync",
+    "webhookRoute": {
+      "method": "POST",
+      "suggestedPath": "/api/bff/communications/webhooks/omnisend",
+      "ackStatus": 200,
+      "ackBody": "ok",
+      "transportAuthNote": "Omnisend signs webhook JSON bodies with hex HMAC-SHA256 in X-Omnisend-Signature."
+    }
+  },
+  "credentials": [
+    {
+      "configKey": "apiKey",
+      "envSuggestion": "OMNISEND_API_KEY",
+      "secret": true,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "secrets",
+      "envSuggestion": "OMNISEND_WEBHOOK_SECRET",
+      "secret": true,
+      "required": true,
+      "target": "webhook",
+      "modes": [
+        "test",
+        "live"
+      ]
+    }
+  ],
+  "liveQualification": {
+    "status": "offline-protocol-only",
+    "checklist": "LIVE_QUALIFICATION.md"
+  },
+  "files": {
+    "serverEntry": "server/index.ts",
+    "clientContract": "server/client-contract.ts",
+    "conformanceTest": "tests/conformance.test.ts",
+    "mountProofTest": "tests/mount-proof.test.ts",
+    "liveQualificationDoc": "LIVE_QUALIFICATION.md",
+    "allFiles": [
+      "LIVE_QUALIFICATION.md",
+      "recipe.json",
+      "server/adapter.ts",
+      "server/client-contract.ts",
+      "server/index.ts",
+      "server/webhook.ts",
+      "tests/conformance.test.ts",
+      "tests/fixtures.ts",
+      "tests/mount-proof.test.ts"
+    ]
+  },
+  "proofCommands": {
+    "conformance": "npx vitest run recipes/communications/omnisend/tests/conformance.test.ts",
+    "mountProof": "npx vitest run recipes/communications/omnisend/tests/mount-proof.test.ts"
+  }
+}

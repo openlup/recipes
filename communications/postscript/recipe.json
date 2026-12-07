@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "id": "communications/postscript",
+  "domain": "communications",
+  "providerKind": "postscript",
+  "displayName": "Postscript SMS Marketing (API v2)",
+  "summary": "Zero-SDK Postscript SMS Marketing API v2 recipe implementing SmsTransport and TCPA ConsentPushPort over pinned HTTPS with Bearer auth, Retry-After cooldown, and raw-body HMAC-SHA256 webhook verification.",
+  "providerApiVersion": "v2",
+  "regions": [
+    "US",
+    "NA"
+  ],
+  "capabilityTags": [
+    "sms",
+    "marketing-sms",
+    "transactional-sms",
+    "consent-push",
+    "tcpa",
+    "webhooks"
+  ],
+  "status": "verified",
+  "openlupPlatformRange": "^1.8.0",
+  "testedAgainstPlatformVersion": "1.8.0",
+  "contractImports": [
+    "@openlup/platform/adapter-kit",
+    "@openlup/platform/communications",
+    "@openlup/platform/communications/contracts"
+  ],
+  "conformanceRunner": {
+    "importPath": "@openlup/platform/communications/testing",
+    "exportName": "runSmsTransportConformance"
+  },
+  "sdkPolicy": "zero-dep-fetch",
+  "egressOrigins": [
+    "https://api.postscript.io"
+  ],
+  "webhookAuth": "hmac-sha256-raw",
+  "browserSurface": {
+    "kind": "none"
+  },
+  "supportedCurrenciesPolicy": "not-applicable",
+  "staticCapabilities": {
+    "providerKind": "postscript",
+    "transactional": true,
+    "marketing": true,
+    "otp": false,
+    "dunning": true,
+    "messagingServiceId": false,
+    "idempotencyKey": true,
+    "consentPushChannels": [
+      "sms"
+    ],
+    "webhookAuth": "hmac-sha256-raw",
+    "egressGuarded": true
+  },
+  "wiring": {
+    "factoryExport": "createPostscriptSmsTransport",
+    "configTypeExport": "CreatePostscriptSmsTransportOptions",
+    "webhookVerifierExport": "createPostscriptWebhookHandler",
+    "starterSeam": "owned/sms-transport.ts",
+    "starterMountSymbol": "createOwnedSmsTransport",
+    "webhookRoute": {
+      "method": "POST",
+      "suggestedPath": "/api/bff/communications/webhooks/postscript",
+      "ackStatus": 200,
+      "ackBody": "ok",
+      "transportAuthNote": "Postscript signs webhook JSON payloads with a hex HMAC-SHA256 digest in X-Postscript-Signature over the raw request body."
+    }
+  },
+  "credentials": [
+    {
+      "configKey": "apiKey",
+      "envSuggestion": "POSTSCRIPT_API_KEY",
+      "secret": true,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "defaultKeywordId",
+      "envSuggestion": "POSTSCRIPT_KEYWORD_ID",
+      "secret": false,
+      "required": false,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "secrets",
+      "envSuggestion": "POSTSCRIPT_WEBHOOK_SECRET",
+      "secret": true,
+      "required": true,
+      "target": "webhook",
+      "modes": [
+        "test",
+        "live"
+      ]
+    }
+  ],
+  "liveQualification": {
+    "status": "offline-protocol-only",
+    "checklist": "LIVE_QUALIFICATION.md"
+  },
+  "files": {
+    "serverEntry": "server/index.ts",
+    "clientContract": "server/client-contract.ts",
+    "conformanceTest": "tests/conformance.test.ts",
+    "mountProofTest": "tests/mount-proof.test.ts",
+    "liveQualificationDoc": "LIVE_QUALIFICATION.md",
+    "allFiles": [
+      "LIVE_QUALIFICATION.md",
+      "recipe.json",
+      "server/adapter.ts",
+      "server/client-contract.ts",
+      "server/index.ts",
+      "server/webhook.ts",
+      "tests/conformance.test.ts",
+      "tests/fixtures.ts",
+      "tests/mount-proof.test.ts"
+    ]
+  },
+  "proofCommands": {
+    "conformance": "npx vitest run recipes/communications/postscript/tests/conformance.test.ts",
+    "mountProof": "npx vitest run recipes/communications/postscript/tests/mount-proof.test.ts"
+  }
+}

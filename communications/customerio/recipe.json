@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "id": "communications/customerio",
+  "domain": "communications",
+  "providerKind": "customerio",
+  "displayName": "Customer.io Lifecycle Messaging (Track API v2)",
+  "summary": "Zero-SDK Customer.io Track API v2 recipe implementing EcommerceEventsPort and ConsentPushPort with US/EU regional origin pinning, Basic Auth, Retry-After cooldown, and canonical HMAC-SHA256 webhooks.",
+  "providerApiVersion": "Track v2",
+  "regions": [
+    "US",
+    "EU",
+    "NA",
+    "global"
+  ],
+  "capabilityTags": [
+    "ecommerce-events",
+    "consent-push",
+    "lifecycle-messaging",
+    "multi-region",
+    "webhooks"
+  ],
+  "status": "verified",
+  "openlupPlatformRange": "^1.8.0",
+  "testedAgainstPlatformVersion": "1.8.0",
+  "contractImports": [
+    "@openlup/platform/adapter-kit",
+    "@openlup/platform/communications"
+  ],
+  "conformanceRunner": {
+    "importPath": "@openlup/platform/communications/testing",
+    "exportName": "runEcommerceEventsPortConformance"
+  },
+  "sdkPolicy": "zero-dep-fetch",
+  "egressOrigins": [
+    "https://track.customer.io",
+    "https://track-eu.customer.io",
+    "https://api.customer.io"
+  ],
+  "webhookAuth": "hmac-sha256-canonical",
+  "browserSurface": {
+    "kind": "none"
+  },
+  "supportedCurrenciesPolicy": "not-applicable",
+  "staticCapabilities": {
+    "providerKind": "customerio",
+    "apiVersion": "Track v2",
+    "regions": [
+      "us",
+      "eu"
+    ],
+    "ecommerceEvents": true,
+    "consentPushChannels": [
+      "email",
+      "sms"
+    ],
+    "webhookAuth": "hmac-sha256-canonical",
+    "egressGuarded": true
+  },
+  "wiring": {
+    "factoryExport": "createCustomerIoEcommerceEventsPort",
+    "configTypeExport": "CreateCustomerIoEcommerceEventsPortOptions",
+    "webhookVerifierExport": "createCustomerIoWebhookHandler",
+    "starterSeam": "owned/marketing-sync.ts",
+    "starterMountSymbol": "createOwnedMarketingSync",
+    "webhookRoute": {
+      "method": "POST",
+      "suggestedPath": "/api/bff/communications/webhooks/customerio",
+      "ackStatus": 200,
+      "ackBody": "ok",
+      "transportAuthNote": "Customer.io signs reporting webhooks with X-CIO-Signature = hex(HMAC-SHA256(secret, 'v0:' + X-CIO-Timestamp + ':' + rawBody))."
+    }
+  },
+  "credentials": [
+    {
+      "configKey": "siteId",
+      "envSuggestion": "CUSTOMERIO_SITE_ID",
+      "secret": false,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "apiKey",
+      "envSuggestion": "CUSTOMERIO_TRACK_API_KEY",
+      "secret": true,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "secrets",
+      "envSuggestion": "CUSTOMERIO_WEBHOOK_SECRET",
+      "secret": true,
+      "required": true,
+      "target": "webhook",
+      "modes": [
+        "test",
+        "live"
+      ]
+    }
+  ],
+  "liveQualification": {
+    "status": "offline-protocol-only",
+    "checklist": "LIVE_QUALIFICATION.md"
+  },
+  "files": {
+    "serverEntry": "server/index.ts",
+    "clientContract": "server/client-contract.ts",
+    "conformanceTest": "tests/conformance.test.ts",
+    "mountProofTest": "tests/mount-proof.test.ts",
+    "liveQualificationDoc": "LIVE_QUALIFICATION.md",
+    "allFiles": [
+      "LIVE_QUALIFICATION.md",
+      "recipe.json",
+      "server/adapter.ts",
+      "server/client-contract.ts",
+      "server/index.ts",
+      "server/webhook.ts",
+      "tests/conformance.test.ts",
+      "tests/fixtures.ts",
+      "tests/mount-proof.test.ts"
+    ]
+  },
+  "proofCommands": {
+    "conformance": "npx vitest run recipes/communications/customerio/tests/conformance.test.ts",
+    "mountProof": "npx vitest run recipes/communications/customerio/tests/mount-proof.test.ts"
+  }
+}
