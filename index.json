@@ -448,6 +448,55 @@
       }
     },
     {
+      "id": "analytics/segment",
+      "domain": "analytics",
+      "providerKind": "segment",
+      "displayName": "Segment HTTP Tracking API (v1)",
+      "summary": "Zero-SDK Segment HTTP Tracking API (v1) recipe over regional HTTPS origins with Basic Auth (writeKey:), messageId deduplication, SHA-256 PII normalization, consent gating, and Retry-After cooldown.",
+      "providerApiVersion": "HTTP Tracking API v1",
+      "status": "verified",
+      "regions": [
+        "US",
+        "EU",
+        "global"
+      ],
+      "capabilityTags": [
+        "conversion-events",
+        "segment",
+        "sha256-pii",
+        "deduplication",
+        "batch",
+        "consent-gated"
+      ],
+      "contractImports": [
+        "@openlup/platform/marketing",
+        "@openlup/platform/marketing/contracts",
+        "@openlup/platform/marketing/server",
+        "@openlup/platform/adapter-kit"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "none",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/conversion-events.ts",
+      "credentialKeys": [
+        "SEGMENT_WRITE_KEY",
+        "SEGMENT_HOST"
+      ],
+      "openlupPlatformRange": "^1.8.0",
+      "testedAgainstPlatformVersion": "1.8.0",
+      "manifestPath": "analytics/segment/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:7dc07c4e09c7fe50c560076647e5de0a52f6bb0a013b2768a8bdeabafd05baad",
+        "recipe.json": "sha256:fca6af0ef170eb478c73c1af1d847cea270ecdd21950484b3324998ddd43a461",
+        "server/adapter.ts": "sha256:589e6ecd367c836e711423c9acf362f4594f0702722ca641ba9754a4af1a19ac",
+        "server/client-contract.ts": "sha256:1f93160bc50f44e113927144a6efc164929c1f34eb84f4e1c856fbd36ae805f6",
+        "server/index.ts": "sha256:72249f2569a8933fb0803669a5240e8b71ea644e53c072459eafb4f7f2c4e858",
+        "tests/conformance.test.ts": "sha256:5a5c81b8ac155b72c340f42c0607fda99ed37cf3db0f70c22456656d37af4ded",
+        "tests/fixtures.ts": "sha256:31985047c444cdfcf3d070ec9a41793b719dfeec0fb99c8fcd581b54fb339ba2",
+        "tests/mount-proof.test.ts": "sha256:5dad22640d0261d17a89ee11a80983633b96f614ebe98bea2931c3db0bf9dc8e"
+      }
+    },
+    {
       "id": "analytics/tiktok-events",
       "domain": "analytics",
       "providerKind": "tiktok_events",
@@ -1446,6 +1495,59 @@
         "tests/conformance.test.ts": "sha256:98f3848f8a334fb2f851680171a0b8b61f424f7ff33368f6b14e90f4f0728ede",
         "tests/fixtures.ts": "sha256:5ddfa3389220533e18dfd958b1d7e13d0f945fe7218197bb3f6b65773831aa94",
         "tests/mount-proof.test.ts": "sha256:ce7b72f20a4142037c514fb484474df3258fcfd45707a2f34fd12bdd1ddb4070"
+      }
+    },
+    {
+      "id": "payments/klarna",
+      "domain": "payments",
+      "providerKind": "klarna",
+      "displayName": "Klarna Payments & Order Management (v1)",
+      "summary": "Zero-SDK Klarna Payments & Order Management API (v1) recipe over regional EU/NA HTTPS origins with Basic Auth, client-confirmed sessions, customer-token recurring, capture split, refunds, and readback-authoritative webhooks.",
+      "providerApiVersion": "v1",
+      "status": "verified",
+      "regions": [
+        "EU",
+        "US",
+        "global"
+      ],
+      "capabilityTags": [
+        "bnpl",
+        "klarna",
+        "recurring-unattended",
+        "refunds",
+        "auth-capture-split",
+        "readback",
+        "webhooks"
+      ],
+      "contractImports": [
+        "@openlup/core/payment",
+        "@openlup/platform/adapter-kit",
+        "@openlup/platform/payments",
+        "@openlup/platform/payments/contracts",
+        "@openlup/platform/payments/testing"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "none",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/payment-rail.ts",
+      "credentialKeys": [
+        "KLARNA_API_USERNAME",
+        "KLARNA_API_PASSWORD",
+        "KLARNA_REGION"
+      ],
+      "openlupPlatformRange": "^1.8.0",
+      "testedAgainstPlatformVersion": "1.8.0",
+      "manifestPath": "payments/klarna/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:2491d86c8df122cda365e9443143a4b961fa692e2325e74dc11b5207cf67ef80",
+        "recipe.json": "sha256:2d697ee23fdbca8c7d87776b4b4f5519da3e6efac08ed70b45bafb58842c9306",
+        "server/adapter.ts": "sha256:d16fd40006f07bbcd2cd0ee639cb6c30cbe86d85499a155459c677af518293ec",
+        "server/client-contract.ts": "sha256:fe4837be03589a3487a24dcadb5267e130be0c6b0e46570819207a3a5a9d4821",
+        "server/index.ts": "sha256:f054d985d73fa1d7aca9768981796da6e19cad1cc4926219dadbfff0d2ace98c",
+        "server/webhook.ts": "sha256:c94ba4af909b5ce3ba1a5463a6a91e157e5e7c16fe12c282d9fab580dc285308",
+        "tests/conformance.test.ts": "sha256:426baf0f1bdcf59fdb6cb9c80418df06918dea74c3983b7a0f011d8bd56b6e32",
+        "tests/fixtures.ts": "sha256:c5768da58d94252e85a54bed6891a90077ccdaaa44e0932c6d4a8f1b05f53e28",
+        "tests/mount-proof.test.ts": "sha256:e1e493f7a84e783fe3c2cf2c652dee4114a15d25a47734626673cee376ccc2f3"
       }
     },
     {

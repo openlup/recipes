@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "analytics/segment",
+  "domain": "analytics",
+  "providerKind": "segment",
+  "displayName": "Segment HTTP Tracking API (v1)",
+  "summary": "Zero-SDK Segment HTTP Tracking API (v1) recipe over regional HTTPS origins with Basic Auth (writeKey:), messageId deduplication, SHA-256 PII normalization, consent gating, and Retry-After cooldown.",
+  "providerApiVersion": "HTTP Tracking API v1",
+  "regions": [
+    "US",
+    "EU",
+    "global"
+  ],
+  "capabilityTags": [
+    "conversion-events",
+    "segment",
+    "sha256-pii",
+    "deduplication",
+    "batch",
+    "consent-gated"
+  ],
+  "status": "verified",
+  "openlupPlatformRange": "^1.8.0",
+  "testedAgainstPlatformVersion": "1.8.0",
+  "contractImports": [
+    "@openlup/platform/marketing",
+    "@openlup/platform/marketing/contracts",
+    "@openlup/platform/marketing/server",
+    "@openlup/platform/adapter-kit"
+  ],
+  "conformanceRunner": {
+    "importPath": "@openlup/platform/marketing/testing",
+    "exportName": "runConversionEventPortConformance"
+  },
+  "sdkPolicy": "zero-dep-fetch",
+  "egressOrigins": [
+    "https://api.segment.io",
+    "https://events.eu1.segmentapis.com"
+  ],
+  "webhookAuth": "none",
+  "browserSurface": {
+    "kind": "none"
+  },
+  "supportedCurrenciesPolicy": "host-configured",
+  "staticCapabilities": {
+    "providerKind": "segment",
+    "supportedEvents": [
+      "add_to_cart",
+      "begin_checkout",
+      "custom",
+      "lead",
+      "purchase",
+      "refund",
+      "subscribe",
+      "view_item"
+    ],
+    "supportsBatch": true,
+    "maxBatchSize": 500,
+    "supportsDeduplication": true,
+    "requiresHashedIdentifiers": true
+  },
+  "wiring": {
+    "factoryExport": "createSegmentConversionAdapter",
+    "configTypeExport": "CreateSegmentConversionAdapterOptions",
+    "starterSeam": "owned/conversion-events.ts",
+    "starterMountSymbol": "createOwnedConversionEventPort"
+  },
+  "credentials": [
+    {
+      "configKey": "writeKey",
+      "envSuggestion": "SEGMENT_WRITE_KEY",
+      "secret": true,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "host",
+      "envSuggestion": "SEGMENT_HOST",
+      "secret": false,
+      "required": false,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    }
+  ],
+  "liveQualification": {
+    "status": "offline-protocol-only",
+    "checklist": "LIVE_QUALIFICATION.md"
+  },
+  "files": {
+    "serverEntry": "server/index.ts",
+    "clientContract": "server/client-contract.ts",
+    "conformanceTest": "tests/conformance.test.ts",
+    "mountProofTest": "tests/mount-proof.test.ts",
+    "liveQualificationDoc": "LIVE_QUALIFICATION.md",
+    "allFiles": [
+      "LIVE_QUALIFICATION.md",
+      "recipe.json",
+      "server/adapter.ts",
+      "server/client-contract.ts",
+      "server/index.ts",
+      "tests/conformance.test.ts",
+      "tests/fixtures.ts",
+      "tests/mount-proof.test.ts"
+    ]
+  },
+  "proofCommands": {
+    "conformance": "npx vitest run analytics/segment/tests/conformance.test.ts",
+    "mountProof": "npx vitest run analytics/segment/tests/mount-proof.test.ts"
+  }
+}
