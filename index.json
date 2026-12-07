@@ -792,6 +792,94 @@
       }
     },
     {
+      "id": "company-identity/ceidg",
+      "domain": "company-identity",
+      "providerKind": "ceidg_pl",
+      "displayName": "Poland CEIDG v2 & MF VAT White List",
+      "summary": "Zero-SDK Polish company identity recipe combining public Ministry of Finance VAT White List lookup with optional CEIDG v2 Bearer enrichment, strict NIP/REGON checksum validation, and pinned HTTPS egress.",
+      "providerApiVersion": "CEIDG v2 / MF VAT White List v1",
+      "status": "verified",
+      "regions": [
+        "PL"
+      ],
+      "capabilityTags": [
+        "company-identity",
+        "nip-validation",
+        "regon-validation",
+        "vat-whitelist",
+        "poland-registry"
+      ],
+      "contractImports": [
+        "@openlup/core/company-identity",
+        "@openlup/platform/company-identity/contracts",
+        "@openlup/platform/company-identity/server",
+        "@openlup/platform/adapter-kit"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "none",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/company-identity.ts",
+      "credentialKeys": [
+        "CEIDG_API_TOKEN"
+      ],
+      "openlupPlatformRange": "^1.8.0",
+      "testedAgainstPlatformVersion": "1.8.0",
+      "manifestPath": "company-identity/ceidg/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:d3ef80b6ed4ca95dbf82e17f070b2da1227820c6c5ef18a3f1f2234735af7fbb",
+        "recipe.json": "sha256:6a212a5e749aa6f195ad778649a7b42987ab72ee473647b056fb53e9d3ba5532",
+        "server/adapter.ts": "sha256:a804763e07f0e98e3e1808d721e1b5cf7941d2b35f0b77b50da60701d52fe19a",
+        "server/client-contract.ts": "sha256:d893f458875b350c93fff52c71f26ed0194d36a40c7dfcdb64dc237e7a970fa8",
+        "server/index.ts": "sha256:5798f13da85862b9192b6b3921245c9eeb9bb7800acfe430d8c12e4116a9bc79",
+        "tests/conformance.test.ts": "sha256:f3bebc9fb7d26633054532eae6ccce6e338a7cf917bcbeb9b0ff28561ba327a5",
+        "tests/fixtures.ts": "sha256:fe2324d4f9aea229892eea67fa7f050aa473a2265fc1c190fcd68e9249b92507",
+        "tests/mount-proof.test.ts": "sha256:112e6f4b4793bd76da736d81078c7b8896afa23ce9c2f66beefa0d04b307c320"
+      }
+    },
+    {
+      "id": "company-identity/vies-vat",
+      "domain": "company-identity",
+      "providerKind": "vies_vat",
+      "displayName": "European Commission VIES VAT REST API (v1)",
+      "summary": "Zero-SDK, zero-secret European Commission VIES VAT REST API v1 exemplar implementing CompanyIdentityLookupPort with EU VAT normalization, GR-to-EL mapping, Retry-After cooldown, and pinned ec.europa.eu egress.",
+      "providerApiVersion": "v1",
+      "status": "exemplar",
+      "regions": [
+        "EU"
+      ],
+      "capabilityTags": [
+        "company-identity",
+        "vat-validation",
+        "eu-vies",
+        "zero-secret",
+        "public-registry"
+      ],
+      "contractImports": [
+        "@openlup/core/company-identity",
+        "@openlup/platform/company-identity/contracts",
+        "@openlup/platform/company-identity/server",
+        "@openlup/platform/adapter-kit"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "none",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/company-identity.ts",
+      "credentialKeys": [],
+      "openlupPlatformRange": "^1.8.0",
+      "testedAgainstPlatformVersion": "1.8.0",
+      "manifestPath": "company-identity/vies-vat/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:b1a0b6f477101c0c7888f901cca3c956f467d45ea6f88377033d3ac9504a6ac8",
+        "recipe.json": "sha256:252830cc8bd4406f53286f5b1eda162baff3d5741bef0056625023c407b2c05c",
+        "server/adapter.ts": "sha256:dc77554041d8c199054c292a42bd1ba6f81b5b95e84b786925c1ea46155c1cff",
+        "server/client-contract.ts": "sha256:2c92a1a8114a50f58737f053d8031c07db2744ae9e0d38b0301ba88a884e7ea8",
+        "server/index.ts": "sha256:55b716e7c5a88ff1bb18a6377cb2ce0490d6fdfe4d37399d6c792961534df32b",
+        "tests/conformance.test.ts": "sha256:03477a5b273b201f1129d4a3bd93ad6c247dacdd76b91d2bdd3c334abfe3a90a",
+        "tests/fixtures.ts": "sha256:a9ac43aa2aa101aaf0a67d1cfc3b2133d49dbfa13ab91804a650ad3012c3f1ac",
+        "tests/mount-proof.test.ts": "sha256:59b6d2c24a2a11658906df22cfde29c11092cd61b62383367500de95b219a612"
+      }
+    },
+    {
       "id": "fulfillment/amazon-mcf",
       "domain": "fulfillment",
       "providerKind": "amazon_mcf",
@@ -1099,6 +1187,52 @@
         "tests/conformance.test.ts": "sha256:5b810e892f0fe873495b8f86ea184bb6e9428a55b283de76781ec85bccb6b077",
         "tests/fixtures.ts": "sha256:02b730cb0ce4a8434a3c68a62c9dc5b57c52c65b724c5577e12e6a0f2e9fe91e",
         "tests/mount-proof.test.ts": "sha256:cce9d521ddb894626d3f58b36152b403a411825d2771924fe46c34b7930e87df"
+      }
+    },
+    {
+      "id": "invoicing/fakturownia",
+      "domain": "invoicing",
+      "providerKind": "fakturownia",
+      "displayName": "Fakturownia REST API (v1)",
+      "summary": "Zero-SDK Fakturownia REST API v1 InvoiceProviderPort exemplar with idempotent oid issue/full-reversal correction, exact absence/found proof readback, fail-closed zero-I/O remote void refusal, and pinned account HTTPS egress.",
+      "providerApiVersion": "v1",
+      "status": "exemplar",
+      "regions": [
+        "PL",
+        "EU"
+      ],
+      "capabilityTags": [
+        "invoicing",
+        "vat-invoice",
+        "credit-note",
+        "idempotent-recovery",
+        "eu-invoicing"
+      ],
+      "contractImports": [
+        "@openlup/platform/invoicing/contracts",
+        "@openlup/platform/adapter-kit"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "none",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/invoice-provider.ts",
+      "credentialKeys": [
+        "FAKTUROWNIA_ACCOUNT_SUBDOMAIN",
+        "FAKTUROWNIA_API_TOKEN",
+        "FAKTUROWNIA_DEPARTMENT_ID"
+      ],
+      "openlupPlatformRange": "^1.8.0",
+      "testedAgainstPlatformVersion": "1.8.0",
+      "manifestPath": "invoicing/fakturownia/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:1fb69c58ab1dfe574586949eac341c8f065f9bf5c55062206db9dac18ea55670",
+        "recipe.json": "sha256:b13523f4fa18e6219ca33bcbeb6b717efe4c1aa4268c07b5ea3204b116ce577e",
+        "server/adapter.ts": "sha256:9ebb3dd28e3d86d2999b94c4783b7b42e2ece2c3b33b97e306d8afa5cbc99972",
+        "server/client-contract.ts": "sha256:d4613ce44c2c3bc4ff9a4ddc4db23e6bfa6ccf5bcd1f722310ce39281395372e",
+        "server/index.ts": "sha256:588142b083c3f15589f93d36fef6f34d2f72727b4c5db9ebbf3587f29aca6975",
+        "tests/conformance.test.ts": "sha256:40f018584b7a76f43e4130c2ada1f51e0de8d95337f36bec81913f7aa1c69754",
+        "tests/fixtures.ts": "sha256:8f99353ef04bf978c148a40cc870007919b602af4723ba9002fc98272d218513",
+        "tests/mount-proof.test.ts": "sha256:c426d9fe6f7bf72680a92081aa420d054188e6bbf5a3f41625019e847989641c"
       }
     },
     {
@@ -1473,6 +1607,53 @@
         "tests/conformance.test.ts": "sha256:4bc65b5b48ff127ee9926165de5ffefd0c4a8bb580448cd7c16f4800020676c4",
         "tests/fixtures.ts": "sha256:e180c5e815563da8307e19f58cf2b2284fc4b6ac07a49897764a45d1f92e9626",
         "tests/mount-proof.test.ts": "sha256:5063e0d10361cc2e8cf373c3625bd4de99dcb1dbe5ad274b3332859acd8117bc"
+      }
+    },
+    {
+      "id": "shipping/dhl",
+      "domain": "shipping",
+      "providerKind": "dhl",
+      "displayName": "DHL Express MyDHL API (v2)",
+      "summary": "Zero-SDK DHL Express MyDHL API v2 recipe with HTTP Basic Auth, pinned HTTPS egress, Retry-After cooldown, exact BigInt/Intl minor-unit rates, and zero-I/O address/capability validation.",
+      "providerApiVersion": "MyDHL API v2",
+      "status": "verified",
+      "regions": [
+        "EU",
+        "US",
+        "global"
+      ],
+      "capabilityTags": [
+        "live-rates",
+        "carrier-direct",
+        "basic-auth",
+        "eu-domestic",
+        "international"
+      ],
+      "contractImports": [
+        "@openlup/platform/shipping",
+        "@openlup/platform/adapter-kit"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "none",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/quote-shipping.ts",
+      "credentialKeys": [
+        "DHL_API_KEY",
+        "DHL_API_SECRET",
+        "DHL_ACCOUNT_NUMBER"
+      ],
+      "openlupPlatformRange": "^1.8.0",
+      "testedAgainstPlatformVersion": "1.8.0",
+      "manifestPath": "shipping/dhl/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:ba4c5041b557f72c911712e3ef3feed4f941262cdbc3a210791ca2cb0f625382",
+        "recipe.json": "sha256:1746128520596da8eb725aa863fccaac68bdce7b223783ab7dd296ad7148e5ba",
+        "server/adapter.ts": "sha256:e5fcb50768fd0198dbf738c4e9811279d06f75f5f5dd7d7f99eac9bb121b3b26",
+        "server/client-contract.ts": "sha256:acd6d38c9d2c05b54e2074460a202cec5cb9c02eedc948f1127677454ec62552",
+        "server/index.ts": "sha256:3d5e1037012697c4349cf0983c3d2c0e3bc1a8a516f1e783043b6d732f2edd69",
+        "tests/conformance.test.ts": "sha256:bee86f72531af14ef645a2adfa6a0b5a7570bd068969b605468ee572a1e8e971",
+        "tests/fixtures.ts": "sha256:64359338ee1e55a16f6f188ecb6324c75314b39e21013b4473fa5e27d5323715",
+        "tests/mount-proof.test.ts": "sha256:7d79bc767b5144db24e30acd620ff1a68db3d56ef5ff57e9ce8333fc76a2de79"
       }
     },
     {

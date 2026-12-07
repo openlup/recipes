@@ -19,6 +19,8 @@ Provider Recipes are small, zero-SDK (or structurally injected), source-owned ad
 | `accounting` | `AccountingLedgerExportPort` (`@openlup/platform/accounting`, `/contracts`) | `runAccountingAdapterConformance` (`@openlup/platform/accounting/testing`, `mode: "full"`) | `createHardenedFetch`, `createOAuth2TokenManager` | `accounting/quickbooks-online` | `owned/accounting-exporter.ts` (`createOwnedAccountingExporter`) |
 | `observability` | `TelemetryPort` (`@openlup/platform/observability`, `/contracts`) | `runTelemetryAdapterConformance` (`@openlup/platform/observability/testing`) | `createHardenedFetch`, `createRetryAfterCooldown` | `observability/axiom` | `owned/observability-sink.ts` (`createOwnedObservabilitySink`) |
 | `channels` | `SalesChannelAdapter` (`@openlup/platform/channels`, `/contracts`) | `runChannelAdapterConformance` (`@openlup/platform/channels/testing`, `mode: "full"`) | `createHardenedFetch`, `verifyHmacSha256` | `channels/shopify` | `owned/sales-channels.ts` (`createOwnedSalesChannel`) |
+| `invoicing` | `InvoiceProviderPort` (`@openlup/platform/invoicing`, `/contracts`) | `runInvoiceAdapterConformance` (`@openlup/platform/invoicing`) | `createHardenedFetch`, `createRetryAfterCooldown` | `invoicing/fakturownia` | `owned/invoice-provider.ts` (`createOwnedInvoiceProvider`) |
+| `company-identity` | `CompanyIdentityLookupPort` (`@openlup/platform/company-identity/contracts`, `/server`) | `validateRecipeManifest` (`@openlup/platform/recipe-guardrails`) | `createHardenedFetch`, `createRetryAfterCooldown` | `company-identity/vies-vat` | `owned/company-identity.ts` (`createOwnedCompanyIdentityLookup`) |
 
 ## Non-Negotiable Isolation & Quality Rules
 

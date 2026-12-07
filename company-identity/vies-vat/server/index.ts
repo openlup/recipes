@@ -1,0 +1,26 @@
+export {
+  VIES_PROVIDER_KIND,
+  VIES_SUPPORTED_COUNTRIES,
+  createViesVatCompanyIdentityAdapter,
+  createViesVatCompanyIdentityProvider,
+  normalizeEuVatIdentifier,
+  projectViesVatStaticCapabilities,
+  toViesCountryCode,
+  viesVatStaticCapabilities,
+  type NormalizedEuVatId,
+  type ViesVatCompanyIdentityAdapterOptions,
+  type ViesVatStaticCapabilities,
+} from "./adapter.js";
+export {
+  VIES_API_ORIGIN,
+  VIES_CHECK_VAT_PATH,
+  VIES_CHECK_VAT_URL,
+  ViesTransportError,
+  createViesHttpClient,
+  type ViesCheckVatRequest,
+  type ViesCheckVatResponse,
+  type ViesFetchLike,
+  type ViesHttpClientOptions,
+  type ViesTransportErrorKind,
+  type ViesVatClient,
+} from "./client-contract.js";
