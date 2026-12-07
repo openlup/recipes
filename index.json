@@ -1657,6 +1657,50 @@
       }
     },
     {
+      "id": "shipping/dpd",
+      "domain": "shipping",
+      "providerKind": "dpd",
+      "displayName": "DPD GeoPost Parcel Shipping Rate API (v1)",
+      "summary": "Zero-SDK DPD GeoPost Parcel Shipping Rate API v1 recipe with Bearer/API-key auth, pinned HTTPS egress, Retry-After cooldown, exact BigInt/Intl minor-unit rates, and zero-I/O address/capability validation.",
+      "providerApiVersion": "v1",
+      "status": "verified",
+      "regions": [
+        "EU"
+      ],
+      "capabilityTags": [
+        "live-rates",
+        "carrier-direct",
+        "bearer-auth",
+        "eu-domestic",
+        "cross-border"
+      ],
+      "contractImports": [
+        "@openlup/platform/shipping",
+        "@openlup/platform/adapter-kit"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "none",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/quote-shipping.ts",
+      "credentialKeys": [
+        "DPD_API_KEY",
+        "DPD_ACCOUNT_NUMBER"
+      ],
+      "openlupPlatformRange": "^1.8.0",
+      "testedAgainstPlatformVersion": "1.8.0",
+      "manifestPath": "shipping/dpd/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:a0fd8b600d09814046ffed9833d707c4eb0e43e7341361ed3a79d89a7cc398f6",
+        "recipe.json": "sha256:f96c73b6cef1293f38f0a5a56eddb31681ee3dff95247203e8ee74e44fdccc1e",
+        "server/adapter.ts": "sha256:a5bde64ea89221eaf21ce844ef5f34eddabe984f5a4a257b5e644782ef7f3198",
+        "server/client-contract.ts": "sha256:5743f1444172381fca33d08caa694da1321d49720378b7cd0dcdaaab6f83cad1",
+        "server/index.ts": "sha256:5bde2ae390ffaa4e0699a9b330e13ce6a54e9301194601cf38a4a116364bd924",
+        "tests/conformance.test.ts": "sha256:9e779667262d69736fb1e0d59062b29f8a88c0ba9958b9e3225639e7a75e0f5f",
+        "tests/fixtures.ts": "sha256:3137b3fdcdda56d67f975bbe72ae91ce2e2ccc2446a412843fd2274d1282d71c",
+        "tests/mount-proof.test.ts": "sha256:4eb9f03dbdbbafe2da0caa511c09c7a5a968541909b30c82df1e6f823eea775b"
+      }
+    },
+    {
       "id": "shipping/easypost",
       "domain": "shipping",
       "providerKind": "easypost",
@@ -1747,6 +1791,52 @@
         "tests/conformance.test.ts": "sha256:8b4e115883904248440fad4075e940ba516f73a1ab2f317b64a045dd4448d0d9",
         "tests/fixtures.ts": "sha256:ff16411aaddd14d84801d227df6f22d87b4152df5c20a66bdb0f0a7cd3e7eec4",
         "tests/mount-proof.test.ts": "sha256:81ccbc27b587fce752ee7dcb8df2f965780a075b817c3e5546f2edfb824705df"
+      }
+    },
+    {
+      "id": "shipping/inpost",
+      "domain": "shipping",
+      "providerKind": "inpost",
+      "displayName": "InPost ShipX API (v1)",
+      "summary": "Zero-SDK InPost ShipX API v1 recipe with Bearer auth, organization-scoped live rate quotes for parcel locker (inpost_locker_standard) and courier (inpost_courier_standard), pinned HTTPS egress, and zero-I/O validation.",
+      "providerApiVersion": "ShipX API v1",
+      "status": "verified",
+      "regions": [
+        "PL",
+        "EU"
+      ],
+      "capabilityTags": [
+        "live-rates",
+        "carrier-direct",
+        "bearer-auth",
+        "parcel-locker",
+        "pl-domestic",
+        "eu-domestic"
+      ],
+      "contractImports": [
+        "@openlup/platform/shipping",
+        "@openlup/platform/adapter-kit"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "none",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/quote-shipping.ts",
+      "credentialKeys": [
+        "INPOST_API_TOKEN",
+        "INPOST_ORGANIZATION_ID"
+      ],
+      "openlupPlatformRange": "^1.8.0",
+      "testedAgainstPlatformVersion": "1.8.0",
+      "manifestPath": "shipping/inpost/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:078f5ca3be4224d4019117ec5c0668921a038e4d558b069ce0225df2e1c13dd0",
+        "recipe.json": "sha256:90319015387b7ec447d16e1edcce85d3de8b31a3aaa2410b2161daa53838699a",
+        "server/adapter.ts": "sha256:76c1296392feae515181e1eaa28ea164f33871e3527723af67df22bd4d01a12e",
+        "server/client-contract.ts": "sha256:65331f8e390094e851213f5209aa4aec924d41796c9802853c761ba9d9c293c3",
+        "server/index.ts": "sha256:b0b52139d073e4777ebc8f3f21fc00f1d132692b473d3dae4b369d8c565c8133",
+        "tests/conformance.test.ts": "sha256:90ab055cfc4bd4793527636bfdcca483bc45e100ea860a4d1eb68766a870788b",
+        "tests/fixtures.ts": "sha256:2dd2afc22d7527b061f9dece7878935b272ccf782e8f0dd10843a2168569cf35",
+        "tests/mount-proof.test.ts": "sha256:7388db14dac85eabb3dff41753d855dda3ac98a174c9200e213140062b575e5a"
       }
     },
     {
