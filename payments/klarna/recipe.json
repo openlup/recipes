@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "id": "payments/klarna",
+  "domain": "payments",
+  "providerKind": "klarna",
+  "displayName": "Klarna Payments & Order Management (v1)",
+  "summary": "Zero-SDK Klarna Payments & Order Management API (v1) recipe over regional EU/NA HTTPS origins with Basic Auth, client-confirmed sessions, customer-token recurring, capture split, refunds, and readback-authoritative webhooks.",
+  "providerApiVersion": "v1",
+  "regions": [
+    "EU",
+    "US",
+    "global"
+  ],
+  "capabilityTags": [
+    "bnpl",
+    "klarna",
+    "recurring-unattended",
+    "refunds",
+    "auth-capture-split",
+    "readback",
+    "webhooks"
+  ],
+  "status": "verified",
+  "openlupPlatformRange": "^1.8.0",
+  "testedAgainstPlatformVersion": "1.8.0",
+  "contractImports": [
+    "@openlup/core/payment",
+    "@openlup/platform/adapter-kit",
+    "@openlup/platform/payments",
+    "@openlup/platform/payments/contracts",
+    "@openlup/platform/payments/testing"
+  ],
+  "conformanceRunner": {
+    "importPath": "@openlup/platform/payments/testing",
+    "exportName": "runPaymentAdapterConformance",
+    "mode": "safety"
+  },
+  "sdkPolicy": "zero-dep-fetch",
+  "egressOrigins": [
+    "https://api.klarna.com",
+    "https://api-na.klarna.com",
+    "https://api.playground.klarna.com",
+    "https://api-na.playground.klarna.com"
+  ],
+  "webhookAuth": "none",
+  "browserSurface": {
+    "kind": "none"
+  },
+  "supportedCurrenciesPolicy": "host-configured",
+  "staticCapabilities": {
+    "providerKind": "klarna",
+    "captureFlows": [
+      {
+        "kind": "dropin_session",
+        "handoff": "client-confirmed",
+        "methodFamilies": [
+          "wallet",
+          "bank-redirect"
+        ]
+      }
+    ],
+    "requiresStoredMandateEvidence": false,
+    "unattendedChargeFlow": "off_session_payment",
+    "payerContext": {
+      "requiresPayerBlock": false,
+      "customerRefFallsBackToContactEmail": false
+    },
+    "methodHealth": {
+      "requiresCustomerRef": true,
+      "requiredMethodKind": null,
+      "requiresPayerContact": false
+    },
+    "terminalOutcomeReporting": {
+      "kind": "status_field",
+      "silenceBecomesSuspectAfterMinutes": 360
+    },
+    "mandateUpsertIsSubscriptionScoped": false,
+    "supportedCurrencies": [],
+    "unattended": "supported",
+    "readback": "supported",
+    "close": "supported",
+    "exactAbsence": "unsupported",
+    "refundObservation": "supported",
+    "refundCreate": "supported",
+    "authorizationCaptureSplit": "supported"
+  },
+  "wiring": {
+    "factoryExport": "createKlarnaPaymentAdapter",
+    "configTypeExport": "KlarnaPaymentAdapterConfig",
+    "webhookVerifierExport": "createKlarnaWebhookVerifier",
+    "starterSeam": "owned/payment-rail.ts",
+    "starterMountSymbol": "createOwnedPaymentRail",
+    "webhookRoute": {
+      "method": "POST",
+      "suggestedPath": "/api/bff/payment/webhooks/klarna",
+      "ackStatus": 200,
+      "transportAuthNote": "Readback-authoritative: notification carries order_id (and optional refund_id) and the server queries authoritative order state via GET /ordermanagement/v1/orders/{order_id} before settling."
+    }
+  },
+  "credentials": [
+    {
+      "configKey": "username",
+      "envSuggestion": "KLARNA_API_USERNAME",
+      "secret": false,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "password",
+      "envSuggestion": "KLARNA_API_PASSWORD",
+      "secret": true,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "region",
+      "envSuggestion": "KLARNA_REGION",
+      "secret": false,
+      "required": false,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    }
+  ],
+  "liveQualification": {
+    "status": "offline-protocol-only",
+    "checklist": "LIVE_QUALIFICATION.md"
+  },
+  "files": {
+    "serverEntry": "server/index.ts",
+    "clientContract": "server/client-contract.ts",
+    "conformanceTest": "tests/conformance.test.ts",
+    "mountProofTest": "tests/mount-proof.test.ts",
+    "liveQualificationDoc": "LIVE_QUALIFICATION.md",
+    "allFiles": [
+      "LIVE_QUALIFICATION.md",
+      "recipe.json",
+      "server/adapter.ts",
+      "server/client-contract.ts",
+      "server/index.ts",
+      "server/webhook.ts",
+      "tests/conformance.test.ts",
+      "tests/fixtures.ts",
+      "tests/mount-proof.test.ts"
+    ]
+  },
+  "proofCommands": {
+    "conformance": "npx vitest run payments/klarna/tests/conformance.test.ts",
+    "mountProof": "npx vitest run payments/klarna/tests/mount-proof.test.ts"
+  }
+}

@@ -1,0 +1,28 @@
+export {
+  DEFAULT_SEGMENT_MAX_BATCH_SIZE,
+  SEGMENT_PROVIDER_KIND,
+  SEGMENT_STATIC_CAPABILITIES,
+  SEGMENT_SUPPORTED_EVENTS,
+  createSegmentConversionAdapter,
+  mapConversionEventToSegmentRecord,
+  projectSegmentStaticCapabilities,
+  type CreateSegmentConversionAdapterOptions,
+} from "./adapter.js";
+export {
+  SEGMENT_ALLOWED_DEFAULT_ORIGINS,
+  SEGMENT_EU_ORIGIN,
+  SEGMENT_US_ORIGIN,
+  SegmentClientError,
+  assertValidSegmentOrigin,
+  assertValidSegmentWriteKey,
+  createSegmentHttpClient,
+  type FetchLike,
+  type SegmentBatchRequestBody,
+  type SegmentBatchResponseBody,
+  type SegmentClient,
+  type SegmentContextTraits,
+  type SegmentHttpClientOptions,
+  type SegmentTrackContext,
+  type SegmentTrackProperties,
+  type SegmentTrackRecord,
+} from "./client-contract.js";
