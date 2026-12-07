@@ -2,6 +2,8 @@ import { createHash } from "node:crypto";
 import type {
   PaymentAdapter,
   PaymentMoney,
+  PaymentRefundObservation,
+  TransientSecret,
   VerifiedPaymentEvidence,
 } from "@openlup/platform/payments/contracts";
 import {
@@ -24,6 +26,12 @@ export const ADYEN_TEST_CANARIES = Object.freeze({
   sessionData: ["fixture", "canary", "session", "data", "do-not-persist"].join("_"),
   payerEmail: "canary-buyer@example.invalid",
   payerName: "Canary Buyer Name",
+  achAuthorization: JSON.stringify({
+    bankAccountNumber: "000123456789",
+    bankLocationId: "121000358",
+    ownerName: "Canary ACH Holder",
+    bankAccountType: "checking",
+  }),
 });
 
 export const ADYEN_TEST_MERCHANT_ACCOUNT = "OpenLupUSMerchantTEST";
@@ -46,6 +54,8 @@ export interface BuildSignedAdyenWebhookInput {
   paymentMethod?: string;
   recurringDetailReference?: string;
   shopperReference?: string;
+  authorisedAmountValue?: number | string;
+  authorisedAmountCurrency?: string;
   hmacKeyHex?: string;
   tamperSignature?: boolean;
   receivedAt?: string;
@@ -99,6 +109,12 @@ export function buildSignedAdyenWebhook(input: BuildSignedAdyenWebhookInput): {
       ? { "recurring.recurringDetailReference": input.recurringDetailReference }
       : {}),
     ...(input.shopperReference ? { "recurring.shopperReference": input.shopperReference } : {}),
+    ...(input.authorisedAmountValue !== undefined
+      ? { authorisedAmountValue: String(input.authorisedAmountValue) }
+      : {}),
+    ...(input.authorisedAmountCurrency !== undefined
+      ? { authorisedAmountCurrency: input.authorisedAmountCurrency }
+      : {}),
   };
 
   const payload = {
@@ -142,6 +158,7 @@ function expectedAdyenEvidence(input: {
   occurredAt?: string | null;
   capturedAmountBasis?: "provider_capture_v1";
   refusal?: VerifiedPaymentEvidence["refusal"];
+  refund?: PaymentRefundObservation;
   reusableMethod?: VerifiedPaymentEvidence["reusableMethod"];
 }): VerifiedPaymentEvidence {
   const providerPaymentRef = input.originalReference || input.pspReference;
@@ -158,6 +175,7 @@ function expectedAdyenEvidence(input: {
         attemptRef: input.attemptRef,
         outcome: input.outcome,
         money: input.money,
+        ...(input.refund ? { refund: input.refund } : {}),
       }),
       "utf8",
     )
@@ -173,6 +191,7 @@ function expectedAdyenEvidence(input: {
       eventCode: input.eventCode,
       paymentMethod: input.paymentMethod ?? null,
       merchantReference: input.merchantReference,
+      ...(input.refund ? { refundOperationId: input.refund.operationId } : {}),
     },
     providerPaymentRef,
     intentRef: input.intentRef,
@@ -181,6 +200,7 @@ function expectedAdyenEvidence(input: {
     money: input.money,
     ...(input.capturedAmountBasis ? { capturedAmountBasis: input.capturedAmountBasis } : {}),
     ...(input.refusal ? { refusal: input.refusal } : {}),
+    ...(input.refund ? { refund: input.refund } : {}),
     ...(input.reusableMethod ? { reusableMethod: input.reusableMethod } : {}),
   };
 }
@@ -216,12 +236,16 @@ export function createAdyenSafetyFixture(): {
   fake: ReturnType<typeof createScriptedPaymentFake>;
   unattendedRequests: unknown[];
   cancelRequests: Array<{ pspReference: string; reference: string }>;
+  refundRequests: Array<{ pspReference: string; reference: string; amount: { currency: string; value: number } }>;
+  captureRequests: Array<{ pspReference: string; reference: string; amount: { currency: string; value: number } }>;
   providerRequests: () => number;
 } {
   let providerRequestCount = 0;
   let injectedFailure: ScriptedPaymentOutcome<unknown> | null = null;
   const unattendedRequests: unknown[] = [];
   const cancelRequests: Array<{ pspReference: string; reference: string }> = [];
+  const refundRequests: Array<{ pspReference: string; reference: string; amount: { currency: string; value: number } }> = [];
+  const captureRequests: Array<{ pspReference: string; reference: string; amount: { currency: string; value: number } }> = [];
   const remoteByIntent = new Map(SEEDS.map((seed) => [seed.intentRef, seed.remote]));
 
   const fake = createScriptedPaymentFake<{
@@ -255,7 +279,8 @@ export function createAdyenSafetyFixture(): {
         unattendedRequests.push(request);
       }
       const remote = remoteByIntent.get(request.reference) ?? "8836000000000099";
-      const isRedirect = request.shopperInteraction === "Ecommerce";
+      const isRedirect =
+        request.shopperInteraction === "Ecommerce" && request.paymentMethod.type !== "ach";
       const step: ScriptedPaymentOutcome<Awaited<ReturnType<AdyenCheckoutClient["createPayment"]>>> =
         (injectedFailure as ScriptedPaymentOutcome<Awaited<ReturnType<AdyenCheckoutClient["createPayment"]>>> | null)
         ?? {
@@ -288,6 +313,28 @@ export function createAdyenSafetyFixture(): {
         pspReference: `cancel_${pspReference}`,
         paymentPspReference: pspReference,
         status: "received",
+        reference: request.reference,
+      };
+    },
+    async refundPayment(pspReference, request) {
+      providerRequestCount += 1;
+      refundRequests.push({ pspReference, reference: request.reference, amount: request.amount });
+      return {
+        pspReference: `refund_${pspReference}`,
+        paymentPspReference: pspReference,
+        status: "received",
+        amount: request.amount,
+        reference: request.reference,
+      };
+    },
+    async capturePayment(pspReference, request) {
+      providerRequestCount += 1;
+      captureRequests.push({ pspReference, reference: request.reference, amount: request.amount });
+      return {
+        pspReference: `capture_${pspReference}`,
+        paymentPspReference: pspReference,
+        status: "received",
+        amount: request.amount,
         reference: request.reference,
       };
     },
@@ -468,6 +515,8 @@ export function createAdyenSafetyFixture(): {
         intentRef: seed.intentRef,
         attemptRef: seed.attemptRef,
         amount: { value: seed.partialMoney.amountMinor, currency: seed.partialMoney.currency },
+        authorisedAmountValue: seed.money.amountMinor,
+        authorisedAmountCurrency: seed.money.currency,
         eventCode: "REFUND",
         success: "true",
         paymentMethod: "visa",
@@ -480,8 +529,14 @@ export function createAdyenSafetyFixture(): {
         attemptRef: seed.attemptRef,
         eventCode: "REFUND",
         outcome: "refunded",
-        money: seed.partialMoney,
+        money: seed.money,
         paymentMethod: "visa",
+        refund: {
+          kind: "event-delta",
+          operationId: `ref_${seed.remote}`,
+          originalPaymentMoney: seed.money,
+          refundedMoney: seed.partialMoney,
+        },
       }),
     };
 
@@ -492,6 +547,11 @@ export function createAdyenSafetyFixture(): {
           methodSelection: { family },
         })),
       ),
+      ...baseInputs.map((row) => ({
+        ...row,
+        methodSelection: { family: "ach" as const },
+        customerAuthorization: ADYEN_TEST_CANARIES.achAuthorization as TransientSecret,
+      })),
       {
         ...executionInput,
         purpose: "renewal-unattended" as const,
@@ -523,6 +583,19 @@ export function createAdyenSafetyFixture(): {
         expectedMoney: seed.money,
         purpose: "active_checkout",
       },
+      refundCreateInput: {
+        providerPaymentRef: seed.remote,
+        providerIdempotencyKey: `idem_refund_${seed.attemptRef}`,
+        money: seed.partialMoney,
+        reason: "customer_requested",
+      },
+      authorizationCaptureInput: {
+        providerAuthorizationRef: seed.remote,
+        providerIdempotencyKey: `idem_capture_${seed.attemptRef}`,
+        money: seed.money,
+        authorizedMoney: seed.money,
+        finalCapture: true,
+      },
       verification: [validWebhook, duplicateWebhook, refundWebhook, chargeback, signatureMismatch],
       safety: {
         providerRequests: () => providerRequestCount,
@@ -553,6 +626,8 @@ export function createAdyenSafetyFixture(): {
     fake,
     unattendedRequests,
     cancelRequests,
+    refundRequests,
+    captureRequests,
     providerRequests: () => providerRequestCount,
   };
 }

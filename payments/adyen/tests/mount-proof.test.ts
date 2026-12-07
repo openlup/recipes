@@ -44,9 +44,10 @@ describe("recipes/payments/adyen — Stage 3 real-flow mount proof (+ negative c
     expect(registry.railHandoffKinds("adyen")).toEqual(["client-confirmed", "redirect"]);
     expect(registry.readbackPorts()).toHaveProperty("adyen");
     const coreCapabilities = registry.asCapabilityRegistry();
-    // Core repair-capture vocabulary maps client-confirmed -> embedded_client_secret (redirect stays rail-level).
+    // Core repair-capture vocabulary maps client-confirmed -> embedded_client_secret and customer-authorization -> payer_supplied_code.
     expect(coreCapabilities.get("adyen")?.captureFlows.map((f) => f.handoff)).toEqual([
       "embedded_client_secret",
+      "payer_supplied_code",
     ]);
 
     // 2. Wire mounted adapter's verifyPort into createVerifiedPaymentIngress with in-memory ledger.
@@ -168,6 +169,102 @@ describe("recipes/payments/adyen — Stage 3 real-flow mount proof (+ negative c
     });
     const brokenResult = await brokenIngress.receive(signedWebhook);
     expect(brokenResult.status).toBe(400);
+  });
+
+  it("executes mounted createRefund, captureAuthorization, and REFUND event-delta webhook through PaymentProviderRegistry", async () => {
+    const fetchSpy = vi.fn(async (url: string | URL) => {
+      const urlStr = String(url);
+      if (urlStr.endsWith("/v71/payments/8836111122223333/captures")) {
+        return new Response(
+          JSON.stringify({
+            pspReference: "8836_CAP_MOUNT_1",
+            paymentPspReference: "8836111122223333",
+            status: "received",
+            amount: { currency: "USD", value: 6499 },
+          }),
+          { status: 200, headers: { "content-type": "application/json" } },
+        );
+      }
+      if (urlStr.endsWith("/v71/payments/8836111122223333/refunds")) {
+        return new Response(
+          JSON.stringify({
+            pspReference: "8836_REF_MOUNT_1",
+            paymentPspReference: "8836111122223333",
+            status: "received",
+            amount: { currency: "USD", value: 2000 },
+          }),
+          { status: 200, headers: { "content-type": "application/json" } },
+        );
+      }
+      throw new Error(`Unexpected URL: ${urlStr}`);
+    });
+
+    const adyenAdapter = createAdyenPaymentAdapter({
+      client: createAdyenHttpClient({
+        mode: "test",
+        apiKey: ADYEN_TEST_CANARIES.apiKey,
+        fetchImpl: fetchSpy,
+      }),
+      merchantAccount: ADYEN_TEST_MERCHANT_ACCOUNT,
+      returnUrl: ADYEN_TEST_RETURN_URL,
+      hmacKeysHex: [ADYEN_TEST_CANARIES.hmacKeyHex],
+      mode: "test",
+      supportedCurrencies: ["USD"],
+    });
+
+    const registry = createPaymentProviderRegistry([adyenAdapter]);
+    const mounted = registry.requireAdapter("adyen");
+
+    const captured = await mounted.captureAuthorization!({
+      providerAuthorizationRef: "8836111122223333",
+      providerIdempotencyKey: "idem-adyen-mount-cap-1",
+      money: { amountMinor: 6499, currency: "USD" },
+      authorizedMoney: { amountMinor: 6499, currency: "USD" },
+    });
+    expect(captured).toMatchObject({
+      kind: "captured",
+      providerCaptureRef: "8836_CAP_MOUNT_1",
+      status: "pending",
+      money: { amountMinor: 6499, currency: "USD" },
+    });
+
+    const refunded = await mounted.createRefund!({
+      providerPaymentRef: "8836111122223333",
+      providerIdempotencyKey: "idem-adyen-mount-ref-1",
+      money: { amountMinor: 2000, currency: "USD" },
+      reason: "partial_return",
+    });
+    expect(refunded).toMatchObject({
+      kind: "accepted",
+      providerRefundRef: "8836_REF_MOUNT_1",
+      status: "pending",
+      money: { amountMinor: 2000, currency: "USD" },
+    });
+
+    const verifiedRefund = await mounted.verifyPort.verifyAndNormalize(
+      buildSignedAdyenWebhook({
+        pspReference: "8836_REF_MOUNT_1",
+        originalReference: "8836111122223333",
+        merchantReference: "intent-us-checkout-1",
+        intentRef: "intent-us-checkout-1",
+        attemptRef: "attempt-us-checkout-1",
+        amount: { value: 2000, currency: "USD" },
+        authorisedAmountValue: 6499,
+        authorisedAmountCurrency: "USD",
+        eventCode: "REFUND",
+        success: "true",
+        paymentMethod: "ach",
+      }),
+    );
+    expect(verifiedRefund.kind).toBe("money");
+    if (verifiedRefund.kind !== "money") throw new Error("expected money");
+    expect(verifiedRefund.outcome).toBe("refunded");
+    expect(verifiedRefund.refund).toEqual({
+      kind: "event-delta",
+      operationId: "8836_REF_MOUNT_1",
+      originalPaymentMoney: { amountMinor: 6499, currency: "USD" },
+      refundedMoney: { amountMinor: 2000, currency: "USD" },
+    });
   });
 
   it("mounts Adyen into createPostgresProviderPaymentRail and proves TransientSecret never enters PostgreSQL SQL parameters", async () => {

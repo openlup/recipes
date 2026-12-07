@@ -83,6 +83,29 @@ export interface BraintreeChargePaymentMethodRequest {
   customerId?: string;
 }
 
+export interface BraintreeChargeUsBankAccountRequest {
+  paymentMethodId: string;
+  amount: string;
+  merchantAccountId?: string;
+  orderId?: string;
+  customFields?: readonly { name: string; value: string }[];
+  customerId?: string;
+}
+
+export interface BraintreeRefundTransactionRequest {
+  transactionId: string;
+  amount: string;
+  idempotencyKey: string;
+  reason?: string;
+}
+
+export interface BraintreeCaptureTransactionRequest {
+  transactionId: string;
+  amount: string;
+  idempotencyKey: string;
+  finalCapture?: boolean;
+}
+
 export interface BraintreeCreateClientTokenRequest {
   merchantAccountId?: string;
   customerId?: string;
@@ -102,6 +125,10 @@ export interface BraintreeClient {
     request: BraintreeChargePaymentMethodRequest,
     options?: BraintreeRequestOptions,
   ): Promise<BraintreeTransactionResource>;
+  chargeUsBankAccount(
+    request: BraintreeChargeUsBankAccountRequest,
+    options?: BraintreeRequestOptions,
+  ): Promise<BraintreeTransactionResource>;
   createClientToken(
     request: BraintreeCreateClientTokenRequest,
     options?: BraintreeRequestOptions,
@@ -112,6 +139,14 @@ export interface BraintreeClient {
   ): Promise<BraintreeTransactionResource | null>;
   reverseTransaction(
     transactionId: string,
+    options?: BraintreeRequestOptions,
+  ): Promise<BraintreeTransactionResource>;
+  refundTransaction(
+    request: BraintreeRefundTransactionRequest,
+    options?: BraintreeRequestOptions,
+  ): Promise<BraintreeRefundNode>;
+  captureTransaction(
+    request: BraintreeCaptureTransactionRequest,
     options?: BraintreeRequestOptions,
   ): Promise<BraintreeTransactionResource>;
 }
@@ -340,6 +375,48 @@ mutation ReverseTransaction($input: ReverseTransactionInput!) {
   }
 }`;
 
+const CHARGE_US_BANK_ACCOUNT_MUTATION = `
+mutation ChargeUsBankAccount($input: ChargeUsBankAccountInput!) {
+  chargeUsBankAccount(input: $input) {
+    transaction {
+      id
+      status
+      amount { value currencyCode }
+      orderId
+      customFields { name value }
+      customer { id }
+      paymentMethod { id details { __typename } }
+      createdAt
+      updatedAt
+    }
+  }
+}`;
+
+const REFUND_TRANSACTION_MUTATION = `
+mutation RefundTransaction($input: RefundTransactionInput!) {
+  refundTransaction(input: $input) {
+    refund {
+      id
+      status
+      amount { value currencyCode }
+    }
+  }
+}`;
+
+const CAPTURE_TRANSACTION_MUTATION = `
+mutation CaptureTransaction($input: CaptureTransactionInput!) {
+  captureTransaction(input: $input) {
+    transaction {
+      id
+      status
+      amount { value currencyCode }
+      orderId
+      createdAt
+      updatedAt
+    }
+  }
+}`;
+
 function mapHardenedError(error: unknown): BraintreeTransportError {
   if (error instanceof BraintreeTransportError) {
     return error;
@@ -529,6 +606,38 @@ export function createBraintreeHttpClient(config: BraintreeHttpClientConfig): Br
       return tx;
     },
 
+    async chargeUsBankAccount(request, options) {
+      const data = await executeGraphql<{
+        chargeUsBankAccount?: { transaction?: BraintreeTransactionResource };
+      }>({
+        query: CHARGE_US_BANK_ACCOUNT_MUTATION,
+        variables: {
+          input: {
+            paymentMethodId: request.paymentMethodId,
+            transaction: {
+              amount: request.amount,
+              ...(request.merchantAccountId ? { merchantAccountId: request.merchantAccountId } : {}),
+              ...(request.orderId ? { orderId: request.orderId } : {}),
+              ...(request.customerId ? { customerId: request.customerId } : {}),
+              ...(request.customFields && request.customFields.length > 0
+                ? { customFields: request.customFields }
+                : {}),
+            },
+          },
+        },
+        signal: options?.signal,
+      });
+      const tx = data.chargeUsBankAccount?.transaction;
+      if (!tx || typeof tx.id !== "string") {
+        throw new BraintreeTransportError({
+          diagnosticCode: "BRAINTREE_MALFORMED_RESPONSE",
+          httpStatus: 200,
+          phase: "unknown",
+        });
+      }
+      return tx;
+    },
+
     async createClientToken(request, options) {
       const data = await executeGraphql<{
         createClientToken?: { clientToken?: string };
@@ -597,6 +706,63 @@ export function createBraintreeHttpClient(config: BraintreeHttpClientConfig): Br
         });
       }
       return reversal;
+    },
+
+    async refundTransaction(request, options) {
+      const safeId = assertSafeBraintreeId(request.transactionId);
+      const data = await executeGraphql<{
+        refundTransaction?: { refund?: BraintreeRefundNode };
+      }>({
+        query: REFUND_TRANSACTION_MUTATION,
+        variables: {
+          input: {
+            clientMutationId: request.idempotencyKey,
+            transactionId: safeId,
+            refund: {
+              amount: request.amount,
+              ...(request.reason ? { orderId: request.reason.slice(0, 255) } : {}),
+            },
+          },
+        },
+        signal: options?.signal,
+      });
+      const refund = data.refundTransaction?.refund;
+      if (!refund || typeof refund.id !== "string") {
+        throw new BraintreeTransportError({
+          diagnosticCode: "BRAINTREE_MALFORMED_RESPONSE",
+          httpStatus: 200,
+          phase: "unknown",
+        });
+      }
+      return refund;
+    },
+
+    async captureTransaction(request, options) {
+      const safeId = assertSafeBraintreeId(request.transactionId);
+      const data = await executeGraphql<{
+        captureTransaction?: { transaction?: BraintreeTransactionResource };
+      }>({
+        query: CAPTURE_TRANSACTION_MUTATION,
+        variables: {
+          input: {
+            clientMutationId: request.idempotencyKey,
+            transactionId: safeId,
+            transaction: {
+              amount: request.amount,
+            },
+          },
+        },
+        signal: options?.signal,
+      });
+      const tx = data.captureTransaction?.transaction;
+      if (!tx || typeof tx.id !== "string") {
+        throw new BraintreeTransportError({
+          diagnosticCode: "BRAINTREE_MALFORMED_RESPONSE",
+          httpStatus: 200,
+          phase: "unknown",
+        });
+      }
+      return tx;
     },
   };
 }

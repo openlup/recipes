@@ -806,7 +806,7 @@
       "domain": "payments",
       "providerKind": "adyen",
       "displayName": "Adyen Checkout (v71)",
-      "summary": "Zero-SDK Adyen Checkout v71 recipe supporting interactive Drop-in sessions, bank redirects, unattended ContAuth subscription renewals, async cancels, and canonical HMAC-SHA256 webhook verification.",
+      "summary": "Zero-SDK Adyen Checkout v71 recipe supporting Drop-in sessions, bank redirects, US ACH direct debit, unattended ContAuth renewals, refunds, auth/capture split, async cancels, and HMAC-SHA256 webhooks.",
       "providerApiVersion": "Checkout v71",
       "status": "exemplar",
       "regions": [
@@ -821,9 +821,12 @@
         "cards",
         "wallets",
         "bank-redirect",
+        "ach",
         "recurring-unattended",
         "async-cancel",
         "refund-observation",
+        "refunds",
+        "auth-capture-split",
         "webhooks"
       ],
       "contractImports": [
@@ -844,21 +847,21 @@
         "ADYEN_HMAC_KEY_HEX",
         "ADYEN_CLIENT_KEY"
       ],
-      "openlupPlatformRange": "^1.3.0",
-      "testedAgainstPlatformVersion": "1.6.0",
+      "openlupPlatformRange": "^1.8.0",
+      "testedAgainstPlatformVersion": "1.8.0",
       "manifestPath": "payments/adyen/recipe.json",
       "fileDigests": {
-        "LIVE_QUALIFICATION.md": "sha256:ed81fa248ca2197c4007e0a848fd9b0850dd45b1427bf6619eb12b4c8f11e7d3",
+        "LIVE_QUALIFICATION.md": "sha256:f487716772a04c67325c3282f2922e9590df82557b49c4a287f0c48bda9cceb3",
         "browser/csp.json": "sha256:cc1726122987a9b944cb11fc994cef55d138cadc9ec263efb5df3c80a62bd261",
         "browser/index.ts": "sha256:3af0cb2fc9afee16108d8c93b74f4a5e7cfbce448bbd9960a1993eef20a0400e",
-        "recipe.json": "sha256:f1f64383ec1545ccd264fe3d2206e5127c337cb3eaddfa04dd3a65c231c5e61a",
-        "server/adapter.ts": "sha256:ff1e563bc57832bc3331deeb3ce59258e9698d41c420430e45c4f0e2c182e80a",
-        "server/client-contract.ts": "sha256:51262388a2897fd63c3c1d5c37eae39435af595ed4eee8f46e1e88da1f0f7e09",
-        "server/index.ts": "sha256:afb68fb8750bf6f28466864961e2ed668ea9667491033ba4d2aba6fe8b4c3641",
-        "server/webhook.ts": "sha256:03d2607ad50cfe841a5f801f4233411295583b7e21a83f1b2187973d38a8745e",
-        "tests/conformance.test.ts": "sha256:7d77300af2bba617d88fb22adc9bf2a4c836989adb9d490ccf0785bc1a8a883b",
-        "tests/fixtures.ts": "sha256:3552d99ee57e9d7ca04c6ea5e05bd6f6c74141330c07c6d1c7f61518f7fa1288",
-        "tests/mount-proof.test.ts": "sha256:f59c5dc7e5e47e8ab2ff236d1e6c4ec56b27c0a5a920ca998666b6f96565feb8"
+        "recipe.json": "sha256:9e3bb63c4e0e3bdbe5e1faa95be16b1f793e0a97f159e067035fb6c006827c41",
+        "server/adapter.ts": "sha256:b1c04fd1d52772fda8ac621998f15c1aa92f3b34b0da5c65879a88f9030ddfa9",
+        "server/client-contract.ts": "sha256:d9055a297dbfbce3fa545d24bfb51e2b360d0be3af2c69be8994d7ba8e3c437f",
+        "server/index.ts": "sha256:0be266706ce702157186f8ea431c5cd6c1f57eab0af2b0bbdd40d21d49447125",
+        "server/webhook.ts": "sha256:2cf25450678a8215a970c1a018b0615c1f0a83818a8364d1516cdba0fc4c961c",
+        "tests/conformance.test.ts": "sha256:dd02899ad37558251890beaad5bb3f3ce0c08939a95b458795ca09f25f1aff01",
+        "tests/fixtures.ts": "sha256:c2e491d7b49350efc78a1fbe3683245c061a0b5b5e847c16ef851a6f4bbc0d40",
+        "tests/mount-proof.test.ts": "sha256:c8d8a5dd962b5aee1bdd4d46a6336c93fbab7a109a61077d220100306e671cb2"
       }
     },
     {
@@ -866,7 +869,7 @@
       "domain": "payments",
       "providerKind": "braintree",
       "displayName": "Braintree Payments (GraphQL API)",
-      "summary": "Zero-SDK Braintree GraphQL API (2024-08-01) recipe supporting cards, PayPal, Venmo, Apple/Google Pay wallets, unattended recurring vault charges, readback/void, and readback-authoritative webhooks.",
+      "summary": "Zero-SDK Braintree GraphQL API (2024-08-01) recipe supporting cards, ACH, PayPal, Venmo, wallets, unattended recurring charges, refunds, auth/capture split, and readback-authoritative webhooks.",
       "providerApiVersion": "2024-08-01",
       "status": "verified",
       "regions": [
@@ -879,10 +882,13 @@
       ],
       "capabilityTags": [
         "cards",
+        "ach",
         "paypal",
         "venmo",
         "wallets",
-        "recurring-unattended"
+        "recurring-unattended",
+        "refunds",
+        "auth-capture-split"
       ],
       "contractImports": [
         "@openlup/core/payment",
@@ -900,19 +906,19 @@
         "BRAINTREE_PRIVATE_KEY",
         "BRAINTREE_MERCHANT_ACCOUNT_ID"
       ],
-      "openlupPlatformRange": "^1.7.0",
-      "testedAgainstPlatformVersion": "1.7.0",
+      "openlupPlatformRange": "^1.8.0",
+      "testedAgainstPlatformVersion": "1.8.0",
       "manifestPath": "payments/braintree/recipe.json",
       "fileDigests": {
-        "LIVE_QUALIFICATION.md": "sha256:dcd556eb718efadc4676485c03ee1122653d9a44ba32d4be219c97875752a203",
-        "recipe.json": "sha256:40fe24f72dd12951afb9b805a602d20f67cd7865493bd726c8937a7e9474767e",
-        "server/adapter.ts": "sha256:59911d908c9c10861cbb64e6f349af0d69c4c9d5bfc74d78df44b3cf66390d71",
-        "server/client-contract.ts": "sha256:5b9d6337caf4426e470bd988f0bfeaaff885c5462879b807e363ecbcab38a059",
-        "server/index.ts": "sha256:2cf8d6b5105f1587936cb5646d363fbb7c329f562b0ecc434f989291a55ea62b",
-        "server/webhook.ts": "sha256:b2f1ab09796af20dfcefd8d7ede777aa0347978dd8d1fa3654fdc96b64ecea53",
-        "tests/conformance.test.ts": "sha256:e81e54631c48890467bea71e5113b1e8df5f15791ae8595a69bf26ffa60b228f",
-        "tests/fixtures.ts": "sha256:20f0e581ad63adc73a4cc5a2828b9df7c81ba189834f598f62241a9c252eab19",
-        "tests/mount-proof.test.ts": "sha256:9cf77a58474caa238b0e702675ced4e82a0b8e2a0030a97a609018782c1ce021"
+        "LIVE_QUALIFICATION.md": "sha256:620606d2f177e0ff12c2e3356296c561193c549292fdd4bbe47f5c437f80e521",
+        "recipe.json": "sha256:9648c760993044a3136ecd6a9a274cded726d61f7ebe4ffbf79147ee60f1d01e",
+        "server/adapter.ts": "sha256:7e6f0403645cf38bd526707cad98de941416257b015d3123c87b466076a83102",
+        "server/client-contract.ts": "sha256:4539fd0681d9c444562bd908404169bb86026ce75efdb9a74979f774bdfdc621",
+        "server/index.ts": "sha256:aa24069c6c206fcae6058d5438b6f199b373675f984ad140d7594d619e67d840",
+        "server/webhook.ts": "sha256:5fc0c7a2a0450d19756a006b7e1bdad681560f1ea1b6c1615c2bea1d18d87b87",
+        "tests/conformance.test.ts": "sha256:98f3848f8a334fb2f851680171a0b8b61f424f7ff33368f6b14e90f4f0728ede",
+        "tests/fixtures.ts": "sha256:5ddfa3389220533e18dfd958b1d7e13d0f945fe7218197bb3f6b65773831aa94",
+        "tests/mount-proof.test.ts": "sha256:ce7b72f20a4142037c514fb484474df3258fcfd45707a2f34fd12bdd1ddb4070"
       }
     },
     {

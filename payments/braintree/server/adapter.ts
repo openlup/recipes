@@ -3,9 +3,13 @@ import type {
   PaymentAdapter,
   PaymentAdapterCapabilities,
   PaymentAttemptPort,
+  PaymentAuthorizationCaptureRequest,
+  PaymentAuthorizationCaptureResult,
   PaymentExecutionEnvelope,
   PaymentReadbackEnvelope,
   PaymentReadbackPort,
+  PaymentRefundCreateRequest,
+  PaymentRefundCreateResult,
   PaymentRefusalEnvelope,
   TransientSecret,
 } from "@openlup/platform/payments/contracts";
@@ -33,7 +37,7 @@ export interface BraintreePaymentAdapterConfig {
 }
 
 const CURRENCY_PATTERN = /^[A-Z]{3}$/u;
-const SUPPORTED_METHOD_FAMILIES = new Set(["card", "wallet"]);
+const SUPPORTED_METHOD_FAMILIES = new Set(["card", "wallet", "ach"]);
 
 /** Static protocol capability descriptor; host supplies supportedCurrencies at construction. */
 export const braintreePaymentCapabilities: Readonly<PaymentAdapterCapabilities> =
@@ -43,7 +47,7 @@ export const braintreePaymentCapabilities: Readonly<PaymentAdapterCapabilities> 
       Object.freeze({
         kind: "dropin_session",
         handoff: "client-confirmed",
-        methodFamilies: Object.freeze(["card", "wallet"] as const),
+        methodFamilies: Object.freeze(["card", "wallet", "ach"] as const),
       }),
     ]),
     requiresStoredMandateEvidence: false,
@@ -70,8 +74,8 @@ export const braintreePaymentCapabilities: Readonly<PaymentAdapterCapabilities> 
     close: "supported",
     exactAbsence: "unsupported",
     refundObservation: "supported",
-    refundCreate: "unsupported",
-    authorizationCaptureSplit: "unsupported",
+    refundCreate: "supported",
+    authorizationCaptureSplit: "supported",
   });
 
 /**
@@ -361,6 +365,211 @@ export function createBraintreePaymentAdapter(
     }
   };
 
+  const createRefund = async (
+    request: PaymentRefundCreateRequest,
+  ): Promise<PaymentRefundCreateResult> => {
+    const dataInvalidRefusal = (code: string): PaymentRefundCreateResult => {
+      const hints: readonly PaymentFailureHint[] = ["dataInvalid"];
+      return {
+        kind: "refused",
+        refusal: {
+          code: classifyPaymentFailure({ neutralReasonHints: hints }).failureClass,
+          hints,
+        },
+        diagnostics: {
+          diagnosticCode: toSafeBraintreeDiagnosticCode(code, "BRAINTREE_INVALID_REFUND"),
+        },
+      };
+    };
+
+    if (!request.providerIdempotencyKey?.trim()) {
+      return dataInvalidRefusal("BRAINTREE_MISSING_IDEMPOTENCY_KEY");
+    }
+    if (!Number.isSafeInteger(request.money.amountMinor) || request.money.amountMinor <= 0) {
+      return dataInvalidRefusal("BRAINTREE_INVALID_AMOUNT");
+    }
+    if (!supportedCurrencies.includes(request.money.currency)) {
+      return dataInvalidRefusal("BRAINTREE_UNSUPPORTED_CURRENCY");
+    }
+    let safeId: string;
+    try {
+      safeId = assertSafeBraintreeId(request.providerPaymentRef);
+    } catch {
+      return dataInvalidRefusal("BRAINTREE_INVALID_TRANSACTION_ID");
+    }
+
+    try {
+      const refund = await config.client.refundTransaction({
+        transactionId: safeId,
+        amount: minorToBraintreeAmount(request.money.amountMinor, request.money.currency),
+        idempotencyKey: request.providerIdempotencyKey.trim(),
+        ...(request.reason?.trim() ? { reason: request.reason.trim() } : {}),
+      });
+      if (!refund || typeof refund.id !== "string" || refund.id.trim().length === 0) {
+        return {
+          kind: "refused",
+          refusal: {
+            code: classifyPaymentFailure({ neutralReasonHints: ["transient"] }).failureClass,
+            hints: ["transient"],
+          },
+          diagnostics: { diagnosticCode: "BRAINTREE_INCOMPLETE_RESPONSE" },
+        };
+      }
+      if (
+        refund.status === "FAILED"
+        || refund.status === "GATEWAY_REJECTED"
+        || refund.status === "PROCESSOR_DECLINED"
+        || refund.status === "SETTLEMENT_DECLINED"
+        || refund.status === "VOIDED"
+      ) {
+        return {
+          kind: "refused",
+          refusal: mapBraintreeRefusal({ status: refund.status as BraintreeTransactionResource["status"] }),
+          diagnostics: {
+            status: toSafeBraintreeDiagnosticCode(refund.status, "FAILED"),
+          },
+        };
+      }
+      return {
+        kind: "accepted",
+        providerRefundRef: refund.id.trim(),
+        status: refund.status === "SETTLED" ? "succeeded" : "pending",
+        money: request.money,
+        diagnostics: {
+          status: toSafeBraintreeDiagnosticCode(refund.status, "SUBMITTED_FOR_SETTLEMENT"),
+        },
+      };
+    } catch (error) {
+      const diagnosticCode =
+        error instanceof BraintreeTransportError
+          ? error.diagnosticCode
+          : "BRAINTREE_TRANSPORT_UNKNOWN";
+      const hints: readonly PaymentFailureHint[] =
+        error instanceof BraintreeTransportError && error.phase === "before-dispatch"
+          ? ["dataInvalid"]
+          : ["transient"];
+      return {
+        kind: "refused",
+        refusal: {
+          code: classifyPaymentFailure({ neutralReasonHints: hints }).failureClass,
+          hints,
+        },
+        diagnostics: {
+          diagnosticCode,
+          ...(error instanceof BraintreeTransportError ? { httpStatus: error.httpStatus } : {}),
+        },
+      };
+    }
+  };
+
+  const captureAuthorization = async (
+    request: PaymentAuthorizationCaptureRequest,
+  ): Promise<PaymentAuthorizationCaptureResult> => {
+    const dataInvalidRefusal = (code: string): PaymentAuthorizationCaptureResult => {
+      const hints: readonly PaymentFailureHint[] = ["dataInvalid"];
+      return {
+        kind: "refused",
+        refusal: {
+          code: classifyPaymentFailure({ neutralReasonHints: hints }).failureClass,
+          hints,
+        },
+        diagnostics: {
+          diagnosticCode: toSafeBraintreeDiagnosticCode(code, "BRAINTREE_INVALID_CAPTURE"),
+        },
+      };
+    };
+
+    if (!request.providerIdempotencyKey?.trim()) {
+      return dataInvalidRefusal("BRAINTREE_MISSING_IDEMPOTENCY_KEY");
+    }
+    if (!Number.isSafeInteger(request.money.amountMinor) || request.money.amountMinor <= 0) {
+      return dataInvalidRefusal("BRAINTREE_INVALID_AMOUNT");
+    }
+    if (!supportedCurrencies.includes(request.money.currency)) {
+      return dataInvalidRefusal("BRAINTREE_UNSUPPORTED_CURRENCY");
+    }
+    if (request.authorizedMoney !== undefined) {
+      if (
+        request.authorizedMoney.currency !== request.money.currency
+        || !Number.isSafeInteger(request.authorizedMoney.amountMinor)
+        || request.authorizedMoney.amountMinor <= 0
+        || request.money.amountMinor > request.authorizedMoney.amountMinor
+      ) {
+        return dataInvalidRefusal("BRAINTREE_CAPTURE_EXCEEDS_AUTHORIZATION");
+      }
+    }
+    let safeId: string;
+    try {
+      safeId = assertSafeBraintreeId(request.providerAuthorizationRef);
+    } catch {
+      return dataInvalidRefusal("BRAINTREE_INVALID_TRANSACTION_ID");
+    }
+
+    try {
+      const tx = await config.client.captureTransaction({
+        transactionId: safeId,
+        amount: minorToBraintreeAmount(request.money.amountMinor, request.money.currency),
+        idempotencyKey: request.providerIdempotencyKey.trim(),
+        ...(request.finalCapture !== undefined ? { finalCapture: request.finalCapture } : {}),
+      });
+      if (!tx || typeof tx.id !== "string" || tx.id.trim().length === 0) {
+        return {
+          kind: "refused",
+          refusal: {
+            code: classifyPaymentFailure({ neutralReasonHints: ["transient"] }).failureClass,
+            hints: ["transient"],
+          },
+          diagnostics: { diagnosticCode: "BRAINTREE_INCOMPLETE_RESPONSE" },
+        };
+      }
+      if (
+        tx.status === "FAILED"
+        || tx.status === "GATEWAY_REJECTED"
+        || tx.status === "PROCESSOR_DECLINED"
+        || tx.status === "SETTLEMENT_DECLINED"
+        || tx.status === "VOIDED"
+        || tx.status === "AUTHORIZATION_EXPIRED"
+      ) {
+        return {
+          kind: "refused",
+          refusal: mapBraintreeRefusal(tx),
+          diagnostics: {
+            status: toSafeBraintreeDiagnosticCode(tx.status, "FAILED"),
+          },
+        };
+      }
+      return {
+        kind: "captured",
+        providerCaptureRef: tx.id.trim(),
+        status: tx.status === "SETTLED" ? "succeeded" : "pending",
+        money: request.money,
+        diagnostics: {
+          status: toSafeBraintreeDiagnosticCode(tx.status, "SUBMITTED_FOR_SETTLEMENT"),
+        },
+      };
+    } catch (error) {
+      const diagnosticCode =
+        error instanceof BraintreeTransportError
+          ? error.diagnosticCode
+          : "BRAINTREE_TRANSPORT_UNKNOWN";
+      const hints: readonly PaymentFailureHint[] =
+        error instanceof BraintreeTransportError && error.phase === "before-dispatch"
+          ? ["dataInvalid"]
+          : ["transient"];
+      return {
+        kind: "refused",
+        refusal: {
+          code: classifyPaymentFailure({ neutralReasonHints: hints }).failureClass,
+          hints,
+        },
+        diagnostics: {
+          diagnosticCode,
+          ...(error instanceof BraintreeTransportError ? { httpStatus: error.httpStatus } : {}),
+        },
+      };
+    }
+  };
+
   return {
     capabilities,
     attemptPort: {
@@ -377,18 +586,24 @@ export function createBraintreePaymentAdapter(
 
         try {
           if (useVaultCharge) {
-            const tx = await config.client.chargePaymentMethod({
+            const isAchCharge = input.methodSelection?.family === "ach";
+            const chargePayload = {
               paymentMethodId: input.storedMethod!.reference.trim(),
               amount: minorToBraintreeAmount(input.money.amountMinor, input.money.currency),
               ...(merchantAccountId ? { merchantAccountId } : {}),
               orderId: input.intentRef,
-              recurring: input.purpose === "renewal-unattended",
               ...(input.customerRef?.trim() ? { customerId: input.customerRef.trim() } : {}),
               customFields: [
                 { name: "intentRef", value: input.intentRef },
                 { name: "attemptRef", value: input.attemptRef },
               ],
-            });
+            };
+            const tx = isAchCharge
+              ? await config.client.chargeUsBankAccount(chargePayload)
+              : await config.client.chargePaymentMethod({
+                  ...chargePayload,
+                  recurring: input.purpose === "renewal-unattended",
+                });
 
             if (!tx || typeof tx.id !== "string" || tx.id.length === 0) {
               return {
@@ -533,5 +748,7 @@ export function createBraintreePaymentAdapter(
       readPayment,
       close: closePayment,
     },
+    createRefund,
+    captureAuthorization,
   };
 }

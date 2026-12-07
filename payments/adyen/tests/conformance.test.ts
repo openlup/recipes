@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it, vi } from "vitest";
+import type { TransientSecret } from "@openlup/platform/payments/contracts";
 import {
   runPaymentAdapterConformance,
   ScriptedPaymentTransportError,
@@ -51,6 +52,8 @@ function assertNoCanaryLeak(surface: unknown, extraCanaries: readonly string[] =
     ADYEN_TEST_CANARIES.sessionData,
     ADYEN_TEST_CANARIES.payerEmail,
     ADYEN_TEST_CANARIES.payerName,
+    ADYEN_TEST_CANARIES.achAuthorization,
+    "000123456789",
     ...extraCanaries,
   ];
   for (const canary of canaries) {
@@ -75,9 +78,15 @@ describe("recipes/payments/adyen — Stage 1 & Stage 2 conformance + anti-slop g
       expect(subject.execution).not.toHaveProperty("handoff");
     }
 
-    // Async Adyen /cancels returns honest "pending" (never fabricated terminal "failed").
+    // Async Adyen /cancels, /refunds, /captures return honest "pending" (never fabricated terminal states).
     expect(fixture.cancelRequests.length).toBeGreaterThanOrEqual(2);
     expect(fixture.unattendedRequests.length).toBeGreaterThan(0);
+    expect(fixture.refundRequests.length).toBeGreaterThanOrEqual(2);
+    expect(fixture.captureRequests.length).toBeGreaterThanOrEqual(2);
+    expect(typeof fixture.adapter.createRefund).toBe("function");
+    expect(typeof fixture.adapter.captureAuthorization).toBe("function");
+    expect(report.cases.filter((row) => row.name === "refundCreate capability and refusals")).toHaveLength(2);
+    expect(report.cases.filter((row) => row.name === "authorizationCaptureSplit capability and refusals")).toHaveLength(2);
     assertNoCanaryLeak(report);
     fixture.fake.assertDrained();
   });
@@ -256,10 +265,201 @@ describe("recipes/payments/adyen — Stage 1 & Stage 2 conformance + anti-slop g
     expect(badRedirect.handoff).toBeUndefined();
     expect(badRedirect.diagnostics.diagnosticCode).toBe("ADYEN_INVALID_REDIRECT_URL");
 
-    // Path traversal refusal on cancelPayment.
+    // Path traversal refusal on cancelPayment, refundPayment, capturePayment.
     await expect(
       wiredClient.cancelPayment("../evil", { merchantAccount: ADYEN_TEST_MERCHANT_ACCOUNT, reference: "c1" }, { idempotencyKey: "k1" }),
     ).rejects.toThrow("Invalid Adyen pspReference");
+    await expect(
+      wiredClient.refundPayment("../evil", { merchantAccount: ADYEN_TEST_MERCHANT_ACCOUNT, amount: { currency: "USD", value: 100 }, reference: "r1" }, { idempotencyKey: "k2" }),
+    ).rejects.toThrow("Invalid Adyen pspReference");
+    await expect(
+      wiredClient.capturePayment("../evil", { merchantAccount: ADYEN_TEST_MERCHANT_ACCOUNT, amount: { currency: "USD", value: 100 }, reference: "cap1" }, { idempotencyKey: "k3" }),
+    ).rejects.toThrow("Invalid Adyen pspReference");
+  });
+
+  it("executes US ACH /payments, /refunds, /captures with Idempotency-Key and verifies REFUND event-delta & REFUND_FAILED webhooks", async () => {
+    const httpCalls: Array<{ url: string; headers: Record<string, string>; body: Record<string, unknown> }> = [];
+    const fetchSpy = vi.fn(async (url: string | URL, init?: RequestInit) => {
+      const urlStr = String(url);
+      const parsedBody = JSON.parse(String(init?.body ?? "{}")) as Record<string, unknown>;
+      httpCalls.push({
+        url: urlStr,
+        headers: (init?.headers ?? {}) as Record<string, string>,
+        body: parsedBody,
+      });
+      if (urlStr.endsWith("/v71/payments")) {
+        return new Response(
+          JSON.stringify({
+            pspReference: "8836_ACH_01",
+            resultCode: "Authorised",
+            amount: { currency: "USD", value: 3500 },
+          }),
+          { status: 200, headers: { "content-type": "application/json" } },
+        );
+      }
+      if (urlStr.endsWith("/v71/payments/8836_ACH_01/captures")) {
+        return new Response(
+          JSON.stringify({
+            pspReference: "8836_CAP_01",
+            paymentPspReference: "8836_ACH_01",
+            status: "received",
+            amount: { currency: "USD", value: 3500 },
+          }),
+          { status: 200, headers: { "content-type": "application/json" } },
+        );
+      }
+      if (urlStr.endsWith("/v71/payments/8836_ACH_01/refunds")) {
+        return new Response(
+          JSON.stringify({
+            pspReference: "8836_REF_01",
+            paymentPspReference: "8836_ACH_01",
+            status: "received",
+            amount: { currency: "USD", value: 1000 },
+          }),
+          { status: 200, headers: { "content-type": "application/json" } },
+        );
+      }
+      throw new Error(`Unexpected URL: ${urlStr}`);
+    });
+
+    const adapter = createAdyenPaymentAdapter({
+      client: createAdyenHttpClient({
+        mode: "test",
+        apiKey: ADYEN_TEST_CANARIES.apiKey,
+        fetchImpl: fetchSpy,
+      }),
+      merchantAccount: ADYEN_TEST_MERCHANT_ACCOUNT,
+      returnUrl: ADYEN_TEST_RETURN_URL,
+      hmacKeysHex: [ADYEN_TEST_CANARIES.hmacKeyHex],
+      mode: "test",
+      supportedCurrencies: ["USD"],
+    });
+
+    // Missing customerAuthorization on ACH refuses before dispatch with zero HTTP calls.
+    const missingAuth = await adapter.attemptPort.execute({
+      attemptRef: "att-ach-noauth",
+      intentRef: "int-ach-noauth",
+      fingerprint: "fp-ach-noauth",
+      providerIdempotencyKey: "idem-ach-noauth",
+      money: { amountMinor: 3500, currency: "USD" },
+      mode: "test",
+      purpose: "initial",
+      methodSelection: { family: "ach" },
+    });
+    expect(missingAuth.dispatch.kind).toBe("notDispatched");
+    expect(httpCalls).toHaveLength(0);
+
+    // 1. ACH direct debit via POST /v71/payments
+    const achExec = await adapter.attemptPort.execute({
+      attemptRef: "att-ach-1",
+      intentRef: "int-ach-1",
+      fingerprint: "fp-ach-1",
+      providerIdempotencyKey: "idem-ach-1",
+      money: { amountMinor: 3500, currency: "USD" },
+      mode: "test",
+      purpose: "initial",
+      customerRef: "shopper-ach-1",
+      methodSelection: { family: "ach" },
+      customerAuthorization: ADYEN_TEST_CANARIES.achAuthorization as TransientSecret,
+    });
+    expect(achExec.dispatch).toEqual({ kind: "dispatched", providerPaymentRef: "8836_ACH_01" });
+    expect(httpCalls[0]!.url).toBe("https://checkout-test.adyen.com/v71/payments");
+    expect(httpCalls[0]!.body.paymentMethod).toMatchObject({
+      type: "ach",
+      bankAccountNumber: "000123456789",
+      bankLocationId: "121000358",
+      ownerName: "Canary ACH Holder",
+    });
+    assertNoCanaryLeak(achExec);
+
+    // 2. captureAuthorization via POST /v71/payments/{pspReference}/captures
+    const capRes = await adapter.captureAuthorization!({
+      providerAuthorizationRef: "8836_ACH_01",
+      providerIdempotencyKey: "idem-cap-1",
+      money: { amountMinor: 3500, currency: "USD" },
+      authorizedMoney: { amountMinor: 3500, currency: "USD" },
+    });
+    expect(capRes).toMatchObject({
+      kind: "captured",
+      providerCaptureRef: "8836_CAP_01",
+      status: "pending",
+      money: { amountMinor: 3500, currency: "USD" },
+    });
+    expect(httpCalls[1]!.url).toBe("https://checkout-test.adyen.com/v71/payments/8836_ACH_01/captures");
+    expect(httpCalls[1]!.headers["idempotency-key"]).toBe("idem-cap-1");
+
+    // 3. createRefund via POST /v71/payments/{pspReference}/refunds
+    const refRes = await adapter.createRefund!({
+      providerPaymentRef: "8836_ACH_01",
+      providerIdempotencyKey: "idem-ref-1",
+      money: { amountMinor: 1000, currency: "USD" },
+      reason: "customer_requested",
+    });
+    expect(refRes).toMatchObject({
+      kind: "accepted",
+      providerRefundRef: "8836_REF_01",
+      status: "pending",
+      money: { amountMinor: 1000, currency: "USD" },
+    });
+    expect(httpCalls[2]!.url).toBe("https://checkout-test.adyen.com/v71/payments/8836_ACH_01/refunds");
+    expect(httpCalls[2]!.headers["idempotency-key"]).toBe("idem-ref-1");
+
+    // 4. Zero-I/O refusal when capture exceeds authorizedMoney
+    const countBefore = httpCalls.length;
+    const overCapture = await adapter.captureAuthorization!({
+      providerAuthorizationRef: "8836_ACH_01",
+      providerIdempotencyKey: "idem-cap-over",
+      money: { amountMinor: 3501, currency: "USD" },
+      authorizedMoney: { amountMinor: 3500, currency: "USD" },
+    });
+    expect(overCapture.kind).toBe("refused");
+    expect(httpCalls.length).toBe(countBefore);
+
+    // 5. REFUND webhook with authorisedAmountValue -> partial event-delta
+    const refundEv = await adapter.verifyPort.verifyAndNormalize(
+      buildSignedAdyenWebhook({
+        pspReference: "8836_REF_01",
+        originalReference: "8836_ACH_01",
+        merchantReference: "int-ach-1",
+        attemptRef: "att-ach-1",
+        amount: { value: 1000, currency: "USD" },
+        authorisedAmountValue: 3500,
+        authorisedAmountCurrency: "USD",
+        eventCode: "REFUND",
+        success: "true",
+        paymentMethod: "ach",
+      }),
+    );
+    expect(refundEv.kind).toBe("money");
+    if (refundEv.kind !== "money") throw new Error("expected money");
+    expect(refundEv.outcome).toBe("refunded");
+    expect(refundEv.money).toEqual({ amountMinor: 3500, currency: "USD" });
+    expect(refundEv.refund).toEqual({
+      kind: "event-delta",
+      operationId: "8836_REF_01",
+      originalPaymentMoney: { amountMinor: 3500, currency: "USD" },
+      refundedMoney: { amountMinor: 1000, currency: "USD" },
+    });
+
+    // 6. REFUND_FAILED webhook -> outcome: "failed" with refusal (never settles a refund)
+    const refundFailedEv = await adapter.verifyPort.verifyAndNormalize(
+      buildSignedAdyenWebhook({
+        pspReference: "8836_REF_FAIL_01",
+        originalReference: "8836_ACH_01",
+        merchantReference: "int-ach-1",
+        attemptRef: "att-ach-1",
+        amount: { value: 1000, currency: "USD" },
+        eventCode: "REFUND_FAILED",
+        success: "true",
+        reason: "Insufficient balance",
+        paymentMethod: "ach",
+      }),
+    );
+    expect(refundFailedEv.kind).toBe("money");
+    if (refundFailedEv.kind !== "money") throw new Error("expected money");
+    expect(refundFailedEv.outcome).toBe("failed");
+    expect(refundFailedEv.refusal).toBeDefined();
+    expect(refundFailedEv.refund).toBeUndefined();
   });
 
   it("redacts raw provider error bodies and secrets in AdyenTransportError and execution envelopes", async () => {

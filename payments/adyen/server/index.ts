@@ -23,6 +23,8 @@ export type {
   AdyenAmount,
   AdyenCancelPaymentRequest,
   AdyenCancelPaymentResponse,
+  AdyenCapturePaymentRequest,
+  AdyenCapturePaymentResponse,
   AdyenCheckoutClient,
   AdyenCreatePaymentRequest,
   AdyenCreatePaymentResponse,
@@ -30,6 +32,8 @@ export type {
   AdyenCreateSessionResponse,
   AdyenFetchLike,
   AdyenHttpClientConfig,
+  AdyenRefundPaymentRequest,
+  AdyenRefundPaymentResponse,
   AdyenRequestOptions,
 } from "./client-contract.js";
 

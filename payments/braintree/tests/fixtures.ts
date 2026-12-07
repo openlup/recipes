@@ -62,9 +62,11 @@ function expectedBraintreeEvidence(input: {
   const providerEventId =
     input.outcome === "disputed"
       ? `braintree:${input.transactionId}:disputed:${input.money.amountMinor}`
-      : input.outcome === "refunded" && input.refund && "refundedMoney" in input.refund
-        ? `braintree:${input.transactionId}:refunded:${input.refund.refundedMoney.amountMinor}`
-        : `braintree:${input.transactionId}:settled:${input.outcome}`;
+      : input.outcome === "refunded" && input.refund?.kind === "event-delta"
+        ? `braintree:${input.transactionId}:refund:${input.refund.operationId}`
+        : input.outcome === "refunded" && input.refund && "refundedMoney" in input.refund
+          ? `braintree:${input.transactionId}:refunded:${input.refund.refundedMoney.amountMinor}`
+          : `braintree:${input.transactionId}:settled:${input.outcome}`;
 
   const fingerprint = createHash("sha256")
     .update(
@@ -141,12 +143,16 @@ export function createBraintreeSafetyFixture(): {
   fake: ReturnType<typeof createScriptedPaymentFake>;
   unattendedRequests: unknown[];
   cancelRequests: string[];
+  refundRequests: unknown[];
+  captureRequests: unknown[];
   providerRequests: () => number;
 } {
   let providerRequestCount = 0;
   let injectedFailure: ScriptedPaymentOutcome<unknown> | null = null;
   const unattendedRequests: unknown[] = [];
   const cancelRequests: string[] = [];
+  const refundRequests: unknown[] = [];
+  const captureRequests: unknown[] = [];
 
   const remoteByIntent = new Map(SEEDS.map((seed) => [seed.intentRef, seed.remote]));
   const seedByRemote = new Map(SEEDS.map((seed) => [seed.remote, seed]));
@@ -207,6 +213,22 @@ export function createBraintreeSafetyFixture(): {
       injectedFailure = null;
       fake.enqueue("chargePaymentMethod", step);
       return await fake.invoke("chargePaymentMethod");
+    },
+
+    async chargeUsBankAccount(request) {
+      providerRequestCount += 1;
+      unattendedRequests.push(request);
+      const remote = remoteByIntent.get(request.orderId ?? "") ?? "bt_ach_default";
+      return {
+        id: remote,
+        status: "SUBMITTED_FOR_SETTLEMENT",
+        amount: { value: request.amount, currencyCode: "USD" },
+        orderId: request.orderId ?? null,
+        customFields: request.customFields ?? null,
+        paymentMethod: { id: request.paymentMethodId, details: { __typename: "UsBankAccountDetails" } },
+        createdAt: BRAINTREE_TEST_OCCURRED_AT,
+        updatedAt: BRAINTREE_TEST_OCCURRED_AT,
+      };
     },
 
     async createClientToken() {
@@ -344,6 +366,29 @@ export function createBraintreeSafetyFixture(): {
         updatedAt: BRAINTREE_TEST_OCCURRED_AT,
       };
     },
+
+    async refundTransaction(request) {
+      providerRequestCount += 1;
+      refundRequests.push(request);
+      const seed = seedByRemote.get(request.transactionId) ?? SEEDS[0]!;
+      return {
+        id: `bt_rf_create_${seed.suffix}`,
+        status: "SUBMITTED_FOR_SETTLEMENT",
+        amount: { value: request.amount, currencyCode: seed.money.currency },
+      };
+    },
+
+    async captureTransaction(request) {
+      providerRequestCount += 1;
+      captureRequests.push(request);
+      const seed = seedByRemote.get(request.transactionId) ?? SEEDS[0]!;
+      return {
+        id: `bt_cap_${seed.suffix}`,
+        status: "SUBMITTED_FOR_SETTLEMENT",
+        amount: { value: request.amount, currencyCode: seed.money.currency },
+        updatedAt: BRAINTREE_TEST_OCCURRED_AT,
+      };
+    },
   };
 
   const adapter = createBraintreePaymentAdapter({
@@ -406,8 +451,8 @@ export function createBraintreeSafetyFixture(): {
         outcome: "refunded",
         money: seed.money,
         refund: {
-          kind: "cumulative-snapshot",
-          operationId: `braintree:refund:${partialId}:${seed.partialMoney.amountMinor}`,
+          kind: "event-delta",
+          operationId: `bt_rf_${seed.suffix}`,
           originalPaymentMoney: seed.money,
           refundedMoney: seed.partialMoney,
         },
@@ -425,8 +470,8 @@ export function createBraintreeSafetyFixture(): {
         outcome: "refunded",
         money: seed.money,
         refund: {
-          kind: "cumulative-snapshot",
-          operationId: `braintree:refund:${refundId}:${seed.partialMoney.amountMinor}`,
+          kind: "event-delta",
+          operationId: `bt_rf_${seed.suffix}`,
           originalPaymentMoney: seed.money,
           refundedMoney: seed.partialMoney,
         },
@@ -468,7 +513,7 @@ export function createBraintreeSafetyFixture(): {
 
     const capabilityInputs: PaymentAdapterSafetyScenarios["capabilityInputs"] = [
       ...baseInputs.flatMap((row) =>
-        (["card", "wallet"] as const).map((family) => ({
+        (["card", "wallet", "ach"] as const).map((family) => ({
           ...row,
           methodSelection: { family },
         })),
@@ -504,6 +549,19 @@ export function createBraintreeSafetyFixture(): {
         expectedMoney: seed.money,
         purpose: "active_checkout",
       },
+      refundCreateInput: {
+        providerPaymentRef: seed.remote,
+        providerIdempotencyKey: `idem_refund_${seed.attemptRef}`,
+        money: seed.partialMoney,
+        reason: "customer_requested",
+      },
+      authorizationCaptureInput: {
+        providerAuthorizationRef: seed.remote,
+        providerIdempotencyKey: `idem_capture_${seed.attemptRef}`,
+        money: seed.money,
+        authorizedMoney: seed.money,
+        finalCapture: true,
+      },
       verification: [validWebhook, duplicateWebhook, refundWebhook, chargeback, signatureMismatch],
       safety: {
         providerRequests: () => providerRequestCount,
@@ -534,6 +592,8 @@ export function createBraintreeSafetyFixture(): {
     fake,
     unattendedRequests,
     cancelRequests,
+    refundRequests,
+    captureRequests,
     providerRequests: () => providerRequestCount,
   };
 }

@@ -110,12 +110,21 @@ export function parseStrictBraintreeMoney(
   return { amountMinor, currency: money.currencyCode };
 }
 
+interface BraintreeNotificationHint {
+  transactionId: string;
+  refundId: string | null;
+}
+
 /**
- * Extracts a safe Braintree transaction ID from either form-urlencoded
- * (`transaction_id=...`) or JSON (`{"transactionId":"..."}`) notification bodies.
+ * Extracts a safe Braintree transaction ID (and optional refund ID) from either
+ * form-urlencoded (`transaction_id=...[&refund_id=...]`) or JSON
+ * (`{"transactionId":"...","refundId":"..."}`) notification bodies.
  * Zero I/O; rejects invalid UTF-8, duplicate keys, or unsafe IDs.
  */
-function parseNotificationTransactionId(rawBody: Uint8Array, maxBodyBytes: number): string | null {
+function parseNotificationHint(
+  rawBody: Uint8Array,
+  maxBodyBytes: number,
+): BraintreeNotificationHint | null {
   if (rawBody.byteLength === 0 || rawBody.byteLength > maxBodyBytes) {
     return null;
   }
@@ -135,10 +144,20 @@ function parseNotificationTransactionId(rawBody: Uint8Array, maxBodyBytes: numbe
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
       return null;
     }
-    const candidate = (parsed as Record<string, unknown>).transactionId;
+    const obj = parsed as Record<string, unknown>;
+    const candidate = obj.transactionId;
     if (typeof candidate !== "string") return null;
+    let refundId: string | null = null;
+    if (obj.refundId !== undefined && obj.refundId !== null) {
+      if (typeof obj.refundId !== "string") return null;
+      try {
+        refundId = assertSafeBraintreeId(obj.refundId, "REFUND_ID");
+      } catch {
+        return null;
+      }
+    }
     try {
-      return assertSafeBraintreeId(candidate);
+      return { transactionId: assertSafeBraintreeId(candidate), refundId };
     } catch {
       return null;
     }
@@ -156,8 +175,15 @@ function parseNotificationTransactionId(rawBody: Uint8Array, maxBodyBytes: numbe
   if (ids.length !== 1) {
     return null;
   }
+  const refundIds = params.getAll("refund_id");
+  if (refundIds.length > 1) {
+    return null;
+  }
   try {
-    return assertSafeBraintreeId(ids[0]!);
+    const transactionId = assertSafeBraintreeId(ids[0]!);
+    const refundId =
+      refundIds.length === 1 ? assertSafeBraintreeId(refundIds[0]!, "REFUND_ID") : null;
+    return { transactionId, refundId };
   } catch {
     return null;
   }
@@ -172,6 +198,8 @@ function mapMethodKind(typename: string | undefined): string {
     case "ApplePayCardDetails":
     case "GooglePayCardDetails":
       return "wallet";
+    case "UsBankAccountDetails":
+      return "ach";
     default:
       return "card";
   }
@@ -196,10 +224,11 @@ export function createBraintreeWebhookVerifier(
 
   return {
     async verifyAndNormalize(input) {
-      const transactionId = parseNotificationTransactionId(input.rawBody, maxBodyBytes);
-      if (!transactionId) {
+      const hint = parseNotificationHint(input.rawBody, maxBodyBytes);
+      if (!hint) {
         return refusal("malformed");
       }
+      const { transactionId, refundId } = hint;
 
       let tx: BraintreeTransactionResource | null;
       try {
@@ -260,7 +289,30 @@ export function createBraintreeWebhookVerifier(
       let refundObservation: PaymentRefundObservation | undefined;
       let reusableMethod: VerifiedReusableMethod | undefined;
 
-      if (totalDisputedMinor > 0) {
+      if (refundId !== null) {
+        const matchedRefund = Array.isArray(tx.refunds)
+          ? tx.refunds.find((r) => r && r.id === refundId)
+          : undefined;
+        if (!matchedRefund) {
+          return refusal("signature");
+        }
+        const parsedRefund = parseStrictBraintreeMoney(matchedRefund.amount, supportedCurrencies);
+        if (
+          !parsedRefund
+          || parsedRefund.currency !== originalAmount.currency
+          || parsedRefund.amountMinor > originalAmount.amountMinor
+        ) {
+          return refusal("malformed");
+        }
+        outcome = "refunded";
+        providerEventId = `braintree:${transactionId}:refund:${matchedRefund.id}`;
+        refundObservation = {
+          kind: "event-delta",
+          operationId: matchedRefund.id,
+          originalPaymentMoney: originalAmount,
+          refundedMoney: parsedRefund,
+        };
+      } else if (totalDisputedMinor > 0) {
         outcome = "disputed";
         providerEventId = `braintree:${transactionId}:disputed:${totalDisputedMinor}`;
         refundObservation =
@@ -285,16 +337,34 @@ export function createBraintreeWebhookVerifier(
           return refusal("malformed");
         }
         outcome = "refunded";
-        providerEventId = `braintree:${transactionId}:refunded:${totalRefundedMinor}`;
-        refundObservation = {
-          kind: "cumulative-snapshot",
-          operationId: `braintree:refund:${transactionId}:${totalRefundedMinor}`,
-          originalPaymentMoney: originalAmount,
-          refundedMoney: {
-            amountMinor: totalRefundedMinor,
-            currency: originalAmount.currency,
-          },
-        };
+        const singleRefund =
+          Array.isArray(tx.refunds) && tx.refunds.length === 1 && typeof tx.refunds[0]?.id === "string" && tx.refunds[0].id.trim().length > 0
+            ? tx.refunds[0]
+            : null;
+        if (singleRefund) {
+          const singleId = singleRefund.id.trim();
+          providerEventId = `braintree:${transactionId}:refund:${singleId}`;
+          refundObservation = {
+            kind: "event-delta",
+            operationId: singleId,
+            originalPaymentMoney: originalAmount,
+            refundedMoney: {
+              amountMinor: totalRefundedMinor,
+              currency: originalAmount.currency,
+            },
+          };
+        } else {
+          providerEventId = `braintree:${transactionId}:refunded:${totalRefundedMinor}`;
+          refundObservation = {
+            kind: "cumulative-snapshot",
+            operationId: `braintree:refund:${transactionId}:${totalRefundedMinor}`,
+            originalPaymentMoney: originalAmount,
+            refundedMoney: {
+              amountMinor: totalRefundedMinor,
+              currency: originalAmount.currency,
+            },
+          };
+        }
       } else if (
         tx.status === "SETTLED"
         || tx.status === "SUBMITTED_FOR_SETTLEMENT"

@@ -4,7 +4,7 @@
   "domain": "payments",
   "providerKind": "braintree",
   "displayName": "Braintree Payments (GraphQL API)",
-  "summary": "Zero-SDK Braintree GraphQL API (2024-08-01) recipe supporting cards, PayPal, Venmo, Apple/Google Pay wallets, unattended recurring vault charges, readback/void, and readback-authoritative webhooks.",
+  "summary": "Zero-SDK Braintree GraphQL API (2024-08-01) recipe supporting cards, ACH, PayPal, Venmo, wallets, unattended recurring charges, refunds, auth/capture split, and readback-authoritative webhooks.",
   "providerApiVersion": "2024-08-01",
   "regions": [
     "US",
@@ -16,14 +16,17 @@
   ],
   "capabilityTags": [
     "cards",
+    "ach",
     "paypal",
     "venmo",
     "wallets",
-    "recurring-unattended"
+    "recurring-unattended",
+    "refunds",
+    "auth-capture-split"
   ],
   "status": "verified",
-  "openlupPlatformRange": "^1.7.0",
-  "testedAgainstPlatformVersion": "1.7.0",
+  "openlupPlatformRange": "^1.8.0",
+  "testedAgainstPlatformVersion": "1.8.0",
   "contractImports": [
     "@openlup/core/payment",
     "@openlup/platform/adapter-kit",
@@ -54,7 +57,8 @@
         "handoff": "client-confirmed",
         "methodFamilies": [
           "card",
-          "wallet"
+          "wallet",
+          "ach"
         ]
       }
     ],
@@ -80,8 +84,8 @@
     "close": "supported",
     "exactAbsence": "unsupported",
     "refundObservation": "supported",
-    "refundCreate": "unsupported",
-    "authorizationCaptureSplit": "unsupported"
+    "refundCreate": "supported",
+    "authorizationCaptureSplit": "supported"
   },
   "wiring": {
     "factoryExport": "createBraintreePaymentAdapter",

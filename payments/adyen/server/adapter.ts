@@ -3,9 +3,13 @@ import type {
   PaymentAdapter,
   PaymentAdapterCapabilities,
   PaymentAttemptPort,
+  PaymentAuthorizationCaptureRequest,
+  PaymentAuthorizationCaptureResult,
   PaymentExecutionEnvelope,
   PaymentReadbackEnvelope,
   PaymentReadbackPort,
+  PaymentRefundCreateRequest,
+  PaymentRefundCreateResult,
   PaymentRefusalEnvelope,
   TransientSecret,
 } from "@openlup/platform/payments/contracts";
@@ -56,6 +60,11 @@ export const adyenPaymentCapabilities: Readonly<PaymentAdapterCapabilities> = Ob
       handoff: "redirect",
       methodFamilies: Object.freeze(["bank-redirect"] as const),
     }),
+    Object.freeze({
+      kind: "ach_direct_debit",
+      handoff: "customer-authorization",
+      methodFamilies: Object.freeze(["ach"] as const),
+    }),
   ]),
   requiresStoredMandateEvidence: false,
   assessMandate: () => ({ chargeable: true }),
@@ -81,8 +90,8 @@ export const adyenPaymentCapabilities: Readonly<PaymentAdapterCapabilities> = Ob
   close: "supported",
   exactAbsence: "unsupported",
   refundObservation: "supported",
-  refundCreate: "unsupported",
-  authorizationCaptureSplit: "unsupported",
+  refundCreate: "supported",
+  authorizationCaptureSplit: "supported",
 });
 
 /**
@@ -152,6 +161,45 @@ function isRedirectSelection(
   return input.purpose !== "renewal-unattended" && input.methodSelection?.family === "bank-redirect";
 }
 
+function isAchSelection(
+  input: Parameters<PaymentAttemptPort["validateInput"]>[0],
+): boolean {
+  return input.purpose !== "renewal-unattended" && input.methodSelection?.family === "ach";
+}
+
+function buildAchPaymentMethod(customerAuthorization: TransientSecret): Readonly<Record<string, unknown>> {
+  const raw = String(customerAuthorization).trim();
+  if (raw.startsWith("{")) {
+    try {
+      const parsed = JSON.parse(raw) as Record<string, unknown>;
+      if (
+        parsed
+        && typeof parsed === "object"
+        && !Array.isArray(parsed)
+        && typeof parsed.bankAccountNumber === "string"
+        && typeof parsed.bankLocationId === "string"
+        && typeof parsed.ownerName === "string"
+      ) {
+        return {
+          type: "ach",
+          bankAccountNumber: parsed.bankAccountNumber,
+          bankLocationId: parsed.bankLocationId,
+          ownerName: parsed.ownerName,
+          ...(typeof parsed.bankAccountType === "string"
+            ? { bankAccountType: parsed.bankAccountType }
+            : {}),
+        };
+      }
+    } catch {
+      // Fall through to opaque encrypted bank account token.
+    }
+  }
+  return {
+    type: "ach",
+    encryptedBankAccountNumber: raw,
+  };
+}
+
 function buildMetadata(
   input: Parameters<PaymentAttemptPort["validateInput"]>[0],
 ): Readonly<Record<string, string>> {
@@ -191,6 +239,9 @@ export function createAdyenPaymentAdapter(config: AdyenPaymentAdapterConfig): Pa
     ...adyenPaymentCapabilities,
     supportedCurrencies,
     close: typeof config.client.cancelPayment === "function" ? "supported" : "unsupported",
+    refundCreate: typeof config.client.refundPayment === "function" ? "supported" : "unsupported",
+    authorizationCaptureSplit:
+      typeof config.client.capturePayment === "function" ? "supported" : "unsupported",
   });
 
   const checkInput = (input: Parameters<PaymentAttemptPort["validateInput"]>[0]): string | null => {
@@ -213,18 +264,27 @@ export function createAdyenPaymentAdapter(config: AdyenPaymentAdapterConfig): Pa
     if (input.purpose === "renewal-unattended" && input.orderMode === "one_time") {
       return "ADYEN_INVALID_RENEWAL_ORDER_MODE";
     }
-    if (input.customerAuthorization !== undefined) {
-      return "ADYEN_CUSTOMER_AUTH_UNSUPPORTED";
-    }
     if (input.purpose === "renewal-unattended") {
+      if (input.customerAuthorization !== undefined) {
+        return "ADYEN_CUSTOMER_AUTH_UNSUPPORTED";
+      }
       if (!input.storedMethod?.reference) return "ADYEN_MISSING_STORED_METHOD";
       const assessment = capabilities.assessMandate(input.storedMethod.mandate);
       if (!assessment.chargeable) return "ADYEN_MANDATE_NOT_CHARGEABLE";
-    } else if (
-      input.methodSelection !== undefined
-      && !["card", "wallet", "bank-redirect"].includes(input.methodSelection.family)
-    ) {
-      return "ADYEN_UNSUPPORTED_METHOD_FAMILY";
+    } else {
+      if (
+        input.methodSelection !== undefined
+        && !["card", "wallet", "bank-redirect", "ach"].includes(input.methodSelection.family)
+      ) {
+        return "ADYEN_UNSUPPORTED_METHOD_FAMILY";
+      }
+      if (input.methodSelection?.family === "ach") {
+        if (!input.customerAuthorization || String(input.customerAuthorization).trim().length === 0) {
+          return "ADYEN_ACH_AUTHORIZATION_REQUIRED";
+        }
+      } else if (input.customerAuthorization !== undefined) {
+        return "ADYEN_CUSTOMER_AUTH_UNSUPPORTED";
+      }
     }
     return null;
   };
@@ -297,6 +357,196 @@ export function createAdyenPaymentAdapter(config: AdyenPaymentAdapterConfig): Pa
         }
       : undefined;
 
+  const createRefund: NonNullable<PaymentAdapter["createRefund"]> | undefined =
+    typeof config.client.refundPayment === "function"
+      ? async (request: PaymentRefundCreateRequest): Promise<PaymentRefundCreateResult> => {
+          const dataInvalidRefusal = (code: string): PaymentRefundCreateResult => {
+            const hints: readonly PaymentFailureHint[] = ["dataInvalid"];
+            return {
+              kind: "refused",
+              refusal: {
+                code: classifyPaymentFailure({ neutralReasonHints: hints }).failureClass,
+                hints,
+              },
+              diagnostics: {
+                diagnosticCode: toSafeDiagnosticCode(code, "ADYEN_INVALID_REFUND"),
+              },
+            };
+          };
+
+          if (!request.providerIdempotencyKey?.trim()) {
+            return dataInvalidRefusal("ADYEN_MISSING_IDEMPOTENCY_KEY");
+          }
+          if (!Number.isSafeInteger(request.money.amountMinor) || request.money.amountMinor <= 0) {
+            return dataInvalidRefusal("ADYEN_INVALID_AMOUNT");
+          }
+          if (!supportedCurrencies.includes(request.money.currency)) {
+            return dataInvalidRefusal("ADYEN_UNSUPPORTED_CURRENCY");
+          }
+          let safeRef: string;
+          try {
+            safeRef = assertSafeAdyenPathSegment(request.providerPaymentRef, "providerPaymentRef");
+          } catch {
+            return dataInvalidRefusal("ADYEN_INVALID_PSP_REFERENCE");
+          }
+
+          try {
+            const result = await config.client.refundPayment!(
+              safeRef,
+              {
+                merchantAccount,
+                amount: {
+                  currency: request.money.currency,
+                  value: request.money.amountMinor,
+                },
+                reference: request.providerIdempotencyKey.trim(),
+                ...(request.reason?.trim() ? { merchantRefundReason: request.reason.trim() } : {}),
+              },
+              { idempotencyKey: request.providerIdempotencyKey.trim() },
+            );
+            if (result.status === "received" && typeof result.pspReference === "string" && result.pspReference.trim().length > 0) {
+              return {
+                kind: "accepted",
+                providerRefundRef: result.pspReference.trim(),
+                status: "pending",
+                money: request.money,
+                diagnostics: { status: "RECEIVED" },
+              };
+            }
+            return {
+              kind: "refused",
+              refusal: {
+                code: classifyPaymentFailure({ neutralReasonHints: ["transient"] }).failureClass,
+                hints: ["transient"],
+              },
+              diagnostics: { diagnosticCode: "ADYEN_INCOMPLETE_REFUND_RESPONSE" },
+            };
+          } catch (error) {
+            const diagnosticCode =
+              error instanceof AdyenTransportError
+                ? error.diagnosticCode
+                : "ADYEN_TRANSPORT_UNKNOWN";
+            const hints: readonly PaymentFailureHint[] =
+              error instanceof AdyenTransportError && error.phase === "before-dispatch"
+                ? ["dataInvalid"]
+                : ["transient"];
+            return {
+              kind: "refused",
+              refusal: {
+                code: classifyPaymentFailure({ neutralReasonHints: hints }).failureClass,
+                hints,
+              },
+              diagnostics: {
+                diagnosticCode,
+                ...(error instanceof AdyenTransportError ? { httpStatus: error.httpStatus } : {}),
+              },
+            };
+          }
+        }
+      : undefined;
+
+  const captureAuthorization: NonNullable<PaymentAdapter["captureAuthorization"]> | undefined =
+    typeof config.client.capturePayment === "function"
+      ? async (
+          request: PaymentAuthorizationCaptureRequest,
+        ): Promise<PaymentAuthorizationCaptureResult> => {
+          const dataInvalidRefusal = (code: string): PaymentAuthorizationCaptureResult => {
+            const hints: readonly PaymentFailureHint[] = ["dataInvalid"];
+            return {
+              kind: "refused",
+              refusal: {
+                code: classifyPaymentFailure({ neutralReasonHints: hints }).failureClass,
+                hints,
+              },
+              diagnostics: {
+                diagnosticCode: toSafeDiagnosticCode(code, "ADYEN_INVALID_CAPTURE"),
+              },
+            };
+          };
+
+          if (!request.providerIdempotencyKey?.trim()) {
+            return dataInvalidRefusal("ADYEN_MISSING_IDEMPOTENCY_KEY");
+          }
+          if (!Number.isSafeInteger(request.money.amountMinor) || request.money.amountMinor <= 0) {
+            return dataInvalidRefusal("ADYEN_INVALID_AMOUNT");
+          }
+          if (!supportedCurrencies.includes(request.money.currency)) {
+            return dataInvalidRefusal("ADYEN_UNSUPPORTED_CURRENCY");
+          }
+          if (request.authorizedMoney !== undefined) {
+            if (
+              request.authorizedMoney.currency !== request.money.currency
+              || !Number.isSafeInteger(request.authorizedMoney.amountMinor)
+              || request.authorizedMoney.amountMinor <= 0
+              || request.money.amountMinor > request.authorizedMoney.amountMinor
+            ) {
+              return dataInvalidRefusal("ADYEN_CAPTURE_EXCEEDS_AUTHORIZATION");
+            }
+          }
+          let safeRef: string;
+          try {
+            safeRef = assertSafeAdyenPathSegment(
+              request.providerAuthorizationRef,
+              "providerAuthorizationRef",
+            );
+          } catch {
+            return dataInvalidRefusal("ADYEN_INVALID_PSP_REFERENCE");
+          }
+
+          try {
+            const result = await config.client.capturePayment!(
+              safeRef,
+              {
+                merchantAccount,
+                amount: {
+                  currency: request.money.currency,
+                  value: request.money.amountMinor,
+                },
+                reference: request.providerIdempotencyKey.trim(),
+              },
+              { idempotencyKey: request.providerIdempotencyKey.trim() },
+            );
+            if (result.status === "received" && typeof result.pspReference === "string" && result.pspReference.trim().length > 0) {
+              return {
+                kind: "captured",
+                providerCaptureRef: result.pspReference.trim(),
+                status: "pending",
+                money: request.money,
+                diagnostics: { status: "RECEIVED" },
+              };
+            }
+            return {
+              kind: "refused",
+              refusal: {
+                code: classifyPaymentFailure({ neutralReasonHints: ["transient"] }).failureClass,
+                hints: ["transient"],
+              },
+              diagnostics: { diagnosticCode: "ADYEN_INCOMPLETE_CAPTURE_RESPONSE" },
+            };
+          } catch (error) {
+            const diagnosticCode =
+              error instanceof AdyenTransportError
+                ? error.diagnosticCode
+                : "ADYEN_TRANSPORT_UNKNOWN";
+            const hints: readonly PaymentFailureHint[] =
+              error instanceof AdyenTransportError && error.phase === "before-dispatch"
+                ? ["dataInvalid"]
+                : ["transient"];
+            return {
+              kind: "refused",
+              refusal: {
+                code: classifyPaymentFailure({ neutralReasonHints: hints }).failureClass,
+                hints,
+              },
+              diagnostics: {
+                diagnosticCode,
+                ...(error instanceof AdyenTransportError ? { httpStatus: error.httpStatus } : {}),
+              },
+            };
+          }
+        }
+      : undefined;
+
   return {
     capabilities,
     attemptPort: {
@@ -362,6 +612,32 @@ export function createAdyenPaymentAdapter(config: AdyenPaymentAdapterConfig): Pa
 
             return translateAdyenPaymentResponse(response, {
               flow: "redirect_payment",
+              amount,
+              intentRef: input.intentRef,
+              attemptRef: input.attemptRef,
+              storedMethodRef: null,
+            });
+          }
+
+          // Path 2b: US ACH Direct Debit via POST /payments (`paymentMethod.type = "ach"`)
+          if (isAchSelection(input)) {
+            const response = await config.client.createPayment(
+              {
+                merchantAccount,
+                amount,
+                reference: input.intentRef,
+                returnUrl,
+                shopperReference: input.customerRef ?? input.clientId,
+                shopperInteraction: "Ecommerce",
+                ...(input.saveForFutureUse ? { recurringProcessingModel: "Subscription" as const } : {}),
+                paymentMethod: buildAchPaymentMethod(input.customerAuthorization!),
+                metadata,
+              },
+              options,
+            );
+
+            return translateAdyenPaymentResponse(response, {
+              flow: "ach_direct_debit",
               amount,
               intentRef: input.intentRef,
               attemptRef: input.attemptRef,
@@ -440,13 +716,15 @@ export function createAdyenPaymentAdapter(config: AdyenPaymentAdapterConfig): Pa
       readPayment,
       ...(closePayment ? { close: closePayment } : {}),
     },
+    ...(createRefund ? { createRefund } : {}),
+    ...(captureAuthorization ? { captureAuthorization } : {}),
   };
 }
 
 function translateAdyenPaymentResponse(
   response: AdyenCreatePaymentResponse,
   context: {
-    flow: "off_session_payment" | "redirect_payment";
+    flow: "off_session_payment" | "redirect_payment" | "ach_direct_debit";
     amount: { currency: string; value: number };
     intentRef: string;
     attemptRef: string;
