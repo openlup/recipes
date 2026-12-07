@@ -16,7 +16,7 @@
     "verify": "npm run typecheck && npm run ast-grep && npm run lint && npm test && npm run index:check"
   },
   "dependencies": {
-    "@openlup/platform": "^1.7.0"
+    "@openlup/platform": "^1.8.0"
   },
   "devDependencies": {
     "@ast-grep/cli": "^0.45.3",
