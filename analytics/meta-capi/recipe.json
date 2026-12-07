@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "id": "analytics/meta-capi",
+  "domain": "analytics",
+  "providerKind": "meta_capi",
+  "displayName": "Meta Conversions API (Graph API v21.0)",
+  "summary": "Exemplar zero-SDK Meta Conversions API v21.0 recipe over pinned HTTPS with Bearer token auth, SHA-256 PII normalization, consent gating, event_id deduplication, test_event_code support, and Retry-After cooldown.",
+  "providerApiVersion": "Graph API v21.0",
+  "regions": [
+    "US",
+    "global"
+  ],
+  "capabilityTags": [
+    "conversion-events",
+    "capi",
+    "sha256-pii",
+    "deduplication",
+    "batch",
+    "consent-gated"
+  ],
+  "status": "exemplar",
+  "openlupPlatformRange": "^1.8.0",
+  "testedAgainstPlatformVersion": "1.8.0",
+  "contractImports": [
+    "@openlup/platform/marketing",
+    "@openlup/platform/marketing/contracts",
+    "@openlup/platform/marketing/server",
+    "@openlup/platform/adapter-kit"
+  ],
+  "conformanceRunner": {
+    "importPath": "@openlup/platform/marketing/testing",
+    "exportName": "runConversionEventPortConformance"
+  },
+  "sdkPolicy": "zero-dep-fetch",
+  "egressOrigins": [
+    "https://graph.facebook.com"
+  ],
+  "webhookAuth": "none",
+  "browserSurface": {
+    "kind": "none"
+  },
+  "supportedCurrenciesPolicy": "host-configured",
+  "staticCapabilities": {
+    "providerKind": "meta_capi",
+    "supportedEvents": [
+      "add_to_cart",
+      "begin_checkout",
+      "custom",
+      "lead",
+      "purchase",
+      "refund",
+      "subscribe",
+      "view_item"
+    ],
+    "supportsBatch": true,
+    "maxBatchSize": 1000,
+    "supportsDeduplication": true,
+    "requiresHashedIdentifiers": true
+  },
+  "wiring": {
+    "factoryExport": "createMetaCapiConversionAdapter",
+    "configTypeExport": "CreateMetaCapiConversionAdapterOptions",
+    "starterSeam": "owned/conversion-events.ts",
+    "starterMountSymbol": "createOwnedConversionEventPort"
+  },
+  "credentials": [
+    {
+      "configKey": "pixelId",
+      "envSuggestion": "META_CAPI_PIXEL_ID",
+      "secret": false,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "accessToken",
+      "envSuggestion": "META_CAPI_ACCESS_TOKEN",
+      "secret": true,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "testEventCode",
+      "envSuggestion": "META_CAPI_TEST_EVENT_CODE",
+      "secret": false,
+      "required": false,
+      "target": "adapter",
+      "modes": [
+        "test"
+      ]
+    }
+  ],
+  "liveQualification": {
+    "status": "offline-protocol-only",
+    "checklist": "LIVE_QUALIFICATION.md"
+  },
+  "files": {
+    "serverEntry": "server/index.ts",
+    "clientContract": "server/client-contract.ts",
+    "conformanceTest": "tests/conformance.test.ts",
+    "mountProofTest": "tests/mount-proof.test.ts",
+    "liveQualificationDoc": "LIVE_QUALIFICATION.md",
+    "allFiles": [
+      "LIVE_QUALIFICATION.md",
+      "recipe.json",
+      "server/adapter.ts",
+      "server/client-contract.ts",
+      "server/index.ts",
+      "tests/conformance.test.ts",
+      "tests/fixtures.ts",
+      "tests/mount-proof.test.ts"
+    ]
+  },
+  "proofCommands": {
+    "conformance": "npx vitest run analytics/meta-capi/tests/conformance.test.ts",
+    "mountProof": "npx vitest run analytics/meta-capi/tests/mount-proof.test.ts"
+  }
+}
