@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "platformVersion": "1.7.0",
+  "platformVersion": "1.8.0",
   "recipes": [
     {
       "id": "accounting/netsuite",
@@ -254,6 +254,50 @@
         "tests/conformance.test.ts": "sha256:997733f9030c39fb6fdc23f45312b3ae77cab19b70067c5388554d07f9327e4e",
         "tests/fixtures.ts": "sha256:939687e734d11b997d59383977277833246776ad806e50721efe0467bcededac",
         "tests/mount-proof.test.ts": "sha256:4bdb01b1c858b55424e1e12ca6a1cb828b874480dbfeea3afd90c18551f69af6"
+      }
+    },
+    {
+      "id": "address/lob",
+      "domain": "address",
+      "providerKind": "lob",
+      "displayName": "Lob US Address Verification (v1)",
+      "summary": "Exemplar zero-SDK Lob US Verification API v1 recipe with HTTP Basic auth, pinned HTTPS egress, CASS/NCOALink deliverability mapping, ZIP+4 standardization, DPV code extraction, and zero-I/O input/country pre-flight.",
+      "providerApiVersion": "v1",
+      "status": "exemplar",
+      "regions": [
+        "US"
+      ],
+      "capabilityTags": [
+        "address-validation",
+        "cass-certified",
+        "ncoa",
+        "residential-classification",
+        "us-domestic"
+      ],
+      "contractImports": [
+        "@openlup/platform/shipping",
+        "@openlup/platform/shipping/contracts",
+        "@openlup/platform/adapter-kit"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "none",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/address-validation.ts",
+      "credentialKeys": [
+        "LOB_API_KEY"
+      ],
+      "openlupPlatformRange": "^1.8.0",
+      "testedAgainstPlatformVersion": "1.8.0",
+      "manifestPath": "address/lob/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:47fb6e367fba9c93f854da083cb54f8218f524c265713a07dc8f1365b39380a3",
+        "recipe.json": "sha256:4a740418a234c8456d6b55538077f9248107fd044704f8fdfa7aa879e02f8824",
+        "server/adapter.ts": "sha256:e5264fbc1a81ebc9c53ad4acfe909fbc4152ec39cc563cf2897c2d4d98a4bd17",
+        "server/client-contract.ts": "sha256:278eeb5d3a1f5df4c55e0a3f0f5f488e3350b39d9626440bf6a9e726ec7a65d3",
+        "server/index.ts": "sha256:33e71d64d9e488c199599fd3d0102992a413e84a6fc5c22ea37e5bfe43608712",
+        "tests/conformance.test.ts": "sha256:4f3b9be6b35fe4fc2ce1b16fa234a5acebde2d6a0b0e560a2487db361914747f",
+        "tests/fixtures.ts": "sha256:c01725c828e49582d8d2289608b01da4960942fcb5ea7c20146b92eebf6c063b",
+        "tests/mount-proof.test.ts": "sha256:a8c78bd4ae5b1f928b7a76708962a3edbb572223afd814f88f39073271ec857e"
       }
     },
     {
@@ -1360,6 +1404,54 @@
         "tests/conformance.test.ts": "sha256:2a647596e4aefb4bb5432a4ac89312c0bf9f8f20c3f6ebf9ebf0feefb65c815e",
         "tests/fixtures.ts": "sha256:80dc0b17882d23146c285214a456eda6b933484a5600e37b3e3688470d89128e",
         "tests/mount-proof.test.ts": "sha256:ae828283d8c5f428e6670155b515b0c1f8e19011498acfed810caefa2618a640"
+      }
+    },
+    {
+      "id": "tracking/aftership",
+      "domain": "tracking",
+      "providerKind": "aftership",
+      "displayName": "AfterShip Tracking API (2024-10)",
+      "summary": "Exemplar zero-SDK AfterShip Tracking API 2024-10 recipe with as-api-key auth, pinned HTTPS egress, tracking registration and lookup, monotonic checkpoint normalization, and aftership-hmac-sha256 webhook verification.",
+      "providerApiVersion": "2024-10",
+      "status": "exemplar",
+      "regions": [
+        "global",
+        "US",
+        "NA",
+        "EU",
+        "APAC"
+      ],
+      "capabilityTags": [
+        "multi-carrier",
+        "post-purchase-tracking",
+        "checkpoints",
+        "webhook-verification"
+      ],
+      "contractImports": [
+        "@openlup/platform/shipping",
+        "@openlup/platform/shipping/contracts",
+        "@openlup/platform/adapter-kit"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "hmac-sha256-raw",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/carrier-tracking.ts",
+      "credentialKeys": [
+        "AFTERSHIP_API_KEY",
+        "AFTERSHIP_WEBHOOK_SECRET"
+      ],
+      "openlupPlatformRange": "^1.8.0",
+      "testedAgainstPlatformVersion": "1.8.0",
+      "manifestPath": "tracking/aftership/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:49b143eb7c679630c0c32c7f94e192477c7e7bf4ba9e8bd086cf33adb0e42d30",
+        "recipe.json": "sha256:9245dfab59ec38d88ecd6f27874dce773fc254399cb4ba66b8cd091492f62e5a",
+        "server/adapter.ts": "sha256:7117a782a76795a7f2c7cf7f869d0ed8f58ff2c4d9b506927774b3fdf99f4787",
+        "server/client-contract.ts": "sha256:d8080b888445433d19f9a886432d7d0d33edaa9eb479e85d2820be941f0391ee",
+        "server/index.ts": "sha256:a7f1caefdd699aa1dc4641af123bdac965bc0e2d137f3995839b596efd29c42e",
+        "tests/conformance.test.ts": "sha256:221e5bc07bc98dc5192c368066696fe4a1d9284e6dee50f1aa624522088c892a",
+        "tests/fixtures.ts": "sha256:70881fce2771905a90d12a65b07e35b314900a9f978dee887208f0c9d364729c",
+        "tests/mount-proof.test.ts": "sha256:8fde27496d11ceb4ff4408bfc35af961e88abaa7b759b4d194b01473c68922af"
       }
     }
   ]
