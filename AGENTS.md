@@ -1,6 +1,6 @@
 # OpenLup Provider Recipes — Agent & Author Guide
 
-Status: standalone orientation and author guide for `openlup/recipes` (**41 recipes across 13 domains**, `@openlup/platform@^1.8.0`).
+Status: standalone orientation and author guide for `openlup/recipes` (**49 recipes across 16 domains**, `@openlup/platform@^1.9.0`).
 
 Provider Recipes are small, zero-SDK (or structurally injected), source-owned adapters that implement OpenLup's neutral Tier 1 domain ports and run directly inside an adopter's store (`owned/adapters/<domain>/<provider>`).
 
@@ -21,6 +21,9 @@ Provider Recipes are small, zero-SDK (or structurally injected), source-owned ad
 | `channels` | `SalesChannelAdapter` (`@openlup/platform/channels`, `/contracts`) | `runChannelAdapterConformance` (`@openlup/platform/channels/testing`, `mode: "full"`) | `createHardenedFetch`, `verifyHmacSha256` | `channels/shopify` | `owned/sales-channels.ts` (`createOwnedSalesChannel`) |
 | `invoicing` | `InvoiceProviderPort` (`@openlup/platform/invoicing`, `/contracts`) | `runInvoiceAdapterConformance` (`@openlup/platform/invoicing`) | `createHardenedFetch`, `createRetryAfterCooldown` | `invoicing/fakturownia` | `owned/invoice-provider.ts` (`createOwnedInvoiceProvider`) |
 | `company-identity` | `CompanyIdentityLookupPort` (`@openlup/platform/company-identity/contracts`, `/server`) | `validateRecipeManifest` (`@openlup/platform/recipe-guardrails`) | `createHardenedFetch`, `createRetryAfterCooldown` | `company-identity/vies-vat` | `owned/company-identity.ts` (`createOwnedCompanyIdentityLookup`) |
+| `risk` | `ExternalFraudPort`, `DisputeAutomationPort` (`@openlup/platform/risk`, `/contracts`) | `runExternalFraudPortConformance`, `runDisputeAutomationPortConformance` (`@openlup/platform/risk`) | `createHardenedFetch`, `verifyHmacSha256`, `createRetryAfterCooldown` | `risk/chargeflow`, `risk/signifyd` | `owned/dispute-automation.ts`, `owned/external-fraud.ts` |
+| `returns` | `ReturnsPort` (`@openlup/platform/fulfillment`, `/contracts`) | `runReturnsPortConformance` (`@openlup/platform/fulfillment/testing`) | `createHardenedFetch`, `verifyHmacSha256`, `createRetryAfterCooldown` | `returns/loop-returns` | `owned/returns-port.ts` (`createOwnedReturnsPort`) |
+| `support` | `HelpdeskPort` (`@openlup/platform/account-support`, `/contracts`) | `runHelpdeskPortConformance` (`@openlup/platform/account-support`) | `createHardenedFetch`, `verifyHmacSha256`, `createRetryAfterCooldown` | `support/gorgias` | `owned/helpdesk-port.ts` (`createOwnedHelpdeskPort`) |
 
 ## Non-Negotiable Isolation & Quality Rules
 

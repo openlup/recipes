@@ -1,6 +1,6 @@
 # OpenLup Provider Recipes Catalog
 
-Status: standalone official OpenLup Provider Recipes catalog — **41 recipes across 13 domains**, verified against `@openlup/platform@^1.8.0` on Node.js `>=24.0.0`.  
+Status: standalone official OpenLup Provider Recipes catalog — **49 recipes across 16 domains**, verified against `@openlup/platform@^1.9.0` on Node.js `>=24.0.0`.  
 Contract: [Provider Recipe Contract](https://github.com/openlup/openlup/blob/main/docs/platform/ARCHITECTURE_AND_EXTENSIONS.md#provider-recipe-contract) · Reader guide: [Install or scaffold a provider recipe](https://github.com/openlup/openlup/blob/main/packages/core/docs/guide/how-to/extend/provider-recipes.md) · Author guide: [AGENTS.md](AGENTS.md) · Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Provider Recipes are lightweight, source-owned, zero-SDK TypeScript adapters that implement OpenLup's neutral Tier 1 domain ports and live directly inside an adopter's store repository (`owned/adapters/<domain>/<provider>`) — with **0% app tax**, **zero third-party hosting**, **SHA-256 provenance verification**, and **full offline conformance + real-flow mount proofs**.
@@ -21,12 +21,12 @@ OpenLup separates neutral commerce contracts, built-in platform adapters, and so
 
 ## Quick Start (CLI & AI Agents)
 
-Run these commands from an OpenLup store repository (with `@openlup/platform@^1.8.0` installed):
+Run these commands from an OpenLup store repository (with `@openlup/platform@^1.9.0` installed):
 
 ### Discover & Inspect Providers
 
 ```bash
-# List all 41 Tier 3 recipes plus Tier 2 built-in @openlup/platform adapters
+# List all 49 Tier 3 recipes plus Tier 2 built-in @openlup/platform adapters
 npx --no -- openlup recipe list --registry official --include-platform
 
 # Filter by domain, capability tag, or region (add --json for scripts and AI agents)
@@ -91,13 +91,13 @@ npm run verify
 npm run typecheck    # Strict TypeScript check (tsc --noEmit)
 npm run ast-grep     # Zero ambient env/fetch & import isolation guardrails
 npm run lint         # ESLint import boundary checks
-npm test             # Offline Stages 1–3 tests across all 41 recipes + catalog scripts
+npm test             # Offline Stages 1–3 tests across all 49 recipes + catalog scripts
 npm run index:check  # Verify index.json matches manifests & SHA-256 fileDigests (`npm run index:sync` to regenerate)
 ```
 
 ---
 
-## Complete Catalog Coverage (41 Recipes across 13 Domains)
+## Complete Catalog Coverage (49 Recipes across 16 Domains)
 
 Machine-readable index: [index.json](index.json) · Platform version matrix: [compatibility-matrix.json](compatibility-matrix.json).
 
@@ -107,20 +107,23 @@ Machine-readable index: [index.json](index.json) · Platform version matrix: [co
 | --- | ---: | --- | --- |
 | `accounting` | 5 | `accounting/quickbooks-online` | — |
 | `address` | 1 | `address/lob` | — |
-| `analytics` | 4 | `analytics/meta-capi` | — |
+| `analytics` | 5 | `analytics/meta-capi` | — |
 | `channels` | 1 | `channels/shopify` | — |
 | `communications` | 5 | `communications/twilio` | `communications/resend`, `communications/klaviyo` |
 | `company-identity` | 2 | `company-identity/vies-vat` | — |
 | `fulfillment` | 6 | `fulfillment/amazon-mcf` | `fulfillment/omnipack` |
 | `invoicing` | 1 | `invoicing/fakturownia` | — |
 | `observability` | 2 | `observability/axiom` | — |
-| `payments` | 5 | `payments/adyen` | `payments/stripe`, `payments/tpay` |
-| `shipping` | 6 | `shipping/easypost` | — |
+| `payments` | 6 | `payments/adyen` | `payments/stripe`, `payments/tpay` |
+| `returns` | 1 | `returns/loop-returns` | — |
+| `risk` | 2 | `risk/chargeflow`, `risk/signifyd` | — |
+| `shipping` | 8 | `shipping/easypost` | — |
+| `support` | 1 | `support/gorgias` | — |
 | `tax` | 2 | `tax/avalara` | `tax/stripe` |
 | `tracking` | 1 | `tracking/aftership` | — |
-| **Total** | **41** | | *(plus Tier 2 `blob` built-in)* |
+| **Total** | **49** | | *(plus Tier 2 `blob` built-in)* |
 
-### All 41 Recipes
+### All 49 Recipes
 
 | Recipe ID | Status | Provider API | Regions | Webhook Auth | Starter Seam | Live Qualification |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -133,6 +136,7 @@ Machine-readable index: [index.json](index.json) · Platform version matrix: [co
 | [`analytics/google-conversions`](analytics/google-conversions/recipe.json) | `verified` | GA4 Measurement Protocol v2 | US, global | `none` | `owned/conversion-events.ts` | [offline-protocol-only](analytics/google-conversions/LIVE_QUALIFICATION.md) |
 | [`analytics/meta-capi`](analytics/meta-capi/recipe.json) | `exemplar` | Graph API v21.0 | US, global | `none` | `owned/conversion-events.ts` | [offline-protocol-only](analytics/meta-capi/LIVE_QUALIFICATION.md) |
 | [`analytics/posthog`](analytics/posthog/recipe.json) | `verified` | Capture/Batch API v1 | US, EU, global | `none` | `owned/conversion-events.ts` | [offline-protocol-only](analytics/posthog/LIVE_QUALIFICATION.md) |
+| [`analytics/segment`](analytics/segment/recipe.json) | `verified` | HTTP Tracking API v1 | US, EU, global | `none` | `owned/conversion-events.ts` | [offline-protocol-only](analytics/segment/LIVE_QUALIFICATION.md) |
 | [`analytics/tiktok-events`](analytics/tiktok-events/recipe.json) | `verified` | Events API v1.3 | US, global | `none` | `owned/conversion-events.ts` | [offline-protocol-only](analytics/tiktok-events/LIVE_QUALIFICATION.md) |
 | [`channels/shopify`](channels/shopify/recipe.json) | `exemplar` | Admin REST 2025-01 | global, US, NA, EU, APAC | `hmac-sha256-raw` | `owned/sales-channels.ts` | [offline-protocol-only](channels/shopify/LIVE_QUALIFICATION.md) |
 | [`communications/customerio`](communications/customerio/recipe.json) | `verified` | Track v2 | US, EU, NA, global | `hmac-sha256-canonical` | `owned/marketing-sync.ts` | [offline-protocol-only](communications/customerio/LIVE_QUALIFICATION.md) |
@@ -153,15 +157,22 @@ Machine-readable index: [index.json](index.json) · Platform version matrix: [co
 | [`observability/otel-otlp`](observability/otel-otlp/recipe.json) | `verified` | OTLP/HTTP v1 | global | `none` | `owned/observability-sink.ts` | [offline-protocol-only](observability/otel-otlp/LIVE_QUALIFICATION.md) |
 | [`payments/adyen`](payments/adyen/recipe.json) | `exemplar` | Checkout v71 | global, US, EU, APAC | `hmac-sha256-canonical` | `owned/payment-rail.ts` | [offline-protocol-only](payments/adyen/LIVE_QUALIFICATION.md) |
 | [`payments/braintree`](payments/braintree/recipe.json) | `verified` | 2024-08-01 | US, CA, EU, GB, AU, global | `none` | `owned/payment-rail.ts` | [offline-protocol-only](payments/braintree/LIVE_QUALIFICATION.md) |
+| [`payments/klarna`](payments/klarna/recipe.json) | `verified` | v1 | EU, US, global | `none` | `owned/payment-rail.ts` | [offline-protocol-only](payments/klarna/LIVE_QUALIFICATION.md) |
 | [`payments/mollie`](payments/mollie/recipe.json) | `verified` | REST v2 | EU, global | `none` | `owned/payment-rail.ts` | [offline-protocol-only](payments/mollie/LIVE_QUALIFICATION.md) |
 | [`payments/paypal`](payments/paypal/recipe.json) | `verified` | Orders v2 | global, US, NA, EU, APAC | `provider-verify-api` | `owned/payment-rail.ts` | [offline-protocol-only](payments/paypal/LIVE_QUALIFICATION.md) |
 | [`payments/square`](payments/square/recipe.json) | `verified` | 2025-01-23 | US, CA, GB, AU, JP, EU | `hmac-sha256-raw` | `owned/payment-rail.ts` | [offline-protocol-only](payments/square/LIVE_QUALIFICATION.md) |
+| [`returns/loop-returns`](returns/loop-returns/recipe.json) | `exemplar` | v1 | global, US, NA, EU, APAC | `hmac-sha256-raw` | `owned/returns-port.ts` | [offline-protocol-only](returns/loop-returns/LIVE_QUALIFICATION.md) |
+| [`risk/chargeflow`](risk/chargeflow/recipe.json) | `exemplar` | v1 | global, US, NA, EU | `hmac-sha256-raw` | `owned/dispute-automation.ts` | [offline-protocol-only](risk/chargeflow/LIVE_QUALIFICATION.md) |
+| [`risk/signifyd`](risk/signifyd/recipe.json) | `exemplar` | v3 | global, US, NA, EU | `hmac-sha256-raw` | `owned/external-fraud.ts` | [offline-protocol-only](risk/signifyd/LIVE_QUALIFICATION.md) |
 | [`shipping/dhl`](shipping/dhl/recipe.json) | `verified` | MyDHL API v2 | EU, US, global | `none` | `owned/quote-shipping.ts` | [offline-protocol-only](shipping/dhl/LIVE_QUALIFICATION.md) |
+| [`shipping/dpd`](shipping/dpd/recipe.json) | `verified` | v1 | EU | `none` | `owned/quote-shipping.ts` | [offline-protocol-only](shipping/dpd/LIVE_QUALIFICATION.md) |
 | [`shipping/easypost`](shipping/easypost/recipe.json) | `exemplar` | REST v2 | global, US, NA, EU, APAC | `none` | `owned/quote-shipping.ts` | [offline-protocol-only](shipping/easypost/LIVE_QUALIFICATION.md) |
 | [`shipping/fedex`](shipping/fedex/recipe.json) | `verified` | Rate v1 | US, CA, EU, global | `none` | `owned/quote-shipping.ts` | [offline-protocol-only](shipping/fedex/LIVE_QUALIFICATION.md) |
+| [`shipping/inpost`](shipping/inpost/recipe.json) | `verified` | ShipX API v1 | PL, EU | `none` | `owned/quote-shipping.ts` | [offline-protocol-only](shipping/inpost/LIVE_QUALIFICATION.md) |
 | [`shipping/shipengine`](shipping/shipengine/recipe.json) | `verified` | REST v1 | global, US, NA, EU, APAC | `none` | `owned/quote-shipping.ts` | [offline-protocol-only](shipping/shipengine/LIVE_QUALIFICATION.md) |
 | [`shipping/ups`](shipping/ups/recipe.json) | `verified` | Rating v2409 | US, CA, EU, global | `none` | `owned/quote-shipping.ts` | [offline-protocol-only](shipping/ups/LIVE_QUALIFICATION.md) |
 | [`shipping/usps`](shipping/usps/recipe.json) | `verified` | Domestic Prices v3 | US, NA | `none` | `owned/quote-shipping.ts` | [offline-protocol-only](shipping/usps/LIVE_QUALIFICATION.md) |
+| [`support/gorgias`](support/gorgias/recipe.json) | `exemplar` | v1 | global, US, NA, EU, APAC | `hmac-sha256-raw` | `owned/helpdesk-port.ts` | [offline-protocol-only](support/gorgias/LIVE_QUALIFICATION.md) |
 | [`tax/avalara`](tax/avalara/recipe.json) | `experimental` | AvaTax REST v2 | global, US, NA, EU, APAC | `none` | `owned/tax-adapter.ts` | [offline-protocol-only](tax/avalara/LIVE_QUALIFICATION.md) |
 | [`tax/numeral`](tax/numeral/recipe.json) | `verified` | REST v1 | US | `none` | `owned/tax-adapter.ts` | [offline-protocol-only](tax/numeral/LIVE_QUALIFICATION.md) |
 | [`tracking/aftership`](tracking/aftership/recipe.json) | `exemplar` | 2024-10 | global, US, NA, EU, APAC | `hmac-sha256-raw` | `owned/carrier-tracking.ts` | [offline-protocol-only](tracking/aftership/LIVE_QUALIFICATION.md) |
