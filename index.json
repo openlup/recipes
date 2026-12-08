@@ -1712,6 +1712,55 @@
       }
     },
     {
+      "id": "returns/loop-returns",
+      "domain": "returns",
+      "providerKind": "loop_returns",
+      "displayName": "Loop Returns API (v1)",
+      "summary": "Exemplar zero-SDK Loop Returns API v1 ReturnsPort recipe with X-Authorization auth, pinned HTTPS egress, idempotent RMA create/cancel, status readback, Retry-After cooldowns, and X-Loop-Signature webhook verification.",
+      "providerApiVersion": "v1",
+      "status": "exemplar",
+      "regions": [
+        "global",
+        "US",
+        "NA",
+        "EU",
+        "APAC"
+      ],
+      "capabilityTags": [
+        "returns",
+        "rma",
+        "return-labels",
+        "exchanges",
+        "webhook-verification"
+      ],
+      "contractImports": [
+        "@openlup/platform/fulfillment/contracts",
+        "@openlup/platform/adapter-kit"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "hmac-sha256-raw",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/returns-port.ts",
+      "credentialKeys": [
+        "LOOP_RETURNS_API_KEY",
+        "LOOP_RETURNS_WEBHOOK_SECRET"
+      ],
+      "openlupPlatformRange": ">=1.9.0 <2.0.0",
+      "testedAgainstPlatformVersion": "1.9.0",
+      "manifestPath": "returns/loop-returns/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:20f0ac1d9e4a46f7f47bd2ce6615c314bbe927a6afa38e3e6a405bec7a22cdc1",
+        "README.md": "sha256:57bb4049fa1a2e35d1121875276904a8d9705b72268329517c9986383c03a510",
+        "recipe.json": "sha256:925a1c0f82f0a3df00e11f2e693b83aa2b6d802814c0d1854e5b1936924c1bfa",
+        "server/adapter.ts": "sha256:470b1d681fd6751d08e3bff0e1dbd3977678addf1b67a154237eeeb17af82acf",
+        "server/client-contract.ts": "sha256:559b9b4f3c08de0f1d6eaf1d08c971a10c8a98ab5ce439d77541e222beac8f03",
+        "server/index.ts": "sha256:6d3c6d90e13d16b1e07816a283782236512529bf443e1ea6e2e46430f58858a2",
+        "tests/conformance.test.ts": "sha256:e32d8368037c27ccf807f1c41e034bc4ef909a5846960d78eb9bd0f7123604e2",
+        "tests/fixtures.ts": "sha256:7de2068cfd2300077449d9229730523a5d31589e75eed19e9af3367926831dd3",
+        "tests/mount-proof.test.ts": "sha256:bbf1a3515c87c06561dc3b4f89bc9569999c1fb43bdf404225d1be06c21b91fb"
+      }
+    },
+    {
       "id": "risk/chargeflow",
       "domain": "risk",
       "providerKind": "chargeflow",
@@ -2177,6 +2226,57 @@
         "tests/conformance.test.ts": "sha256:f1a0d3a1235bc284510d582072b046807b6e555bcf7ab976e1073aeae5f039f5",
         "tests/fixtures.ts": "sha256:41243ad6beee03c6834c03e4210b4878b6ffc533067c15317447c81e2d0aaa4b",
         "tests/mount-proof.test.ts": "sha256:428e45c87b16c290ee91d1b859ec568fd5d9b69918a86448c369e576ae812a29"
+      }
+    },
+    {
+      "id": "support/gorgias",
+      "domain": "support",
+      "providerKind": "gorgias",
+      "displayName": "Gorgias Helpdesk REST API (v1)",
+      "summary": "Exemplar zero-SDK Gorgias REST API v1 HelpdeskPort recipe with HTTP Basic auth, subdomain HTTPS pinning, idempotent ticket create and customer context sync, ticket readback, Retry-After cooldowns, and HMAC-SHA256 webhook verification.",
+      "providerApiVersion": "v1",
+      "status": "exemplar",
+      "regions": [
+        "global",
+        "US",
+        "NA",
+        "EU",
+        "APAC"
+      ],
+      "capabilityTags": [
+        "helpdesk",
+        "tickets",
+        "customer-context-sync",
+        "order-timeline",
+        "webhook-verification"
+      ],
+      "contractImports": [
+        "@openlup/platform/account-support/contracts",
+        "@openlup/platform/adapter-kit"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "hmac-sha256-raw",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/helpdesk-port.ts",
+      "credentialKeys": [
+        "GORGIAS_SUBDOMAIN",
+        "GORGIAS_API_EMAIL",
+        "GORGIAS_API_KEY",
+        "GORGIAS_WEBHOOK_SECRET"
+      ],
+      "openlupPlatformRange": ">=1.9.0 <2.0.0",
+      "testedAgainstPlatformVersion": "1.9.0",
+      "manifestPath": "support/gorgias/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:cba85fa77696b11bd182d31296eac1b0621fcd9adc7bef8da53169308256f970",
+        "README.md": "sha256:953f64517edae44a1c31bb5e79eee289822d4cbf3c870106de564f9686b7a491",
+        "recipe.json": "sha256:fe36de83c086d490fd144dd887d294a1992647bfd18a52fc245756800c66d932",
+        "server/adapter.ts": "sha256:4dc0681c2c7326145050362ee926def83bf2db1293048ae46fbf7d5ab940e4bf",
+        "server/client-contract.ts": "sha256:7415b2c362af5f5dced0b6c5193dc82dfe315c5928727b6b59faa8ab4b59f32f",
+        "server/index.ts": "sha256:c238fe7ee9d478e80a948f189c4d42d08ae4c65fd7ddfecae2a5d219a387c0a6",
+        "tests/conformance.test.ts": "sha256:7295967b557310c26a5f8f34d7049017772c2caac968f9459d3b8f182a2f8863",
+        "tests/fixtures.ts": "sha256:873f521d39243719a868958fcb502d6283aa36ded39f4dd535b700c5617d1850",
+        "tests/mount-proof.test.ts": "sha256:d990cef33d0f565734e6aaef5a7eab161f9aebedb2305c03addade5821e94fd4"
       }
     },
     {

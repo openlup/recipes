@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "id": "returns/loop-returns",
+  "domain": "returns",
+  "providerKind": "loop_returns",
+  "displayName": "Loop Returns API (v1)",
+  "summary": "Exemplar zero-SDK Loop Returns API v1 ReturnsPort recipe with X-Authorization auth, pinned HTTPS egress, idempotent RMA create/cancel, status readback, Retry-After cooldowns, and X-Loop-Signature webhook verification.",
+  "providerApiVersion": "v1",
+  "regions": [
+    "global",
+    "US",
+    "NA",
+    "EU",
+    "APAC"
+  ],
+  "capabilityTags": [
+    "returns",
+    "rma",
+    "return-labels",
+    "exchanges",
+    "webhook-verification"
+  ],
+  "status": "exemplar",
+  "openlupPlatformRange": ">=1.9.0 <2.0.0",
+  "testedAgainstPlatformVersion": "1.9.0",
+  "contractImports": [
+    "@openlup/platform/fulfillment/contracts",
+    "@openlup/platform/adapter-kit"
+  ],
+  "conformanceRunner": {
+    "importPath": "@openlup/platform/fulfillment/testing",
+    "exportName": "runReturnsPortConformance"
+  },
+  "sdkPolicy": "zero-dep-fetch",
+  "egressOrigins": [
+    "https://api.loopreturns.com"
+  ],
+  "webhookAuth": "hmac-sha256-raw",
+  "browserSurface": {
+    "kind": "none"
+  },
+  "supportedCurrenciesPolicy": "not-applicable",
+  "staticCapabilities": {
+    "providerKind": "loop_returns",
+    "supportsRmaCreate": true,
+    "supportsReturnLabel": true,
+    "supportsExchange": true,
+    "supportsInspectionWebhook": true
+  },
+  "wiring": {
+    "factoryExport": "createLoopReturnsAdapter",
+    "configTypeExport": "LoopReturnsAdapterOptions",
+    "webhookVerifierExport": "verifyLoopReturnsWebhook",
+    "starterSeam": "owned/returns-port.ts",
+    "starterMountSymbol": "createOwnedReturnsPort",
+    "webhookRoute": {
+      "method": "POST",
+      "suggestedPath": "/webhooks/loop-returns",
+      "ackStatus": 200,
+      "ackBody": {
+        "ok": true
+      },
+      "transportAuthNote": "Verify the X-Loop-Signature header against the raw request body using base64 HMAC-SHA256."
+    }
+  },
+  "credentials": [
+    {
+      "configKey": "apiKey",
+      "envSuggestion": "LOOP_RETURNS_API_KEY",
+      "secret": true,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "webhookSecret",
+      "envSuggestion": "LOOP_RETURNS_WEBHOOK_SECRET",
+      "secret": true,
+      "required": false,
+      "target": "webhook",
+      "modes": [
+        "test",
+        "live"
+      ]
+    }
+  ],
+  "liveQualification": {
+    "status": "offline-protocol-only",
+    "checklist": "LIVE_QUALIFICATION.md"
+  },
+  "files": {
+    "serverEntry": "server/index.ts",
+    "clientContract": "server/client-contract.ts",
+    "conformanceTest": "tests/conformance.test.ts",
+    "mountProofTest": "tests/mount-proof.test.ts",
+    "liveQualificationDoc": "LIVE_QUALIFICATION.md",
+    "allFiles": [
+      "LIVE_QUALIFICATION.md",
+      "README.md",
+      "recipe.json",
+      "server/adapter.ts",
+      "server/client-contract.ts",
+      "server/index.ts",
+      "tests/conformance.test.ts",
+      "tests/fixtures.ts",
+      "tests/mount-proof.test.ts"
+    ]
+  },
+  "proofCommands": {
+    "conformance": "npx vitest run returns/loop-returns/tests/conformance.test.ts",
+    "mountProof": "npx vitest run returns/loop-returns/tests/mount-proof.test.ts"
+  }
+}

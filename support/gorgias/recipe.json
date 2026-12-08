@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "id": "support/gorgias",
+  "domain": "support",
+  "providerKind": "gorgias",
+  "displayName": "Gorgias Helpdesk REST API (v1)",
+  "summary": "Exemplar zero-SDK Gorgias REST API v1 HelpdeskPort recipe with HTTP Basic auth, subdomain HTTPS pinning, idempotent ticket create and customer context sync, ticket readback, Retry-After cooldowns, and HMAC-SHA256 webhook verification.",
+  "providerApiVersion": "v1",
+  "regions": [
+    "global",
+    "US",
+    "NA",
+    "EU",
+    "APAC"
+  ],
+  "capabilityTags": [
+    "helpdesk",
+    "tickets",
+    "customer-context-sync",
+    "order-timeline",
+    "webhook-verification"
+  ],
+  "status": "exemplar",
+  "openlupPlatformRange": ">=1.9.0 <2.0.0",
+  "testedAgainstPlatformVersion": "1.9.0",
+  "contractImports": [
+    "@openlup/platform/account-support/contracts",
+    "@openlup/platform/adapter-kit"
+  ],
+  "conformanceRunner": {
+    "importPath": "@openlup/platform/account-support",
+    "exportName": "runHelpdeskPortConformance"
+  },
+  "sdkPolicy": "zero-dep-fetch",
+  "egressOrigins": [
+    "https://{subdomain}.gorgias.com"
+  ],
+  "webhookAuth": "hmac-sha256-raw",
+  "browserSurface": {
+    "kind": "none"
+  },
+  "supportedCurrenciesPolicy": "not-applicable",
+  "staticCapabilities": {
+    "providerKind": "gorgias",
+    "supportsTicketCreate": true,
+    "supportsTicketReply": false,
+    "supportsCustomerContextSync": true,
+    "supportsOrderTimelineLink": true,
+    "supportsWebhookVerification": true
+  },
+  "wiring": {
+    "factoryExport": "createGorgiasHelpdeskAdapter",
+    "configTypeExport": "GorgiasHelpdeskAdapterOptions",
+    "webhookVerifierExport": "verifyGorgiasWebhook",
+    "starterSeam": "owned/helpdesk-port.ts",
+    "starterMountSymbol": "createOwnedHelpdeskPort",
+    "webhookRoute": {
+      "method": "POST",
+      "suggestedPath": "/webhooks/gorgias",
+      "ackStatus": 200,
+      "ackBody": {
+        "ok": true
+      },
+      "transportAuthNote": "Verify the X-Gorgias-Signature header against the raw request body using hex HMAC-SHA256."
+    }
+  },
+  "credentials": [
+    {
+      "configKey": "subdomain",
+      "envSuggestion": "GORGIAS_SUBDOMAIN",
+      "secret": false,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "apiEmail",
+      "envSuggestion": "GORGIAS_API_EMAIL",
+      "secret": false,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "apiKey",
+      "envSuggestion": "GORGIAS_API_KEY",
+      "secret": true,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "webhookSecret",
+      "envSuggestion": "GORGIAS_WEBHOOK_SECRET",
+      "secret": true,
+      "required": false,
+      "target": "webhook",
+      "modes": [
+        "test",
+        "live"
+      ]
+    }
+  ],
+  "liveQualification": {
+    "status": "offline-protocol-only",
+    "checklist": "LIVE_QUALIFICATION.md"
+  },
+  "files": {
+    "serverEntry": "server/index.ts",
+    "clientContract": "server/client-contract.ts",
+    "conformanceTest": "tests/conformance.test.ts",
+    "mountProofTest": "tests/mount-proof.test.ts",
+    "liveQualificationDoc": "LIVE_QUALIFICATION.md",
+    "allFiles": [
+      "LIVE_QUALIFICATION.md",
+      "README.md",
+      "recipe.json",
+      "server/adapter.ts",
+      "server/client-contract.ts",
+      "server/index.ts",
+      "tests/conformance.test.ts",
+      "tests/fixtures.ts",
+      "tests/mount-proof.test.ts"
+    ]
+  },
+  "proofCommands": {
+    "conformance": "npx vitest run support/gorgias/tests/conformance.test.ts",
+    "mountProof": "npx vitest run support/gorgias/tests/mount-proof.test.ts"
+  }
+}
