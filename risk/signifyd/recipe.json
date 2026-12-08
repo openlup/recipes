@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "risk/signifyd",
+  "domain": "risk",
+  "providerKind": "signifyd",
+  "displayName": "Signifyd Fraud Protection (v3)",
+  "summary": "Exemplar zero-SDK Signifyd Decision & Events API v3 recipe with HTTP Basic auth, pinned HTTPS egress, pre-auth and post-auth order evaluation, guarantee eligibility mapping, outcome reporting, Retry-After cooldown, and HMAC-SHA256 webhooks.",
+  "providerApiVersion": "v3",
+  "regions": [
+    "global",
+    "US",
+    "NA",
+    "EU"
+  ],
+  "capabilityTags": [
+    "chargeback-guarantee",
+    "external-fraud",
+    "outcome-reporting",
+    "post-auth-screening",
+    "pre-auth-screening",
+    "webhook-verification"
+  ],
+  "status": "exemplar",
+  "openlupPlatformRange": ">=1.9.0 <2.0.0",
+  "testedAgainstPlatformVersion": "1.9.0",
+  "contractImports": [
+    "@openlup/platform/risk",
+    "@openlup/platform/risk/contracts",
+    "@openlup/platform/adapter-kit"
+  ],
+  "conformanceRunner": {
+    "importPath": "@openlup/platform/risk",
+    "exportName": "runExternalFraudPortConformance"
+  },
+  "sdkPolicy": "zero-dep-fetch",
+  "egressOrigins": [
+    "https://api.signifyd.com"
+  ],
+  "webhookAuth": "hmac-sha256-raw",
+  "browserSurface": {
+    "kind": "none"
+  },
+  "supportedCurrenciesPolicy": "host-configured",
+  "staticCapabilities": {
+    "providerKind": "signifyd",
+    "supportsPreAuth": true,
+    "supportsPostAuth": true,
+    "supportsGuarantee": true,
+    "supportsAsyncWebhook": true
+  },
+  "wiring": {
+    "factoryExport": "createSignifydExternalFraudAdapter",
+    "configTypeExport": "SignifydExternalFraudAdapterOptions",
+    "webhookVerifierExport": "verifySignifydWebhook",
+    "starterSeam": "owned/external-fraud.ts",
+    "starterMountSymbol": "createOwnedExternalFraud",
+    "webhookRoute": {
+      "method": "POST",
+      "suggestedPath": "/webhooks/signifyd",
+      "ackStatus": 200,
+      "ackBody": {
+        "ok": true
+      },
+      "transportAuthNote": "Verify the x-signifyd-sec-hmac-sha256 header against the raw request body using base64 HMAC-SHA256."
+    }
+  },
+  "credentials": [
+    {
+      "configKey": "apiKey",
+      "envSuggestion": "SIGNIFYD_API_KEY",
+      "secret": true,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "webhookSecret",
+      "envSuggestion": "SIGNIFYD_WEBHOOK_SECRET",
+      "secret": true,
+      "required": false,
+      "target": "webhook",
+      "modes": [
+        "test",
+        "live"
+      ]
+    }
+  ],
+  "liveQualification": {
+    "status": "offline-protocol-only",
+    "checklist": "LIVE_QUALIFICATION.md"
+  },
+  "files": {
+    "serverEntry": "server/index.ts",
+    "clientContract": "server/client-contract.ts",
+    "conformanceTest": "tests/conformance.test.ts",
+    "mountProofTest": "tests/mount-proof.test.ts",
+    "liveQualificationDoc": "LIVE_QUALIFICATION.md",
+    "allFiles": [
+      "LIVE_QUALIFICATION.md",
+      "README.md",
+      "recipe.json",
+      "server/adapter.ts",
+      "server/client-contract.ts",
+      "server/index.ts",
+      "tests/conformance.test.ts",
+      "tests/fixtures.ts",
+      "tests/mount-proof.test.ts"
+    ]
+  },
+  "proofCommands": {
+    "conformance": "npx vitest run risk/signifyd/tests/conformance.test.ts",
+    "mountProof": "npx vitest run risk/signifyd/tests/mount-proof.test.ts"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "platformVersion": "1.8.0",
+  "platformVersion": "1.9.0",
   "recipes": [
     {
       "id": "accounting/netsuite",
@@ -1709,6 +1709,105 @@
         "tests/conformance.test.ts": "sha256:4bc65b5b48ff127ee9926165de5ffefd0c4a8bb580448cd7c16f4800020676c4",
         "tests/fixtures.ts": "sha256:e180c5e815563da8307e19f58cf2b2284fc4b6ac07a49897764a45d1f92e9626",
         "tests/mount-proof.test.ts": "sha256:5063e0d10361cc2e8cf373c3625bd4de99dcb1dbe5ad274b3332859acd8117bc"
+      }
+    },
+    {
+      "id": "risk/chargeflow",
+      "domain": "risk",
+      "providerKind": "chargeflow",
+      "displayName": "Chargeflow Dispute Automation (v1)",
+      "summary": "Exemplar zero-SDK Chargeflow Disputes API v1 recipe with x-api-key auth, pinned HTTPS egress, idempotent dispute submission and evidence forwarding, status sync, Retry-After cooldown, and HMAC-SHA256 webhook verification.",
+      "providerApiVersion": "v1",
+      "status": "exemplar",
+      "regions": [
+        "global",
+        "US",
+        "NA",
+        "EU"
+      ],
+      "capabilityTags": [
+        "auto-representment",
+        "chargeback-management",
+        "dispute-automation",
+        "evidence-submission",
+        "webhook-verification"
+      ],
+      "contractImports": [
+        "@openlup/platform/risk",
+        "@openlup/platform/risk/contracts",
+        "@openlup/platform/adapter-kit"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "hmac-sha256-raw",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/dispute-automation.ts",
+      "credentialKeys": [
+        "CHARGEFLOW_API_KEY",
+        "CHARGEFLOW_WEBHOOK_SECRET"
+      ],
+      "openlupPlatformRange": ">=1.9.0 <2.0.0",
+      "testedAgainstPlatformVersion": "1.9.0",
+      "manifestPath": "risk/chargeflow/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:4c74c41a871dc50305db1dce68db8528ab1a71cf761a5837d7b808c14e72fbde",
+        "README.md": "sha256:eb720b6f52eff6ddbbe1bdc8008a5d475bb0fccb20258cbdd1159044475be67a",
+        "recipe.json": "sha256:f6e808df8387ea2f7ec89fb2ec3cb09193f31b0e533a18c3bbcdf475c922f817",
+        "server/adapter.ts": "sha256:7734061afd0d8ffdd56292e3eeb43b990408d8be9f9a855248a72b6fae055431",
+        "server/client-contract.ts": "sha256:412ca57709def3ccc195c798cca0c2e526195010371296c9e922755d69e053b3",
+        "server/index.ts": "sha256:b0c8de6cb0ecd901cbac3ffdecfde74d940200da4ad9586bdaf617c7fbe1db28",
+        "tests/conformance.test.ts": "sha256:ec4db2754ba6f2944cf68e7a0e78ec5c9143e3fc9fb1172e4fbc2f2cc4d95cfa",
+        "tests/fixtures.ts": "sha256:e8a87826c1e822f470bab55030e30d470a900514023537a790b9e5fa8f139ec8",
+        "tests/mount-proof.test.ts": "sha256:8164ee2b119a22a6b08fc6e7827c962305a57d24cb5e069845f59da90db272ac"
+      }
+    },
+    {
+      "id": "risk/signifyd",
+      "domain": "risk",
+      "providerKind": "signifyd",
+      "displayName": "Signifyd Fraud Protection (v3)",
+      "summary": "Exemplar zero-SDK Signifyd Decision & Events API v3 recipe with HTTP Basic auth, pinned HTTPS egress, pre-auth and post-auth order evaluation, guarantee eligibility mapping, outcome reporting, Retry-After cooldown, and HMAC-SHA256 webhooks.",
+      "providerApiVersion": "v3",
+      "status": "exemplar",
+      "regions": [
+        "global",
+        "US",
+        "NA",
+        "EU"
+      ],
+      "capabilityTags": [
+        "chargeback-guarantee",
+        "external-fraud",
+        "outcome-reporting",
+        "post-auth-screening",
+        "pre-auth-screening",
+        "webhook-verification"
+      ],
+      "contractImports": [
+        "@openlup/platform/risk",
+        "@openlup/platform/risk/contracts",
+        "@openlup/platform/adapter-kit"
+      ],
+      "browserSurfaceKind": "none",
+      "webhookAuth": "hmac-sha256-raw",
+      "liveQualificationStatus": "offline-protocol-only",
+      "starterSeam": "owned/external-fraud.ts",
+      "credentialKeys": [
+        "SIGNIFYD_API_KEY",
+        "SIGNIFYD_WEBHOOK_SECRET"
+      ],
+      "openlupPlatformRange": ">=1.9.0 <2.0.0",
+      "testedAgainstPlatformVersion": "1.9.0",
+      "manifestPath": "risk/signifyd/recipe.json",
+      "fileDigests": {
+        "LIVE_QUALIFICATION.md": "sha256:18b93be6142c8c919d591c2116dc84aa642c724fd631dab2db78c4688c029dd7",
+        "README.md": "sha256:da057c480acfcc850ffb8dfcd323bdda0d0c1aaed1d9ccc60fa290cdd00fe321",
+        "recipe.json": "sha256:2ad147dcdccd23b019c704835ea287154141607e44062f70b325c96fe47ab6d1",
+        "server/adapter.ts": "sha256:aaaab27c2e9386e61e614203dbd0460d6eef41acec1932029ade4154afc91209",
+        "server/client-contract.ts": "sha256:0fef481b7fce8e48ed833cb7647a65d29df478e212e68133f3b514edbe539693",
+        "server/index.ts": "sha256:5bb7450fb39adb159b5378a07b200d6e20b08d692bbc3f92077f0e4ef67f5431",
+        "tests/conformance.test.ts": "sha256:ac29378e689e32b1b6594caaaa17ab106d2facfe2cc0b1e78838d301bac49306",
+        "tests/fixtures.ts": "sha256:7157ee6147b961e75df131552d904e4f0cb04c78c38ed8875a015b23af1c9044",
+        "tests/mount-proof.test.ts": "sha256:f3e6558102f217850124c090242b6924341766891f64852a17cd34bf6214b06c"
       }
     },
     {

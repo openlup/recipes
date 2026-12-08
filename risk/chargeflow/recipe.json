@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "id": "risk/chargeflow",
+  "domain": "risk",
+  "providerKind": "chargeflow",
+  "displayName": "Chargeflow Dispute Automation (v1)",
+  "summary": "Exemplar zero-SDK Chargeflow Disputes API v1 recipe with x-api-key auth, pinned HTTPS egress, idempotent dispute submission and evidence forwarding, status sync, Retry-After cooldown, and HMAC-SHA256 webhook verification.",
+  "providerApiVersion": "v1",
+  "regions": [
+    "global",
+    "US",
+    "NA",
+    "EU"
+  ],
+  "capabilityTags": [
+    "auto-representment",
+    "chargeback-management",
+    "dispute-automation",
+    "evidence-submission",
+    "webhook-verification"
+  ],
+  "status": "exemplar",
+  "openlupPlatformRange": ">=1.9.0 <2.0.0",
+  "testedAgainstPlatformVersion": "1.9.0",
+  "contractImports": [
+    "@openlup/platform/risk",
+    "@openlup/platform/risk/contracts",
+    "@openlup/platform/adapter-kit"
+  ],
+  "conformanceRunner": {
+    "importPath": "@openlup/platform/risk",
+    "exportName": "runDisputeAutomationPortConformance"
+  },
+  "sdkPolicy": "zero-dep-fetch",
+  "egressOrigins": [
+    "https://api.chargeflow.io"
+  ],
+  "webhookAuth": "hmac-sha256-raw",
+  "browserSurface": {
+    "kind": "none"
+  },
+  "supportedCurrenciesPolicy": "host-configured",
+  "staticCapabilities": {
+    "providerKind": "chargeflow",
+    "supportsEvidenceSubmission": true,
+    "supportsAutoRepresentment": true,
+    "supportsStatusSync": true
+  },
+  "wiring": {
+    "factoryExport": "createChargeflowDisputeAutomationAdapter",
+    "configTypeExport": "ChargeflowDisputeAutomationAdapterOptions",
+    "webhookVerifierExport": "verifyChargeflowWebhook",
+    "starterSeam": "owned/dispute-automation.ts",
+    "starterMountSymbol": "createOwnedDisputeAutomation",
+    "webhookRoute": {
+      "method": "POST",
+      "suggestedPath": "/webhooks/chargeflow",
+      "ackStatus": 200,
+      "ackBody": {
+        "ok": true
+      },
+      "transportAuthNote": "Verify the x-chargeflow-signature header against the raw request body using hex HMAC-SHA256."
+    }
+  },
+  "credentials": [
+    {
+      "configKey": "apiKey",
+      "envSuggestion": "CHARGEFLOW_API_KEY",
+      "secret": true,
+      "required": true,
+      "target": "adapter",
+      "modes": [
+        "test",
+        "live"
+      ]
+    },
+    {
+      "configKey": "webhookSecret",
+      "envSuggestion": "CHARGEFLOW_WEBHOOK_SECRET",
+      "secret": true,
+      "required": false,
+      "target": "webhook",
+      "modes": [
+        "test",
+        "live"
+      ]
+    }
+  ],
+  "liveQualification": {
+    "status": "offline-protocol-only",
+    "checklist": "LIVE_QUALIFICATION.md"
+  },
+  "files": {
+    "serverEntry": "server/index.ts",
+    "clientContract": "server/client-contract.ts",
+    "conformanceTest": "tests/conformance.test.ts",
+    "mountProofTest": "tests/mount-proof.test.ts",
+    "liveQualificationDoc": "LIVE_QUALIFICATION.md",
+    "allFiles": [
+      "LIVE_QUALIFICATION.md",
+      "README.md",
+      "recipe.json",
+      "server/adapter.ts",
+      "server/client-contract.ts",
+      "server/index.ts",
+      "tests/conformance.test.ts",
+      "tests/fixtures.ts",
+      "tests/mount-proof.test.ts"
+    ]
+  },
+  "proofCommands": {
+    "conformance": "npx vitest run risk/chargeflow/tests/conformance.test.ts",
+    "mountProof": "npx vitest run risk/chargeflow/tests/mount-proof.test.ts"
+  }
+}
