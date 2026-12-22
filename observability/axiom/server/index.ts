@@ -7,7 +7,7 @@ export {
   mapTelemetryEventToAxiomRecord,
   projectAxiomStaticCapabilities,
   type CreateAxiomTelemetryAdapterOptions,
-} from "./adapter.js";
+} from "./adapter.ts";
 export {
   AXIOM_DATASET_PATTERN,
   AXIOM_ORIGIN,
@@ -21,4 +21,4 @@ export {
   type AxiomIngestFailure,
   type AxiomIngestResponse,
   type FetchLike,
-} from "./client-contract.js";
+} from "./client-contract.ts";

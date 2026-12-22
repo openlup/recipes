@@ -16,7 +16,7 @@ import {
   decimalAmountToMinor,
   minorToMajorNumber,
   projectFedExStaticCapabilities,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FEDEX_BASE_REQUEST,
   FEDEX_HAPPY_PAYLOAD,
@@ -24,7 +24,7 @@ import {
   buildFedExOAuthTokenPayload,
   createFedExFullSubject,
   createFedExScenarioHarness,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const RECIPE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 

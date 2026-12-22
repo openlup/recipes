@@ -17,7 +17,7 @@ import {
   type FakturowniaInvoiceClient,
   type FakturowniaInvoicePositionPayload,
   type FakturowniaInvoiceRecord,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const FAKTUROWNIA_PROVIDER_REF = "fakturownia" as const;
 

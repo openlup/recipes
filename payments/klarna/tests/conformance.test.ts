@@ -12,13 +12,13 @@ import {
   KLARNA_API_VERSION,
   KlarnaTransportError,
   projectKlarnaStaticCapabilities,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   buildKlarnaWebhookInput,
   createKlarnaSafetyFixture,
   KLARNA_TEST_CANARIES,
   KLARNA_TEST_OCCURRED_AT,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const RECIPE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 

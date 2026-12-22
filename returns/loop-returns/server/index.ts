@@ -6,7 +6,7 @@ export {
   LoopReturnsClientError,
   assertValidLoopReturnsApiKey,
   createLoopReturnsHttpClient,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 export type {
   CreateLoopReturnsHttpClientOptions,
   LoopReturnsCancelParams,
@@ -18,7 +18,7 @@ export type {
   LoopReturnsGetStatusParams,
   LoopReturnsLineItemPayload,
   LoopReturnsRecordPayload,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 export {
   LOOP_RETURNS_PROVIDER_KIND,
   LOOP_RETURNS_STATIC_CAPABILITIES,
@@ -27,9 +27,9 @@ export {
   normalizeLoopReturnsWebhookEvent,
   projectLoopReturnsStaticCapabilities,
   verifyLoopReturnsWebhook,
-} from "./adapter.js";
+} from "./adapter.ts";
 export type {
   LoopReturnsAdapterOptions,
   LoopReturnsWebhookNormalizationResult,
   VerifyLoopReturnsWebhookInput,
-} from "./adapter.js";
+} from "./adapter.ts";

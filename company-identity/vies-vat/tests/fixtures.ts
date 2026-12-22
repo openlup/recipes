@@ -1,5 +1,5 @@
 import type { CompanyIdentityLookupRequest } from "@openlup/platform/company-identity/contracts";
-import type { ViesCheckVatResponse } from "../server/index.js";
+import type { ViesCheckVatResponse } from "../server/index.ts";
 
 /** Synthetic high-visibility canaries used to prove zero secret/PII leakage. */
 export const VIES_TEST_CANARIES = Object.freeze({

@@ -1,5 +1,5 @@
 import type { DisputeSubmissionRequest } from "@openlup/platform/risk/contracts";
-import type { ChargeflowDisputeRecord } from "../server/index.js";
+import type { ChargeflowDisputeRecord } from "../server/index.ts";
 
 export const FIXTURE_API_KEY = "cf_test_secret+key/canary=001";
 export const FIXTURE_WEBHOOK_SECRET = "cf_whsec_canary+secret/002";

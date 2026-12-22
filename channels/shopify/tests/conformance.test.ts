@@ -14,7 +14,7 @@ import {
   parseShopifyNextPageCursor,
   shopifyChannelCapabilities,
   ShopifyTransportError,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   buildSampleShopifyOrder,
   buildSignedShopifyWebhook,
@@ -22,7 +22,7 @@ import {
   SHOPIFY_TEST_CANARIES,
   SHOPIFY_TEST_CHANNEL_SLUG,
   SHOPIFY_TEST_SHOP_DOMAIN,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const RECIPE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 

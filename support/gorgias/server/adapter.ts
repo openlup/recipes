@@ -24,7 +24,7 @@ import {
   type GorgiasClient,
   type GorgiasFetchLike,
   type GorgiasTicketPayload,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const GORGIAS_PROVIDER_KIND = "gorgias" as const;
 

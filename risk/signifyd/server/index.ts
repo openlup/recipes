@@ -11,7 +11,7 @@ export {
   SignifydClientError,
   assertValidSignifydApiKey,
   createSignifydHttpClient,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 export type {
   CreateSignifydHttpClientOptions,
   SignifydAddressPayload,
@@ -24,7 +24,7 @@ export type {
   SignifydOutcomeEndpoint,
   SignifydProductPayload,
   SignifydReportOutcomeParams,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 export {
   SIGNIFYD_PROVIDER_KIND,
   SIGNIFYD_STATIC_CAPABILITIES,
@@ -33,9 +33,9 @@ export {
   normalizeSignifydWebhookEvent,
   projectSignifydStaticCapabilities,
   verifySignifydWebhook,
-} from "./adapter.js";
+} from "./adapter.ts";
 export type {
   SignifydExternalFraudAdapterOptions,
   SignifydWebhookNormalizationResult,
   VerifySignifydWebhookInput,
-} from "./adapter.js";
+} from "./adapter.ts";

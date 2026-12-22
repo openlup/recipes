@@ -8,8 +8,8 @@ export {
   createKlarnaPaymentAdapter,
   klarnaPaymentCapabilities,
   projectKlarnaStaticCapabilities,
-} from "./adapter.js";
-export type { KlarnaPaymentAdapterConfig } from "./adapter.js";
+} from "./adapter.ts";
+export type { KlarnaPaymentAdapterConfig } from "./adapter.ts";
 
 export {
   KLARNA_API_ORIGINS,
@@ -20,7 +20,7 @@ export {
   createKlarnaHttpClient,
   isValidKlarnaCurrency,
   toSafeKlarnaDiagnosticCode,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 export type {
   KlarnaCaptureOrderRequest,
   KlarnaCaptureOrderResponse,
@@ -42,12 +42,12 @@ export type {
   KlarnaRequestOptions,
   KlarnaSessionResource,
   KlarnaTokenOrderResource,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export {
   createKlarnaWebhookVerifier,
   deriveKlarnaFailureHints,
   mapKlarnaRefusal,
   parseStrictKlarnaMoney,
-} from "./webhook.js";
-export type { KlarnaWebhookVerifierConfig } from "./webhook.js";
+} from "./webhook.ts";
+export type { KlarnaWebhookVerifierConfig } from "./webhook.ts";

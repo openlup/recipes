@@ -11,7 +11,7 @@ import {
   createViesVatCompanyIdentityAdapter,
   normalizeEuVatIdentifier,
   projectViesVatStaticCapabilities,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXED_CLOCK_ISO,
   FIXED_CLOCK_MS,
@@ -22,7 +22,7 @@ import {
   VIES_PARTIAL_DE_RESPONSE,
   VIES_PL_REQUEST,
   VIES_TEST_CANARIES,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const RECIPE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 

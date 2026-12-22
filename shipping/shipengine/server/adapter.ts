@@ -22,7 +22,7 @@ import {
   type ShipEnginePackage,
   type ShipEngineRateItem,
   type ShipEngineRatesRequest,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export interface ShipEngineRateAdapterConfig {
   /** Narrow structural client (use createShipEngineHttpClient for zero-SDK REST v1). */

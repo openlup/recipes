@@ -8,7 +8,7 @@ import {
   createMollieHttpClient,
   createMolliePaymentAdapter,
   MOLLIE_API_ORIGIN,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   buildMollieWebhookInput,
   MOLLIE_TEST_CANARIES,
@@ -16,7 +16,7 @@ import {
   MOLLIE_TEST_OCCURRED_AT,
   MOLLIE_TEST_REDIRECT_URL,
   MOLLIE_TEST_WEBHOOK_URL,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 /**
  * Stage 3 Real-Flow Mount Proof (provider recipe contract):

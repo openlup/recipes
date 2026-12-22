@@ -32,7 +32,7 @@ import {
   sanitizePostmarkText,
   verifyPostmarkBasicAuth,
   type PostmarkFetchLike,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_ENVIRONMENT_TAG_NAME,
   FIXTURE_MESSAGE_STREAM,
@@ -43,7 +43,7 @@ import {
   buildPostmarkWebhookPayload,
   encodeBasicAuthHeader,
   makeFixtureEgressPolicy,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const RECIPE_ROOT = resolve(THIS_DIR, "..");

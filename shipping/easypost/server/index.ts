@@ -12,8 +12,8 @@ export {
   parseExactDecimalToMinor,
   projectEasyPostStaticCapabilities,
   resolveCurrencyExponent,
-} from "./adapter.js";
-export type { EasyPostCarrierRateAdapterConfig } from "./adapter.js";
+} from "./adapter.ts";
+export type { EasyPostCarrierRateAdapterConfig } from "./adapter.ts";
 
 export {
   EASYPOST_API_ORIGIN,
@@ -21,7 +21,7 @@ export {
   EasyPostTransportError,
   createEasyPostHttpClient,
   parseRetryAfterHeader,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 export type {
   EasyPostAddressInput,
   EasyPostCreateShipmentInput,
@@ -33,4 +33,4 @@ export type {
   EasyPostRequestOptions,
   EasyPostShipmentResponse,
   EasyPostTransportErrorKind,
-} from "./client-contract.js";
+} from "./client-contract.ts";

@@ -23,7 +23,7 @@ import {
   type FedExRatedShipmentDetail,
   type FedExRateQuotesRequest,
   type FedExRateReplyDetail,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const FEDEX_PROVIDER_KIND = "fedex" as const;
 export const FEDEX_CARRIER_CODE = "fedex" as const;

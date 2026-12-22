@@ -16,7 +16,7 @@ import {
   createFlexportHttpClient,
   flexportFulfillmentCapabilities,
   type FlexportFetchLike,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_EARLIER_ISO,
   FIXTURE_NOW_ISO,
@@ -24,7 +24,7 @@ import {
   approveFixtureTrackingUrl,
   buildDispatchRequest,
   buildFlexportOrderPayload,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 function createInMemoryFulfillmentStore(candidate: FulfillmentDispatchRequest): {
   readonly store: FulfillmentStorePort;

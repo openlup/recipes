@@ -15,7 +15,7 @@ import {
   decimalAmountToMinor,
   minorToMajorNumber,
   projectDhlStaticCapabilities,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   DHL_BASE_REQUEST,
   DHL_HAPPY_PAYLOAD,
@@ -23,7 +23,7 @@ import {
   FIXED_CLOCK_MS,
   createDhlFullSubject,
   createDhlScenarioHarness,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const RECIPE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 

@@ -21,7 +21,7 @@ import {
   type SegmentContextTraits,
   type SegmentTrackProperties,
   type SegmentTrackRecord,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const SEGMENT_PROVIDER_KIND = "segment" as const;
 export const DEFAULT_SEGMENT_MAX_BATCH_SIZE = 500;

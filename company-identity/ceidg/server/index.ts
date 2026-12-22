@@ -10,7 +10,7 @@ export {
   type CeidgCompanyIdentityAdapterOptions,
   type CeidgStaticCapabilities,
   type NormalizedPolishIdentifier,
-} from "./adapter.js";
+} from "./adapter.ts";
 export {
   CEIDG_API_ORIGIN,
   CeidgTransportError,
@@ -26,4 +26,4 @@ export {
   type MfWhiteListResponse,
   type MfWhiteListSubject,
   type PolishRegistryQueryKind,
-} from "./client-contract.js";
+} from "./client-contract.ts";

@@ -41,7 +41,7 @@ import {
   type AvalaraTaxDetail,
   type AvalaraTransactionLineInput,
   type AvalaraTransactionResponse,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 import {
   buildAvalaraCommitCode,
   buildAvalaraReversalCode,
@@ -53,7 +53,7 @@ import {
   majorToMinorAmount,
   minorToMajorAmount,
   taxTaggedDigest,
-} from "./digests.js";
+} from "./digests.ts";
 
 export const AVALARA_ADAPTER_NAME = "avalara" as const;
 export const AVALARA_ADAPTER_VERSION = "1" as const;

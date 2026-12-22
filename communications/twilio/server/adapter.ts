@@ -18,7 +18,7 @@ import {
   createTwilioHttpClient,
   TwilioTransportError,
   type TwilioClient,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const TWILIO_PROVIDER_KIND = "twilio" as const;
 

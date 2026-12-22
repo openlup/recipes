@@ -23,7 +23,7 @@ import {
   type GoogleGa4RequestBody,
   type GoogleGa4UserAddress,
   type GoogleGa4UserData,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const GOOGLE_CONVERSIONS_PROVIDER_KIND = "google_conversions" as const;
 export const DEFAULT_GOOGLE_CONVERSIONS_MAX_BATCH_SIZE = 25;

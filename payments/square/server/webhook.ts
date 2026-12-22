@@ -9,7 +9,7 @@ import type {
   VerifiedPaymentEvidence,
   VerifiedReusableMethod,
 } from "@openlup/platform/payments/contracts";
-import { isSupportedIsoCurrency, type SquareCardDetails } from "./client-contract.js";
+import { isSupportedIsoCurrency, type SquareCardDetails } from "./client-contract.ts";
 
 export interface SquareWebhookVerifierConfig {
   /** Exact HTTPS notification URL configured in the Square Developer Dashboard. */

@@ -9,7 +9,7 @@ import {
   CUSTOMERIO_TRACK_US_ORIGIN,
   createCustomerIoConsentPushPort,
   createCustomerIoEcommerceEventsPort,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_AUDIENCE,
   FIXTURE_BINDING,
@@ -18,7 +18,7 @@ import {
   FIXTURE_SITE_ID,
   SAMPLE_CONSENT_GRANT_EMAIL,
   SAMPLE_ORDER_PAID_EXPORT,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 function createMountedCustomerIoSeam(ports: {
   readonly events: EcommerceEventsPort | null;

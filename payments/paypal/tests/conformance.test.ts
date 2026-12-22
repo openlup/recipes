@@ -17,7 +17,7 @@ import {
   PAYPAL_API_ORIGINS,
   PayPalTransportError,
   projectPayPalStaticCapabilities,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   buildPayPalWebhookInput,
   createPayPalSafetyFixture,
@@ -26,7 +26,7 @@ import {
   PAYPAL_TEST_OCCURRED_AT,
   PAYPAL_TEST_RETURN_URL,
   PAYPAL_TEST_WEBHOOK_ID,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const RECIPE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 

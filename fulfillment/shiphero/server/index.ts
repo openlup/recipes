@@ -3,7 +3,7 @@ export {
   projectShipHeroStaticCapabilities,
   shipheroFulfillmentCapabilities,
   type CreateShipHeroFulfillmentAdapterOptions,
-} from "./adapter.js";
+} from "./adapter.ts";
 export {
   SHIPHERO_GRAPHQL_URL,
   SHIPHERO_ORIGIN,
@@ -20,7 +20,7 @@ export {
   type ShipHeroShipmentRecord,
   type ShipHeroShippingAddress,
   type ShipHeroTokenSupplier,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 export {
   SHIPHERO_MAPPER_VERSION,
   SHIPHERO_PROVIDER_REF,
@@ -32,4 +32,4 @@ export {
   sanitizeTrackingUrl,
   type MappedShipHeroStatus,
   type ShipHeroWebhookVerifierOptions,
-} from "./webhook.js";
+} from "./webhook.ts";

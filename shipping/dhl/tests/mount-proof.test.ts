@@ -17,12 +17,12 @@ import {
   DHL_RATES_URLS,
   createDhlCarrierRateAdapter,
   createDhlHttpClient,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   DHL_HAPPY_PAYLOAD,
   DHL_TEST_CANARIES,
   FIXED_CLOCK_MS,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const AT = "2030-06-15T12:00:00.000Z";
 

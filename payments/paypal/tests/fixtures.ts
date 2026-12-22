@@ -18,7 +18,7 @@ import {
   PayPalTransportError,
   type PayPalClient,
   type PayPalOrderResource,
-} from "../server/index.js";
+} from "../server/index.ts";
 
 /** Synthetic high-visibility canaries used to prove zero secret/PII leakage (provider recipe contract). */
 export const PAYPAL_TEST_CANARIES = Object.freeze({

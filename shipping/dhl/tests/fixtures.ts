@@ -12,7 +12,7 @@ import {
   createDhlCarrierRateAdapter,
   createDhlHttpClient,
   type DhlRatesResponse,
-} from "../server/index.js";
+} from "../server/index.ts";
 
 /** Synthetic high-visibility canaries used to prove zero secret/PII leakage. */
 export const DHL_TEST_CANARIES = Object.freeze({

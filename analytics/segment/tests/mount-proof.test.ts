@@ -17,13 +17,13 @@ import {
   createSegmentHttpClient,
   type FetchLike,
   type SegmentBatchRequestBody,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_NOW_ISO,
   FIXTURE_RAW_EMAIL,
   FIXTURE_RAW_PHONE,
   FIXTURE_WRITE_KEY,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 function createTestQuoteEngine() {
   const catalogItem: CommerceQuoteCatalogItem = {

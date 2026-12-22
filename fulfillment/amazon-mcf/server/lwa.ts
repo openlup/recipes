@@ -1,4 +1,4 @@
-import type { FetchLike } from "./client-contract.js";
+import type { FetchLike } from "./client-contract.ts";
 
 export const AMAZON_LWA_TOKEN_ORIGIN = "https://api.amazon.com" as const;
 export const AMAZON_LWA_TOKEN_URL = `${AMAZON_LWA_TOKEN_ORIGIN}/auth/o2/token` as const;

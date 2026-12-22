@@ -25,7 +25,7 @@ import {
   type ShipMonkClient,
   type ShipMonkCreateOrderPayload,
   type ShipMonkOrderRecord,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 import {
   SHIPMONK_MAPPER_VERSION,
   SHIPMONK_PROVIDER_REF,
@@ -33,7 +33,7 @@ import {
   createShipMonkWebhookVerifier,
   deterministicEvidenceReference,
   mapShipMonkStatus,
-} from "./webhook.js";
+} from "./webhook.ts";
 
 const SAFE_REF_REGEX = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/u;
 const ISO_DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/u;

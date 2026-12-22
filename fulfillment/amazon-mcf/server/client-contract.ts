@@ -1,5 +1,5 @@
-import { createLwaTokenClient, LwaTokenError, type LwaCredentials } from "./lwa.js";
-import { awsUriEncode, signAwsV4Request, type AwsSigV4Credentials } from "./sigv4.js";
+import { createLwaTokenClient, LwaTokenError, type LwaCredentials } from "./lwa.ts";
+import { awsUriEncode, signAwsV4Request, type AwsSigV4Credentials } from "./sigv4.ts";
 
 export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
 

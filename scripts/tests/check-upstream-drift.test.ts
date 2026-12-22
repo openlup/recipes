@@ -9,8 +9,8 @@ import {
   auditUpstreamDrift,
   formatUpstreamDriftMarkdown,
   type UpstreamDriftReport,
-} from "../check-upstream-drift.js";
-import { syncRecipeIndex } from "../generate-index.js";
+} from "../check-upstream-drift.ts";
+import { syncRecipeIndex } from "../generate-index.ts";
 
 const RECIPES_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const SCRIPT_PATH = path.resolve(RECIPES_ROOT, "scripts", "check-upstream-drift.ts");

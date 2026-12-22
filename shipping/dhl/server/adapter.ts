@@ -22,7 +22,7 @@ import {
   type DhlProductQuote,
   type DhlRateClient,
   type DhlRatesRequest,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const DHL_PROVIDER_KIND = "dhl" as const;
 export const DHL_CARRIER_CODE = "dhl" as const;

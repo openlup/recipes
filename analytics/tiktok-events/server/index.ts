@@ -7,7 +7,7 @@ export {
   mapConversionEventToTikTokRecord,
   projectTikTokEventsStaticCapabilities,
   type CreateTikTokEventsAdapterOptions,
-} from "./adapter.js";
+} from "./adapter.ts";
 export {
   TIKTOK_EVENTS_API_VERSION,
   TIKTOK_EVENTS_ORIGIN,
@@ -27,4 +27,4 @@ export {
   type TikTokEventsRequestBody,
   type TikTokEventsResponseBody,
   type TikTokUserData,
-} from "./client-contract.js";
+} from "./client-contract.ts";

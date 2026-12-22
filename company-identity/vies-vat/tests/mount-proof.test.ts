@@ -5,13 +5,13 @@ import {
   createViesHttpClient,
   createViesVatCompanyIdentityProvider,
   normalizeEuVatIdentifier,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXED_CLOCK_MS,
   VIES_HAPPY_PL_RESPONSE,
   VIES_PL_REQUEST,
   VIES_TEST_CANARIES,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 function createMountedCompanyIdentityPort(mounted: boolean, fetchImpl: typeof fetch) {
   const provider = mounted

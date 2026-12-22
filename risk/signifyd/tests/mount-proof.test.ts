@@ -14,7 +14,7 @@ import {
   createSignifydExternalFraudAdapter,
   normalizeSignifydWebhookEvent,
   type SignifydFetchLike,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_API_KEY,
   FIXTURE_APPROVE_RESPONSE,
@@ -22,7 +22,7 @@ import {
   FIXTURE_PRE_AUTH_REQUEST,
   FIXTURE_SIGNIFYD_ID,
   FIXTURE_WEBHOOK_SECRET,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 /**
  * Simulated adopter seam matching `owned/external-fraud.ts` (`createOwnedExternalFraud`).

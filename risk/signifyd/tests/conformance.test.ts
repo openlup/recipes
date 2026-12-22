@@ -31,7 +31,7 @@ import {
   verifySignifydWebhook,
   type SignifydDecisionResponse,
   type SignifydFetchLike,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_API_KEY,
   FIXTURE_APPROVE_RESPONSE,
@@ -44,7 +44,7 @@ import {
   FIXTURE_REVIEW_RESPONSE,
   FIXTURE_SIGNIFYD_ID,
   FIXTURE_WEBHOOK_SECRET,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const RECIPE_ROOT = resolve(THIS_DIR, "..");

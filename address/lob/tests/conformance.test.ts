@@ -22,7 +22,7 @@ import {
   normalizeLobUsVerification,
   projectLobStaticCapabilities,
   type LobFetchLike,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_DELIVERABLE_INPUT,
   FIXTURE_DELIVERABLE_RESPONSE,
@@ -31,7 +31,7 @@ import {
   FIXTURE_PII_RECIPIENT,
   FIXTURE_UNDELIVERABLE_INPUT,
   FIXTURE_UNDELIVERABLE_RESPONSE,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const RECIPE_ROOT = resolve(THIS_DIR, "..");

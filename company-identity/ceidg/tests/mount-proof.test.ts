@@ -5,14 +5,14 @@ import {
   createCeidgCompanyIdentityProvider,
   createCeidgHttpClient,
   normalizePolishIdentifier,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   CEIDG_NIP_REQUEST,
   CEIDG_TEST_CANARIES,
   FIXED_CLOCK_MS,
   MF_WHITELIST_FOUND_RESPONSE,
   VALID_PL_NIP,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 function createMountedPolishCompanyIdentityPort(mounted: boolean, fetchImpl: typeof fetch) {
   const provider = mounted

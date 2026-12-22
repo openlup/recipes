@@ -10,7 +10,7 @@ import {
   minorToDecimalString,
   projectFakturowniaStaticCapabilities,
   resolveFakturowniaOrigin,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FAKTUROWNIA_TEST_CANARIES,
   FIXED_CLOCK_MS,
@@ -19,7 +19,7 @@ import {
   VOID_IDENTITY,
   createFakturowniaConformanceSubject,
   createFakturowniaHarness,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const RECIPE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 

@@ -5,7 +5,7 @@ import {
   type FetchLike,
   type UspsEnvironment,
   type UspsOAuth2TokenManager,
-} from "./oauth.js";
+} from "./oauth.ts";
 
 export const USPS_API_ORIGINS: Readonly<Record<UspsEnvironment, string>> = USPS_OAUTH_ORIGINS;
 

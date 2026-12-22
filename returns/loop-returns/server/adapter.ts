@@ -22,7 +22,7 @@ import {
   type LoopReturnsClient,
   type LoopReturnsFetchLike,
   type LoopReturnsRecordPayload,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const LOOP_RETURNS_PROVIDER_KIND = "loop_returns" as const;
 

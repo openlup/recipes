@@ -21,7 +21,7 @@ import {
   type AfterShipClient,
   type AfterShipFetchLike,
   type AfterShipTrackingPayload,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const AFTERSHIP_PROVIDER_KIND = "aftership" as const;
 

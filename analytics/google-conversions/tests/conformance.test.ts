@@ -29,7 +29,7 @@ import {
   projectGoogleConversionsStaticCapabilities,
   type FetchLike,
   type GoogleGa4RequestBody,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_API_SECRET,
   FIXTURE_MEASUREMENT_ID,
@@ -39,7 +39,7 @@ import {
   FIXTURE_RAW_PHONE,
   FIXTURE_RAW_POSTAL,
   FIXTURE_SAMPLE_EVENT,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const RECIPE_ROOT = resolve(THIS_DIR, "..");

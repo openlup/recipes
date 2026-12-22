@@ -9,14 +9,14 @@ import type { HttpRequest, HttpResponse } from "@openlup/platform/http";
 import {
   createShopifyChannelAdapter,
   createShopifyHttpClient,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   buildSampleShopifyOrder,
   buildSignedShopifyWebhook,
   SHOPIFY_TEST_CANARIES,
   SHOPIFY_TEST_CHANNEL_SLUG,
   SHOPIFY_TEST_SHOP_DOMAIN,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 function createMockHttpResponse() {
   const headers: Record<string, string> = {};

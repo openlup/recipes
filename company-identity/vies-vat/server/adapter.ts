@@ -14,7 +14,7 @@ import type {
   CompanyIdentityProvider,
   CompanyIdentityProviderResult,
 } from "@openlup/platform/company-identity/server";
-import type { ViesCheckVatResponse, ViesVatClient } from "./client-contract.js";
+import type { ViesCheckVatResponse, ViesVatClient } from "./client-contract.ts";
 
 export const VIES_PROVIDER_KIND = "vies_vat" as const;
 

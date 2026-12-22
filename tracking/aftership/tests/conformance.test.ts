@@ -30,7 +30,7 @@ import {
   verifyAfterShipWebhook,
   type AfterShipFetchLike,
   type AfterShipTrackingPayload,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_API_KEY,
   FIXTURE_CARRIER_CODE,
@@ -40,7 +40,7 @@ import {
   FIXTURE_PROVIDER_TRACKING_ID,
   FIXTURE_TRACKING_NUMBER,
   FIXTURE_WEBHOOK_SECRET,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const RECIPE_ROOT = resolve(THIS_DIR, "..");

@@ -19,7 +19,7 @@ import {
   type BraintreeClient,
   type BraintreeClientTokenResource,
   type BraintreeTransactionResource,
-} from "../server/index.js";
+} from "../server/index.ts";
 
 /** Synthetic high-visibility canaries used to prove zero secret/PII leakage. */
 export const BRAINTREE_TEST_CANARIES = Object.freeze({

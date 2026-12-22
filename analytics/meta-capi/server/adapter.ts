@@ -22,7 +22,7 @@ import {
   type MetaCapiCustomData,
   type MetaCapiEventPayload,
   type MetaCapiUserData,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const META_CAPI_PROVIDER_KIND = "meta_capi" as const;
 export const DEFAULT_META_CAPI_MAX_BATCH_SIZE = 1000;

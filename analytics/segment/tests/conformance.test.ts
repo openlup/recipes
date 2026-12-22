@@ -31,7 +31,7 @@ import {
   type FetchLike,
   type SegmentBatchRequestBody,
   type SegmentTrackRecord,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_RAW_EMAIL,
   FIXTURE_RAW_FIRST_NAME,
@@ -40,7 +40,7 @@ import {
   FIXTURE_RAW_POSTAL,
   FIXTURE_SAMPLE_EVENT,
   FIXTURE_WRITE_KEY,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const RECIPE_ROOT = resolve(THIS_DIR, "..");

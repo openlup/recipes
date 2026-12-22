@@ -15,7 +15,7 @@ import {
   decimalAmountToMinor,
   minorToMajorNumber,
   projectDpdStaticCapabilities,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   DPD_BASE_REQUEST,
   DPD_HAPPY_PAYLOAD,
@@ -23,7 +23,7 @@ import {
   FIXED_CLOCK_MS,
   createDpdFullSubject,
   createDpdScenarioHarness,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const RECIPE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -56,7 +56,7 @@ describe("recipes/shipping/dpd — Stage 1 & Stage 2 conformance + security inva
   it("performs zero ambient fetch/I/O on cold import and factory construction", async () => {
     const globalFetchSpy = vi.spyOn(globalThis, "fetch");
     try {
-      const mod = await import("../server/index.js");
+      const mod = await import("../server/index.ts");
       const injectedFetch = vi.fn(async () => {
         throw new Error("should not be called");
       });

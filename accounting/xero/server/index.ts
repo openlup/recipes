@@ -6,7 +6,7 @@ export {
   projectXeroStaticCapabilities,
   xeroDefaultCapabilities,
   type CreateXeroAdapterOptions,
-} from "./adapter.js";
+} from "./adapter.ts";
 export {
   XERO_API_ORIGIN,
   XERO_EGRESS_ORIGINS,
@@ -23,4 +23,4 @@ export {
   type XeroHttpClientOptions,
   type XeroManualJournalLine,
   type XeroManualJournalRef,
-} from "./client-contract.js";
+} from "./client-contract.ts";

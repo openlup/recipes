@@ -28,7 +28,7 @@ import {
   type AxiomEventRecord,
   type AxiomIngestResponse,
   type FetchLike,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_API_TOKEN,
   FIXTURE_CANARY_TOKEN,
@@ -37,7 +37,7 @@ import {
   FIXTURE_PII_EMAIL,
   FIXTURE_SAMPLE_EVENTS,
   FIXTURE_SERVICE,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const RECIPE_ROOT = resolve(THIS_DIR, "..");

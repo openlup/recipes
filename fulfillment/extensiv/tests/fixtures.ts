@@ -1,5 +1,5 @@
 import type { FulfillmentDispatchRequest } from "@openlup/platform/fulfillment/contracts";
-import { EXTENSIV_PROVIDER_REF, type ExtensivOrderRecord } from "../server/index.js";
+import { EXTENSIV_PROVIDER_REF, type ExtensivOrderRecord } from "../server/index.ts";
 
 export const FIXTURE_NOW_ISO = "2030-06-15T12:00:00.000Z";
 export const FIXTURE_EARLIER_ISO = "2030-06-15T11:30:00.000Z";

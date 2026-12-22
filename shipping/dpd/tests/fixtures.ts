@@ -12,7 +12,7 @@ import {
   createDpdCarrierRateAdapter,
   createDpdHttpClient,
   type DpdRatesResponse,
-} from "../server/index.js";
+} from "../server/index.ts";
 
 /** Synthetic high-visibility canaries used to prove zero secret/PII leakage. */
 export const DPD_TEST_CANARIES = Object.freeze({

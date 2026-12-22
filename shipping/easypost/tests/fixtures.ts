@@ -1,6 +1,6 @@
 import { CARRIER_RATE_QUOTE_CONTRACT_VERSION } from "@openlup/platform/shipping";
 import type { CarrierRateQuoteRequest } from "@openlup/platform/shipping/contracts";
-import type { EasyPostShipmentResponse } from "../server/index.js";
+import type { EasyPostShipmentResponse } from "../server/index.ts";
 
 export const EASYPOST_TEST_CANARIES = Object.freeze({
   apiKey: "ep-canary-alpha-marker",

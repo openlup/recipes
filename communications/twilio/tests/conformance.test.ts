@@ -23,7 +23,7 @@ import {
   twilioStaticCapabilities,
   verifyTwilioSignature,
   type TwilioWebhookEvent,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_ACCOUNT_SID,
   FIXTURE_FROM_E164,
@@ -36,7 +36,7 @@ import {
   SAMPLE_MARKETING_SMS_UNVERIFIED,
   SAMPLE_MARKETING_SMS_VERIFIED,
   SAMPLE_TRANSACTIONAL_SMS,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const RECIPE_ROOT = resolve(THIS_DIR, "..");

@@ -14,7 +14,7 @@ import {
   KlarnaTransportError,
   type KlarnaClient,
   type KlarnaOrderResource,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export interface KlarnaWebhookVerifierConfig {
   mode: "live" | "test";

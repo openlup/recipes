@@ -7,7 +7,7 @@ export {
   isValidDhlPostalCode,
   projectDhlStaticCapabilities,
   type DhlCarrierRateAdapterOptions,
-} from "./adapter.js";
+} from "./adapter.ts";
 export {
   DHL_API_ORIGIN,
   DHL_RATES_PATHS,
@@ -31,4 +31,4 @@ export {
   type DhlRatesRequest,
   type DhlRatesResponse,
   type DhlTransportErrorKind,
-} from "./client-contract.js";
+} from "./client-contract.ts";

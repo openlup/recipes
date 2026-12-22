@@ -10,12 +10,12 @@ import {
   XERO_PROVIDER_KIND,
   createXeroAdapter,
   createXeroHttpClient,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   buildXeroExportRecord,
   FIXTURE_SENSITIVE_CANARIES,
   FIXTURE_TENANT_ID,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 interface OutboxRecord {
   readonly exportKey: string;

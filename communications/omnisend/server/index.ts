@@ -5,13 +5,13 @@ export {
   OMNISEND_EVENTS_ENDPOINT,
   OmnisendTransportError,
   createOmnisendHttpClient,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 export type {
   OmnisendClient,
   OmnisendConsentPatchInput,
   OmnisendEventPayload,
   OmnisendHttpClientOptions,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export {
   OMNISEND_PROVIDER_KIND,
@@ -19,20 +19,20 @@ export {
   createOmnisendEcommerceEventsPort,
   omnisendStaticCapabilities,
   projectOmnisendStaticCapabilities,
-} from "./adapter.js";
+} from "./adapter.ts";
 export type {
   CreateOmnisendConsentPushPortOptions,
   CreateOmnisendEcommerceEventsPortOptions,
   OmnisendStaticCapabilities,
-} from "./adapter.js";
+} from "./adapter.ts";
 
 export {
   createOmnisendWebhookHandler,
   verifyOmnisendWebhookSignature,
-} from "./webhook.js";
+} from "./webhook.ts";
 export type {
   OmnisendWebhookEvent,
   OmnisendWebhookHandlerOptions,
   OmnisendWebhookRequest,
   OmnisendWebhookResponse,
-} from "./webhook.js";
+} from "./webhook.ts";

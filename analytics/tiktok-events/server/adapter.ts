@@ -22,7 +22,7 @@ import {
   type TikTokEventRecord,
   type TikTokEventsClient,
   type TikTokUserData,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const TIKTOK_EVENTS_PROVIDER_KIND = "tiktok_events" as const;
 export const DEFAULT_TIKTOK_EVENTS_MAX_BATCH_SIZE = 1000;

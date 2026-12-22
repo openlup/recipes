@@ -32,7 +32,7 @@ import {
   type UspsBaseRatesResponse,
   type UspsBaseRatesSearchRequest,
   type UspsEnvironment,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_CANARIES,
   FIXTURE_NOW_MS,
@@ -42,7 +42,7 @@ import {
   buildUspsEmptyRatesResponse,
   buildUspsMultiServiceRatesResponse,
   buildUspsTopLevelRatesResponse,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const RECIPE_ROOT = resolve(THIS_DIR, "..");
@@ -167,7 +167,7 @@ describe("recipes/shipping/usps — Stage 1 & 2 Conformance", () => {
     }) as typeof fetch;
 
     try {
-      const mod = await import("../server/index.js");
+      const mod = await import("../server/index.ts");
       expect(typeof mod.createUspsCarrierRateAdapter).toBe("function");
       expect(typeof mod.createUspsHttpClient).toBe("function");
       expect(typeof mod.createUspsOAuth2TokenManager).toBe("function");

@@ -27,7 +27,7 @@ import {
   type SageIntacctJournalEntryPayload,
   type SageIntacctObjectPayload,
   type SageIntacctObjectType,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const SAGE_INTACCT_PROVIDER_KIND = "sage_intacct" as const;
 export const SAGE_INTACCT_DEFAULT_JOURNAL_SYMBOL = "GJ" as const;

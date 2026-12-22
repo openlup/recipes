@@ -26,7 +26,7 @@ import {
   projectFlexportStaticCapabilities,
   type FlexportFetchLike,
   type FlexportOrderRecord,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_EARLIER_ISO,
   FIXTURE_NOW_ISO,
@@ -34,7 +34,7 @@ import {
   approveFixtureTrackingUrl,
   buildDispatchRequest,
   buildFlexportOrderPayload,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const RECIPE_ROOT = resolve(THIS_DIR, "..");

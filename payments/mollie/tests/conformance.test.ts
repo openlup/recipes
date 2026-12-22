@@ -17,7 +17,7 @@ import {
   MOLLIE_API_ORIGIN,
   MollieTransportError,
   projectMollieStaticCapabilities,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   buildMollieWebhookInput,
   createMollieSafetyFixture,
@@ -26,7 +26,7 @@ import {
   MOLLIE_TEST_OCCURRED_AT,
   MOLLIE_TEST_REDIRECT_URL,
   MOLLIE_TEST_WEBHOOK_URL,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const RECIPE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 

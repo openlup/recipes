@@ -9,7 +9,7 @@ import {
   LOB_US_VERIFICATIONS_PATH,
   createLobAddressValidationAdapter,
   type LobFetchLike,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_DELIVERABLE_INPUT,
   FIXTURE_DELIVERABLE_RESPONSE,
@@ -17,7 +17,7 @@ import {
   FIXTURE_MISSING_UNIT_RESPONSE,
   FIXTURE_UNDELIVERABLE_INPUT,
   FIXTURE_UNDELIVERABLE_RESPONSE,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 /**
  * Simulated adopter seam matching `owned/address-validation.ts` (`createOwnedAddressValidation`).

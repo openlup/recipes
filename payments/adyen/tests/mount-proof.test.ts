@@ -7,13 +7,13 @@ import {
 import {
   createAdyenHttpClient,
   createAdyenPaymentAdapter,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   ADYEN_TEST_CANARIES,
   ADYEN_TEST_MERCHANT_ACCOUNT,
   ADYEN_TEST_RETURN_URL,
   buildSignedAdyenWebhook,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 /**
  * Stage 3 Real-Flow Mount Proof (provider recipe contract, four-stage proof):

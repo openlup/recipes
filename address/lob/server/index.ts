@@ -5,7 +5,7 @@ export {
   LobClientError,
   assertValidLobApiKey,
   createLobHttpClient,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 export type {
   CreateLobHttpClientOptions,
   LobClient,
@@ -16,7 +16,7 @@ export type {
   LobUsVerificationRequestPayload,
   LobUsVerificationResponsePayload,
   LobVerifyUsAddressParams,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 export {
   LOB_PROVIDER_KIND,
   LOB_STATIC_CAPABILITIES,
@@ -24,5 +24,5 @@ export {
   mapLobDeliverability,
   normalizeLobUsVerification,
   projectLobStaticCapabilities,
-} from "./adapter.js";
-export type { LobAddressValidationAdapterOptions } from "./adapter.js";
+} from "./adapter.ts";
+export type { LobAddressValidationAdapterOptions } from "./adapter.ts";

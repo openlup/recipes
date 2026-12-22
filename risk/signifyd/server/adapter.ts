@@ -25,7 +25,7 @@ import {
   type SignifydFetchLike,
   type SignifydOutcomeEndpoint,
   type SignifydProductPayload,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const SIGNIFYD_PROVIDER_KIND = "signifyd" as const;
 

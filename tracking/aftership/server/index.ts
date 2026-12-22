@@ -6,7 +6,7 @@ export {
   AfterShipClientError,
   assertValidAfterShipApiKey,
   createAfterShipHttpClient,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 export type {
   AfterShipCheckpointPayload,
   AfterShipClient,
@@ -18,7 +18,7 @@ export type {
   AfterShipLookupTrackingParams,
   AfterShipTrackingPayload,
   CreateAfterShipHttpClientOptions,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 export {
   AFTERSHIP_PROVIDER_KIND,
   AFTERSHIP_STATIC_CAPABILITIES,
@@ -28,9 +28,9 @@ export {
   normalizeAfterShipWebhookEvent,
   projectAfterShipStaticCapabilities,
   verifyAfterShipWebhook,
-} from "./adapter.js";
+} from "./adapter.ts";
 export type {
   AfterShipCarrierTrackingAdapterOptions,
   AfterShipWebhookNormalizationResult,
   VerifyAfterShipWebhookInput,
-} from "./adapter.js";
+} from "./adapter.ts";

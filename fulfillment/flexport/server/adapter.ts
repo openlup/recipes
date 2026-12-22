@@ -28,7 +28,7 @@ import {
   type FlexportClient,
   type FlexportCreateOrderPayload,
   type FlexportOrderRecord,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const FLEXPORT_PROVIDER_REF = "flexport" as const;
 export const FLEXPORT_MAPPER_VERSION = "flexport-logistics-rest-v1" as const;

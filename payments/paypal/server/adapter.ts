@@ -19,8 +19,8 @@ import {
   type PayPalCreateOrderRequest,
   type PayPalMode,
   type PayPalOrderResource,
-} from "./client-contract.js";
-import { createPayPalWebhookVerifier, mapPayPalRefusal } from "./webhook.js";
+} from "./client-contract.ts";
+import { createPayPalWebhookVerifier, mapPayPalRefusal } from "./webhook.ts";
 
 export interface PayPalPaymentAdapterConfig {
   /** Narrow structural client (use createPayPalHttpClient for zero-SDK REST v2). */

@@ -8,7 +8,7 @@ import {
   createPayPalHttpClient,
   createPayPalPaymentAdapter,
   PAYPAL_API_ORIGINS,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   buildPayPalWebhookInput,
   PAYPAL_TEST_CANARIES,
@@ -16,7 +16,7 @@ import {
   PAYPAL_TEST_OCCURRED_AT,
   PAYPAL_TEST_RETURN_URL,
   PAYPAL_TEST_WEBHOOK_ID,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 /**
  * Stage 3 Real-Flow Mount Proof (provider recipe contract):

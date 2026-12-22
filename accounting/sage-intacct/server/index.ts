@@ -9,7 +9,7 @@ export {
   sageIntacctDefaultCapabilities,
   type CreateSageIntacctAdapterOptions,
   type SageIntacctDocumentMode,
-} from "./adapter.js";
+} from "./adapter.ts";
 export {
   SAGE_INTACCT_AR_ADJUSTMENT_PATH,
   SAGE_INTACCT_AR_INVOICE_PATH,
@@ -33,4 +33,4 @@ export {
   type SageIntacctObjectPayload,
   type SageIntacctObjectType,
   type SageIntacctRecordRef,
-} from "./client-contract.js";
+} from "./client-contract.ts";

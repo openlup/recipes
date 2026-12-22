@@ -8,7 +8,7 @@ export {
   zohoBooksDefaultCapabilities,
   type CreateZohoBooksAdapterOptions,
   type ZohoBooksDocumentMode,
-} from "./adapter.js";
+} from "./adapter.ts";
 export {
   ZOHO_BOOKS_DATA_CENTERS,
   ZOHO_BOOKS_EGRESS_ORIGINS,
@@ -30,4 +30,4 @@ export {
   type ZohoBooksRegionOrigins,
   type ZohoBooksResourceKind,
   type ZohoBooksResourcePayload,
-} from "./client-contract.js";
+} from "./client-contract.ts";

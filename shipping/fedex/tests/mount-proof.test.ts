@@ -18,12 +18,12 @@ import {
   FEDEX_RATE_QUOTES_URLS,
   createFedExCarrierRateAdapter,
   createFedExHttpClient,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FEDEX_HAPPY_PAYLOAD,
   FEDEX_TEST_CANARIES,
   buildFedExOAuthTokenPayload,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const AT = "2030-06-15T12:00:00.000Z";
 

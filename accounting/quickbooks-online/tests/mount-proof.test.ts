@@ -10,12 +10,12 @@ import {
   QBO_PROVIDER_KIND,
   createQuickBooksOnlineAdapter,
   createQuickBooksOnlineHttpClient,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   buildQuickBooksExportRecord,
   FIXTURE_REALM_ID,
   FIXTURE_SENSITIVE_CANARIES,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 interface OutboxRecord {
   readonly exportKey: string;

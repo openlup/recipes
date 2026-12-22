@@ -3,7 +3,7 @@ export {
   projectShipMonkStaticCapabilities,
   shipmonkFulfillmentCapabilities,
   type CreateShipMonkFulfillmentAdapterOptions,
-} from "./adapter.js";
+} from "./adapter.ts";
 export {
   SHIPMONK_ORIGINS,
   ShipMonkTransportError,
@@ -18,7 +18,7 @@ export {
   type ShipMonkHttpClientOptions,
   type ShipMonkOrderRecord,
   type ShipMonkShipmentRecord,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 export {
   SHIPMONK_MAPPER_VERSION,
   SHIPMONK_PROVIDER_REF,
@@ -30,4 +30,4 @@ export {
   sanitizeTrackingUrl,
   type MappedShipMonkStatus,
   type ShipMonkWebhookVerifierOptions,
-} from "./webhook.js";
+} from "./webhook.ts";

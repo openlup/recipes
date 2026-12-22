@@ -8,7 +8,7 @@ export {
   projectOtelOtlpStaticCapabilities,
   type CreateOtelOtlpTelemetryAdapterOptions,
   type OtlpSignalPayloads,
-} from "./adapter.js";
+} from "./adapter.ts";
 export {
   OtelOtlpClientError,
   assertValidCollectorOrigin,
@@ -29,4 +29,4 @@ export {
   type OtlpNumberDataPoint,
   type OtlpResource,
   type OtlpSpan,
-} from "./client-contract.js";
+} from "./client-contract.ts";

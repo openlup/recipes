@@ -22,7 +22,7 @@ import {
   OmnisendTransportError,
   type OmnisendClient,
   type OmnisendEventPayload,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const OMNISEND_PROVIDER_KIND = "omnisend" as const;
 const CONTROL_CHAR_PATTERN = /[\r\n\p{Cc}\p{Cf}]/u;

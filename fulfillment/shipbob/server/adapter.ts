@@ -26,7 +26,7 @@ import {
   type ShipBobClient,
   type ShipBobCreateOrderPayload,
   type ShipBobOrderRecord,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 import {
   SHIPBOB_MAPPER_VERSION,
   SHIPBOB_PROVIDER_REF,
@@ -35,7 +35,7 @@ import {
   deterministicEvidenceReference,
   mapShipBobStatus,
   resolveShipBobAggregateShipmentStatus,
-} from "./webhook.js";
+} from "./webhook.ts";
 
 const SAFE_REF_REGEX = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/u;
 const NUMERIC_ID_REGEX = /^[0-9]{1,20}$/u;

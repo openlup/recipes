@@ -25,7 +25,7 @@ import {
   projectCustomerIoStaticCapabilities,
   resolveCustomerIoTrackOrigin,
   type CustomerIoWebhookEvent,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_AUDIENCE,
   FIXTURE_BINDING,
@@ -38,7 +38,7 @@ import {
   SAMPLE_CONSENT_WITHDRAW_SMS,
   SAMPLE_ORDER_PAID_EXPORT,
   SAMPLE_REFUSED_EXPORT,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const RECIPE_ROOT = resolve(THIS_DIR, "..");

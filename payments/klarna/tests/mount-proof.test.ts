@@ -7,12 +7,12 @@ import {
 import {
   createKlarnaHttpClient,
   createKlarnaPaymentAdapter,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   buildKlarnaWebhookInput,
   KLARNA_TEST_CANARIES,
   KLARNA_TEST_OCCURRED_AT,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 /**
  * Stage 3 Real-Flow Mount Proof for payments/klarna.

@@ -8,8 +8,8 @@ export {
   createMolliePaymentAdapter,
   molliePaymentCapabilities,
   projectMollieStaticCapabilities,
-} from "./adapter.js";
-export type { MolliePaymentAdapterConfig } from "./adapter.js";
+} from "./adapter.ts";
+export type { MolliePaymentAdapterConfig } from "./adapter.ts";
 
 export {
   MOLLIE_API_ORIGIN,
@@ -21,7 +21,7 @@ export {
   minorToMajorString,
   resolveCurrencyExponent,
   toSafeDiagnosticCode,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 export type {
   MollieAmount,
   MollieClient,
@@ -35,12 +35,12 @@ export type {
   MollieRefundResource,
   MollieRequestOptions,
   MollieSequenceType,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export {
   createMollieWebhookVerifier,
   deriveMollieFailureHints,
   mapMollieRefusal,
   parseStrictMollieMoney,
-} from "./webhook.js";
-export type { MollieWebhookVerifierConfig } from "./webhook.js";
+} from "./webhook.ts";
+export type { MollieWebhookVerifierConfig } from "./webhook.ts";

@@ -10,7 +10,7 @@ import {
   OMNISEND_EVENTS_ENDPOINT,
   createOmnisendConsentPushPort,
   createOmnisendEcommerceEventsPort,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_AUDIENCE,
   FIXTURE_BINDING,
@@ -18,7 +18,7 @@ import {
   FIXTURE_SENSITIVE_CANARIES,
   SAMPLE_CONSENT_GRANT_EMAIL,
   SAMPLE_ORDER_PAID_EXPORT,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 function createMountedMarketingSyncSeam(ports: {
   readonly events: EcommerceEventsPort | null;

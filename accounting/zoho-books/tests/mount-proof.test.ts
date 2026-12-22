@@ -10,12 +10,12 @@ import {
   createZohoBooksAdapter,
   createZohoBooksHttpClient,
   resolveZohoTokenUrl,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   buildZohoBooksExportRecord,
   FIXTURE_ORG_ID,
   FIXTURE_SENSITIVE_CANARIES,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 interface OutboxRecord {
   readonly exportKey: string;

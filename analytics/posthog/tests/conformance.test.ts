@@ -31,7 +31,7 @@ import {
   type FetchLike,
   type PostHogBatchRequestBody,
   type PostHogEventRecord,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_API_KEY,
   FIXTURE_RAW_EMAIL,
@@ -40,7 +40,7 @@ import {
   FIXTURE_RAW_PHONE,
   FIXTURE_RAW_POSTAL,
   FIXTURE_SAMPLE_EVENT,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const RECIPE_ROOT = resolve(THIS_DIR, "..");

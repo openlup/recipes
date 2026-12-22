@@ -17,7 +17,7 @@ export {
   type NumeralMarketPack,
   type NumeralRegistrationRecord,
   type NumeralStaticTaxCapabilities,
-} from "./adapter.js";
+} from "./adapter.ts";
 
 export {
   NUMERAL_API_VERSION,
@@ -39,7 +39,7 @@ export {
   type NumeralRefundRequest,
   type NumeralTransactionResponse,
   type NumeralUsAddress,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export {
   buildNumeralCommitReference,
@@ -50,4 +50,4 @@ export {
   fractionalRateToPercentString,
   getCurrencyExponent,
   taxTaggedDigest,
-} from "./digests.js";
+} from "./digests.ts";

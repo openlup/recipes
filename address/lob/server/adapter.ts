@@ -16,7 +16,7 @@ import {
   type LobClient,
   type LobFetchLike,
   type LobUsVerificationResponsePayload,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const LOB_PROVIDER_KIND = "lob" as const;
 

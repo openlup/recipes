@@ -22,7 +22,7 @@ export {
   type UpsRateShopResponse,
   type UpsRatedShipment,
   type UpsTransportErrorKind,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export {
   UPS_CARRIER_CODE,
@@ -33,4 +33,4 @@ export {
   projectUpsStaticCapabilities,
   upsCarrierRateCapabilities,
   type UpsCarrierRateAdapterOptions,
-} from "./adapter.js";
+} from "./adapter.ts";

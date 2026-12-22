@@ -8,8 +8,8 @@ export {
   createPayPalPaymentAdapter,
   paypalPaymentCapabilities,
   projectPayPalStaticCapabilities,
-} from "./adapter.js";
-export type { PayPalPaymentAdapterConfig } from "./adapter.js";
+} from "./adapter.ts";
+export type { PayPalPaymentAdapterConfig } from "./adapter.ts";
 
 export {
   assertPayPalCredentials,
@@ -21,7 +21,7 @@ export {
   PayPalTransportError,
   resolveCurrencyExponent,
   toSafeDiagnosticCode,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 export type {
   PayPalAmount,
   PayPalCaptureResource,
@@ -41,12 +41,12 @@ export type {
   PayPalRequestOptions,
   PayPalWebhookSignatureVerificationRequest,
   PayPalWebhookSignatureVerificationResponse,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export {
   createPayPalWebhookVerifier,
   derivePayPalFailureHints,
   mapPayPalRefusal,
   parseStrictPayPalMoney,
-} from "./webhook.js";
-export type { PayPalWebhookVerifierConfig } from "./webhook.js";
+} from "./webhook.ts";
+export type { PayPalWebhookVerifierConfig } from "./webhook.ts";

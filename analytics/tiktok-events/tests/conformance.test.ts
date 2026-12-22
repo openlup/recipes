@@ -29,7 +29,7 @@ import {
   projectTikTokEventsStaticCapabilities,
   type FetchLike,
   type TikTokEventsRequestBody,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_ACCESS_TOKEN,
   FIXTURE_PIXEL_CODE,
@@ -37,7 +37,7 @@ import {
   FIXTURE_RAW_PHONE,
   FIXTURE_SAMPLE_EVENT,
   FIXTURE_TEST_EVENT_CODE,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const RECIPE_ROOT = resolve(THIS_DIR, "..");

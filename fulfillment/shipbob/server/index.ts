@@ -3,7 +3,7 @@ export {
   projectShipBobStaticCapabilities,
   shipbobFulfillmentCapabilities,
   type CreateShipBobFulfillmentAdapterOptions,
-} from "./adapter.js";
+} from "./adapter.ts";
 export {
   SHIPBOB_ORIGINS,
   ShipBobTransportError,
@@ -21,7 +21,7 @@ export {
   type ShipBobShipmentRecord,
   type ShipBobShipmentTracking,
   type ShipBobTokenSupplier,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 export {
   SHIPBOB_MAPPER_VERSION,
   SHIPBOB_PROVIDER_REF,
@@ -34,4 +34,4 @@ export {
   sanitizeTrackingUrl,
   type MappedShipBobStatus,
   type ShipBobWebhookVerifierOptions,
-} from "./webhook.js";
+} from "./webhook.ts";

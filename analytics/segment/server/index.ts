@@ -7,7 +7,7 @@ export {
   mapConversionEventToSegmentRecord,
   projectSegmentStaticCapabilities,
   type CreateSegmentConversionAdapterOptions,
-} from "./adapter.js";
+} from "./adapter.ts";
 export {
   SEGMENT_ALLOWED_DEFAULT_ORIGINS,
   SEGMENT_EU_ORIGIN,
@@ -25,4 +25,4 @@ export {
   type SegmentTrackContext,
   type SegmentTrackProperties,
   type SegmentTrackRecord,
-} from "./client-contract.js";
+} from "./client-contract.ts";

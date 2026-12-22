@@ -43,12 +43,12 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:c7095475c6439a991016854bd4e5b73d2e4501ab041441094ede4c2a4d4d84cb",
         "recipe.json": "sha256:b376fd9738745e9d59646b5bd10eced31bb8f3112f23a073c8cf1da527d0e98d",
-        "server/adapter.ts": "sha256:e29196de01472b7ba0c9f18abd51f6d2451fcb5e7f8b2b61325fcaf7b3c76092",
+        "server/adapter.ts": "sha256:1ff85233d7c00e3bd304a3d8cf4f44bb552e08b5ced12b775f27844aa2c9bec5",
         "server/client-contract.ts": "sha256:6e347ab0d6772726a28f91a2e28c927dc92cb437c6649985c96271223d39204c",
-        "server/index.ts": "sha256:6f35edcf060f74ecfdfcddc46aacd73357c851e0ce19af1ea8036cce5f465e56",
-        "tests/conformance.test.ts": "sha256:5fb2c84d49dd5dcb8a57a48c3e760339fb2e4e60df51797188e606925ea87a31",
+        "server/index.ts": "sha256:8a8b2d73c304d51a88a3ea10384e6bee42ded0b63915c27f120a586da67c7242",
+        "tests/conformance.test.ts": "sha256:ba3017c8fe2ae0a82f13f4d079de07e92467ddf1ea90c9439dcc4d2caec86c97",
         "tests/fixtures.ts": "sha256:f86276095fe30c6f0c16490e6d67ece90501991d954c998703509b71ec2a2715",
-        "tests/mount-proof.test.ts": "sha256:a249419b4b3c95adced35741b9a72b0a4f3947f2d968b85b885a3664fd486428"
+        "tests/mount-proof.test.ts": "sha256:fd53478cbbf2cb12d9355c35daa6585a42c442a3819914f20e7e06afb1ddd223"
       }
     },
     {
@@ -94,12 +94,12 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:67947d15837592be0771d06b8d69fc7fd3cb1438702eecde5cd59d19de596e79",
         "recipe.json": "sha256:45d409955d90addef85740602b848d0408017559e28107ed476ca29bf908993f",
-        "server/adapter.ts": "sha256:1379482955539608a1b171fbda78814857d65d7d0349eb5b7e2dbaed39157b35",
+        "server/adapter.ts": "sha256:202f34ea398d362bc9306c390f9796b9cf216e4404ae96536157b1e0d7c28954",
         "server/client-contract.ts": "sha256:955f3b708ae22818de7a9671fb19e165fdda071ccbd99f1ce8064411b36ce71b",
-        "server/index.ts": "sha256:994d901da0b27dc62b92e18fc68ef2e2b2142dac41dfa8dfe55fe848611a88d8",
-        "tests/conformance.test.ts": "sha256:a2a537732e1b4aac91a58368c145a58618a3b44eb32f8ce9f4751c01078a37aa",
+        "server/index.ts": "sha256:50bbfa603a94b9399abf74c720b379cb22ab8ec31a09078d2c8af024d8f8cd62",
+        "tests/conformance.test.ts": "sha256:f00dcb99f65de5030d0f335b5c9d62c2fa4b104397416dc2d0f360cbc9f6b63d",
         "tests/fixtures.ts": "sha256:aed571c031a474dfc78bbff34300b2e4b601bea2b14f411a11e222bc6554460e",
-        "tests/mount-proof.test.ts": "sha256:1026bbd8659cd6a4b76a051aceb59dd1f2c20125756da3a6f399cde7d05fd756"
+        "tests/mount-proof.test.ts": "sha256:279791a1e871219e93739d9e862b474d12945b07d9f2422fb985ba37208a1010"
       }
     },
     {
@@ -145,12 +145,12 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:ad5f9562e82f658fbdf039dc422230724b2722eefcf3678fd249bd08211f1e84",
         "recipe.json": "sha256:60e62995259bd22887ec34567afd86d2ee81dda02a6e25556b6886b34dba99c6",
-        "server/adapter.ts": "sha256:d3f0607754ba1b7ee53cf61021cde24991fe6b7df42b4f36bab61929837b4b20",
+        "server/adapter.ts": "sha256:be2e64b95708bc931708f404bf9459bc13210393f88d0e12cd6912d949c1d5bf",
         "server/client-contract.ts": "sha256:614e941ec18acb673b10da9932142d55be31b62384606d364c75aedd35368a39",
-        "server/index.ts": "sha256:40bffa1eb779aed1d08701f2b4ca0f2737dc7b4402b1ce8331d43260ce3c1dc9",
-        "tests/conformance.test.ts": "sha256:3284b2096a5d0e45028c033a3e2d11456c4fe621c0ce8365fd1da57c03df639c",
+        "server/index.ts": "sha256:8950ba9072c40d1ee56d8cebd9205df2926571b97e1f23a2b7a98fddeb83bdb4",
+        "tests/conformance.test.ts": "sha256:643ced9fe841dd371e964f402a545dc840c98b2548151787fc4d248e840d8380",
         "tests/fixtures.ts": "sha256:994f21fc268d6685eeb2d3f6abcbec00b161ccafec116e9a27e94ca83056479d",
-        "tests/mount-proof.test.ts": "sha256:ec0eb60c3926aa3a8a2787d3d57fa585419a2abd91daa4764361f628516d60f9"
+        "tests/mount-proof.test.ts": "sha256:190356a6659961fae165cfb129f48d1f91361c7506bc4354c3b1259af6009efa"
       }
     },
     {
@@ -196,12 +196,12 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:b3b37822ce3dbcbd0b13a30cddb5d737f04ebee6820f1b94c9edeca481ee57eb",
         "recipe.json": "sha256:7832cf937b9ab345c3f25faa2c94818866893da9f464641bc28a6a12b287185a",
-        "server/adapter.ts": "sha256:dcd0f4c99c917aed3cad6d0487045e5469afd9f22532af272df73d9b7be5f3fb",
+        "server/adapter.ts": "sha256:22db809082d3d8ad48fc87af58017d6950daeb6556befcaabdc951cc32c7161e",
         "server/client-contract.ts": "sha256:730aea88c23e043c1a595d76f32385e1f596b02949e5acbc73ff5c0b2758d65d",
-        "server/index.ts": "sha256:abdb7c6da04ac033bae24c43b9008ae2b01f427674b29271c9c68830a925c51b",
-        "tests/conformance.test.ts": "sha256:03cd7938017f79b592c6d7e95562e302f0cc1681e410197cf87ec85f70d0af8d",
+        "server/index.ts": "sha256:e5ec637000327f69d9fb2db32eeec469d50236ddb9582dba20abd5c66f6e6d96",
+        "tests/conformance.test.ts": "sha256:3ea96cef1f927ec90c3f2c54e6836b295680d46f82363dd447471dd0532fe691",
         "tests/fixtures.ts": "sha256:5543118cbc6cafa70f9f4e6cf00793f0aebaa76bf812d3879b7a81a2267dd827",
-        "tests/mount-proof.test.ts": "sha256:7335401233e5a4b51da6685656f94b822364c66ceef98ed31aed7f98b8f051f8"
+        "tests/mount-proof.test.ts": "sha256:1ae0eaa580aca49a17ab081654c6ffd1eabdae53433b8dfda0538baaf993747c"
       }
     },
     {
@@ -248,12 +248,12 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:78a8c425265faf722ae3f1e01f1301d474ce8d11ad70050e2f1ed89de2452d46",
         "recipe.json": "sha256:6d429f39f83c7738f06f8ac69b803663d041b7ca4f438090b554716c2a59ef0a",
-        "server/adapter.ts": "sha256:46926b51209da48eb338d4c474f514e21a4b69e9e5e59aef4ec6797c40b127c6",
+        "server/adapter.ts": "sha256:1c6f1ea31f0f2f9729e419abd8fa3185bfc6790240e16c8ec81dbdab74dfe463",
         "server/client-contract.ts": "sha256:24add7b586dd00d10f12be731ae94dc09cea820ded166e0d87d2853b423e0ccd",
-        "server/index.ts": "sha256:5ae717d9959a126b10dba8b95e17dc4ed37d533fe08149980e9789938d76c9a4",
-        "tests/conformance.test.ts": "sha256:08b919354b6a8ef860455d30282ef3379a5718c4e0fe70a76297d1354cd8fc97",
+        "server/index.ts": "sha256:3c6d1c00220f2ac8c85c9c447dd5c446ec6075a2f2a372a40b5b90be04221c2f",
+        "tests/conformance.test.ts": "sha256:a8cd49748458c1e32c18f5ee8bae171c0451987ada6d546cab52fe40948c2ffb",
         "tests/fixtures.ts": "sha256:939687e734d11b997d59383977277833246776ad806e50721efe0467bcededac",
-        "tests/mount-proof.test.ts": "sha256:4bdb01b1c858b55424e1e12ca6a1cb828b874480dbfeea3afd90c18551f69af6"
+        "tests/mount-proof.test.ts": "sha256:bd73f486dce8db9b7c1ef497c3a5c375aff316867f35dd1e9cc6ad64810f06fa"
       }
     },
     {
@@ -292,12 +292,12 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:47fb6e367fba9c93f854da083cb54f8218f524c265713a07dc8f1365b39380a3",
         "recipe.json": "sha256:4a740418a234c8456d6b55538077f9248107fd044704f8fdfa7aa879e02f8824",
-        "server/adapter.ts": "sha256:e5264fbc1a81ebc9c53ad4acfe909fbc4152ec39cc563cf2897c2d4d98a4bd17",
+        "server/adapter.ts": "sha256:4d0401cc5847095174bbe47c66d3a9d83f09d91aa7526878519f38fb04a98a7a",
         "server/client-contract.ts": "sha256:278eeb5d3a1f5df4c55e0a3f0f5f488e3350b39d9626440bf6a9e726ec7a65d3",
-        "server/index.ts": "sha256:33e71d64d9e488c199599fd3d0102992a413e84a6fc5c22ea37e5bfe43608712",
-        "tests/conformance.test.ts": "sha256:4f3b9be6b35fe4fc2ce1b16fa234a5acebde2d6a0b0e560a2487db361914747f",
-        "tests/fixtures.ts": "sha256:c01725c828e49582d8d2289608b01da4960942fcb5ea7c20146b92eebf6c063b",
-        "tests/mount-proof.test.ts": "sha256:a8c78bd4ae5b1f928b7a76708962a3edbb572223afd814f88f39073271ec857e"
+        "server/index.ts": "sha256:bc6def5f4734ee32d7888d7f2ebc399adc707de172db3fb37c9c42256a63f223",
+        "tests/conformance.test.ts": "sha256:db114477d0f01f1dc5d441a9a68cd28e1bc48692219ff69630b36f04f2b64ae1",
+        "tests/fixtures.ts": "sha256:69a50ff6f47fe54a44ba11ab2a75dd98a5001d853776a8987b65ac778f4403ed",
+        "tests/mount-proof.test.ts": "sha256:4959a5fac68105a6e835454897b062b8c41022e74be7741092132fb9179eefb4"
       }
     },
     {
@@ -341,12 +341,12 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:3211774d7f08ebc7590048ed1bc376995e6c164b839d30fda2a71a4633fd6448",
         "recipe.json": "sha256:cf98f00753da1bcb0c6aea0da7d3426ec7b3125ac0fa6e514f9e0f6fd9d82270",
-        "server/adapter.ts": "sha256:f6e8f26522b334e3b6558504a9de7dac52e7638e3fb34202c6be890e9f60b533",
+        "server/adapter.ts": "sha256:8c8af11ab73dbf5e03aa920a8b6b6e7f704fe662c8afd8c77988887ff26e62b8",
         "server/client-contract.ts": "sha256:e26b0b8c94704d07ef95160329fb7046c800ade534ddf50be22550f5ba6d2b7e",
-        "server/index.ts": "sha256:e811c73bbd6b7a57819e7f6ee2995b9726a7cb5d1924db05d1e03d6aac20340d",
-        "tests/conformance.test.ts": "sha256:2ada3345dd0f1b350e25e283eb8638e1b01af231c3dfced2e5f26415d9f049ce",
+        "server/index.ts": "sha256:3e0dea11eb244e961916ae6f838fd6d319025e1960f21676622ab9f2d5312f55",
+        "tests/conformance.test.ts": "sha256:e7889d099c0a3650d3ca8f44d832121a53a1623f8f1741a4653f95e6839bf39e",
         "tests/fixtures.ts": "sha256:0a92d1bff4dead95edd269c8b0448fabd49899d031d36f9c30e1eb4d1f3db81e",
-        "tests/mount-proof.test.ts": "sha256:30f74a093b9617883063f7c5a182ef47b70efa9ccce9709f4123eb09c9640e7d"
+        "tests/mount-proof.test.ts": "sha256:06e27654aff34848de3cb09bd759c1fdd37a20d4e8e399907edb2dec4489d6d7"
       }
     },
     {
@@ -390,12 +390,12 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:1a0375a84efe54a1104272cbcceb7c9b96822aab9969ff93dae6eb5084846026",
         "recipe.json": "sha256:bbfa0f0a36c1a0632745e4782382bd80a8ecf5f1d3012700f5963239308c9d10",
-        "server/adapter.ts": "sha256:cd1a2429b158c39d8381ae8630605e12b50b1bdd5b17220aa09a09d505dff0f8",
+        "server/adapter.ts": "sha256:7c27d98673968a16d2db7bd0b2b73aa0883de65ccc16347980404261dfeeac37",
         "server/client-contract.ts": "sha256:9e2fd5ddb3f7b3f44aeb7482208142c52528a0402809f9390571c483cdc93559",
-        "server/index.ts": "sha256:095876abe9bea7dfb0c892a89268be5d77e66c64f748b22d30cf125c5ace43a3",
-        "tests/conformance.test.ts": "sha256:06067866b5f3f8ede381b4811995e8ce301a988335c8a03d1cd3332bfe56b332",
+        "server/index.ts": "sha256:09d37af833a086f9e46ea28187144030d7ed0a16cdca5093d2b2aeaffd215ef9",
+        "tests/conformance.test.ts": "sha256:513bf68fe29635205e02642adfd4159eca13f285a104198e31097e218fbe3ef2",
         "tests/fixtures.ts": "sha256:c5c7642b44752ec534c2f55181aec09b20dbf99bab3849b53225bd27ef285c00",
-        "tests/mount-proof.test.ts": "sha256:6ada0c70a138bc4322ea74ddf3450fa92cf26a484296cad857daac9da49bfbac"
+        "tests/mount-proof.test.ts": "sha256:0711eff521a90c858ec56209a047bfbda04e468d28f966779d9eff7108962d8d"
       }
     },
     {
@@ -439,12 +439,12 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:b5a3f2b25f1189074647100c042e399335b56ba0cceb52e74120464bf4b0dc4f",
         "recipe.json": "sha256:9235f8cc0fa639d47e0ca226673c92e1d856ccbc55337c0b8f561887445b4b94",
-        "server/adapter.ts": "sha256:a64260508e803459e49c0aeecfdc99fab6257108e0945d1fe2cd30f580dc99d8",
+        "server/adapter.ts": "sha256:4e2e486eb1d3088b25b2d93a8b099720ac64a20871c9c8b3511399b30542648c",
         "server/client-contract.ts": "sha256:85d3b62d241b515274dee93b396d54873864e13ea4efdc4d72479fb242927f15",
-        "server/index.ts": "sha256:4b1c1b340a4e8e9c7337f77ac4a8d272193ab6f35d0852a555263ef1a68ff014",
-        "tests/conformance.test.ts": "sha256:142731b7c1277c584189edfcfb687109494d82eb8935f9da3eaa543ad3caf828",
+        "server/index.ts": "sha256:4f86f657afde57b5b32f89bd41258efb0ec4236d437ff524c36226d503f3399e",
+        "tests/conformance.test.ts": "sha256:f2c9d959c93ea6874035dabf1a70f1472dffd5a150ed608aa6fb4029d0143d27",
         "tests/fixtures.ts": "sha256:e38db9cae8ddb04e8ea743030bb9cb444063fc7f9a362a252b105232979de3b2",
-        "tests/mount-proof.test.ts": "sha256:fe83581eeb5bf554603938bde788355ae86e0857ab97fcf7e0763e9bdc308780"
+        "tests/mount-proof.test.ts": "sha256:dcd51876c96397c0da0179fef6027ac6d9d1e3b3750bfcbe116df1d1446ff115"
       }
     },
     {
@@ -488,12 +488,12 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:7dc07c4e09c7fe50c560076647e5de0a52f6bb0a013b2768a8bdeabafd05baad",
         "recipe.json": "sha256:fca6af0ef170eb478c73c1af1d847cea270ecdd21950484b3324998ddd43a461",
-        "server/adapter.ts": "sha256:589e6ecd367c836e711423c9acf362f4594f0702722ca641ba9754a4af1a19ac",
+        "server/adapter.ts": "sha256:1c2e209cf794bbcdd72877f671ed612c053becfdce6738cff1259bc8e736425b",
         "server/client-contract.ts": "sha256:74445a9fad429a97c003ffc0dfe2049aa6177afe99e3d733b90cb29f303ae9f8",
-        "server/index.ts": "sha256:72249f2569a8933fb0803669a5240e8b71ea644e53c072459eafb4f7f2c4e858",
-        "tests/conformance.test.ts": "sha256:5a5c81b8ac155b72c340f42c0607fda99ed37cf3db0f70c22456656d37af4ded",
+        "server/index.ts": "sha256:154b6dbf88e210596984e80f509b724bd892658e52fc70a2a2142d97dac5b980",
+        "tests/conformance.test.ts": "sha256:68b14d0e263d3998b5cce524c3fbcb9038e80f20eb83bfd1837b4202dbe3bc98",
         "tests/fixtures.ts": "sha256:31985047c444cdfcf3d070ec9a41793b719dfeec0fb99c8fcd581b54fb339ba2",
-        "tests/mount-proof.test.ts": "sha256:1b88b31a5e89b5657e2582eeaac78dd3bc93338dc988aea3ac43032b6f971397"
+        "tests/mount-proof.test.ts": "sha256:ce8c64206f226540c5f58942e1f3a5d15f8b61aa4495d5f8e0e5e39a634138d4"
       }
     },
     {
@@ -537,12 +537,12 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:293763bf28b7f512e0b9f457253a0d27d65a6b1986c06fe8df93c9556aaa42be",
         "recipe.json": "sha256:982632f541514cadc7878df0db1fbdc0fdd446ecaee1f6a77c8c900f3df92847",
-        "server/adapter.ts": "sha256:c77bb4cfeb8a2b01aa2ab83cbe19631c6e297f8c5403d39115f26ff9e2a5330c",
+        "server/adapter.ts": "sha256:4aa375276f41d9cdb3afa0a88f13edc2adb46518485b29b4a510b276089982d2",
         "server/client-contract.ts": "sha256:1d376448e0d3f0a11c07008e1eb5cfc9c7a6683d30d2c60762b2fd9d3bf2d29d",
-        "server/index.ts": "sha256:64bcf6c2da4d39e6ac5ad71436ff40e38c9c2cd0305463301f391d3191e31a53",
-        "tests/conformance.test.ts": "sha256:544f1a2d29307600b0ce9f388192267be8d75d1feff78017da7b73d513b0d299",
+        "server/index.ts": "sha256:d5d2045db6e4ab663baa823dfe0602bd20f2fec00715dcdabbb01d371588f513",
+        "tests/conformance.test.ts": "sha256:83ee8b280ffd9a1b205c9f6bcef0734439821fe84db9bfe687fc462707bbd3f1",
         "tests/fixtures.ts": "sha256:20566c03ea6365b4f6556b43d36a5a32cb316eb1b6fad2953e63c1001b8fa7c7",
-        "tests/mount-proof.test.ts": "sha256:ac2751245514e162bf88d0003c70ce8d6664487f963409e475d50c861e971185"
+        "tests/mount-proof.test.ts": "sha256:a070152fae2679569ad12ed78dc96538ee4478390adc8c5df698a7f74792a40a"
       }
     },
     {
@@ -587,12 +587,12 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:999b79315c6bec47eec0958fbc0e6ae5de2bab016e26e2ec350fc6bdc36fc668",
         "recipe.json": "sha256:3017111e63a3d4c70ba01cb43d1827fdd223ac7960e238801190cd513cc69db0",
-        "server/adapter.ts": "sha256:14944cf16ea1a34303b7a380c72570084e9492410241fbe1a1b9a0f8d4551d55",
+        "server/adapter.ts": "sha256:b8958904155984089d06c919dccd611469b7475c877b5166d0c151eaaab67bbf",
         "server/client-contract.ts": "sha256:57f949373fa6a2cd24cc81b88d229871a79126876412930e18990da7dda832b6",
-        "server/index.ts": "sha256:8a549bd6fcbcaac0f7fac862cbc393abbcf43d1447cbe25f3157f2dc550fd6af",
-        "tests/conformance.test.ts": "sha256:5beef8e39413e7576e9a904c0bd1223b126e01d0d566d138ed4db4c655ade06a",
-        "tests/fixtures.ts": "sha256:ee5cf089618d992ae4a7d3f0acfab0131b3ea0d4ce4ef88a8d6806eb567f357b",
-        "tests/mount-proof.test.ts": "sha256:634d7fe8c223ebcb552aa924a5e8a3d558ae230ac67fa28aa4f5a87ebf861554"
+        "server/index.ts": "sha256:2f848a13b818e5769d6a6f13bd6457a1cb1482fe3be6b9c60298ec1e5c734411",
+        "tests/conformance.test.ts": "sha256:50679a9dae23d5cb14a2a990e98a1f74f666ae5d3a807e4731adaf02019b2f8f",
+        "tests/fixtures.ts": "sha256:14d1775baeb9740bf06d20b7c967cfe3893b5420b137c06ab0908738bad6bcce",
+        "tests/mount-proof.test.ts": "sha256:85bdd073f6e2f36f83d1619b5992adad5b9b5f3a65176b35be7ce6dae78080b1"
       }
     },
     {
@@ -635,13 +635,13 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:fa00e3fc1e2a6c3da65d32ac48cfd7c7ad0bc51718d17ea8401d0d7d2ae5dfe1",
         "recipe.json": "sha256:b4c36e260ba1002d63246155dc27f4282b632a4c0aee880b780bd1cd45e9ae8a",
-        "server/adapter.ts": "sha256:c6bc0039ffe86d3979a21ca19f27ed2390f8e4586f0ebc9d5e3ce96316e7e1bd",
+        "server/adapter.ts": "sha256:7194783ded587700071c477debed2dc180d44a6aeaf6ec4c866857663e5a2b7c",
         "server/client-contract.ts": "sha256:eace896c48f916f7078b4056740e5739b96c170c7fea1be2f785c41fd263858e",
-        "server/index.ts": "sha256:12c72db9b6bdd58b5859ab29afa258133bf480da5ee425bcfb09fbd026ec61c7",
+        "server/index.ts": "sha256:1fe4e3b0326b42141784e293cf488f1ee7dd95c9709f2175cab1298b2aaad4c4",
         "server/webhook.ts": "sha256:ff8368f3efe5c9af2c88df9ad475765e9073e538f04e78a19c346b835ebeb0da",
-        "tests/conformance.test.ts": "sha256:ed62f2a14a91ee8d2b9f61cd3f8d86f944579c892a0878f5c5eb6b3f1066d649",
+        "tests/conformance.test.ts": "sha256:24a38460c28a86d1c8aa2314c37258d98053f7ad6801b04d9e51ad2dec18950c",
         "tests/fixtures.ts": "sha256:60d03b804c5553738e119240f639c75c0b70e06f826f4eb4ea3e38370640e25c",
-        "tests/mount-proof.test.ts": "sha256:891b57823b58818de9ec0bbda650fdc8a360bbd59b517788812685ea19e7e28e"
+        "tests/mount-proof.test.ts": "sha256:35a419e24ecd6d41165e08e091aa65cf6b4b013b72abb87bdde19ad69f103a75"
       }
     },
     {
@@ -683,13 +683,13 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:942c374c1de4775e0855f0c716c41209757180bff473ba3c5803417768c48ad4",
         "recipe.json": "sha256:a2bbb50f70afa9245fe8964b0c03b1da592125591bc8a62d89d06a76966aa15d",
-        "server/adapter.ts": "sha256:f967384eb7e882f8ed45e940706c71b95d943e1afaded4a17706efbbbe50b9fd",
+        "server/adapter.ts": "sha256:46af3ab6f3ae76494b748be27dbf3330268256944e86c8bf96bff9c4053455ec",
         "server/client-contract.ts": "sha256:7f1136095661fdff44a76fc2639b21be93b1d8a50f76a087504e4d7444858d89",
-        "server/index.ts": "sha256:4a687c9efd20fb4064f537472288e917d53b481819a469355554bc18afe34df9",
+        "server/index.ts": "sha256:71bc9bb122a97c329540b23abfc5e3d2c282410494328fd08397b73789f2d80d",
         "server/webhook.ts": "sha256:0313b676acbfcc6aa7a0c59c391698f5429565327e55ea98d741accd2dc60941",
-        "tests/conformance.test.ts": "sha256:17cef8fd7d336c062c9f5785db7af8b3d06e1797c511f5b9df59f951c7c9ee9f",
+        "tests/conformance.test.ts": "sha256:6d8eaf5843d9bedc2ca8deeea69bb12b776e604b9b5a44084810dea2c3c7abfe",
         "tests/fixtures.ts": "sha256:023e91498d8dae7911b6254f713f8696cf767b88c80af5b2547bca469d34b9c5",
-        "tests/mount-proof.test.ts": "sha256:f868f0d4c65657e04f5d77ff8ce2472cbf9902dc2220d09e29f00d34d77a872e"
+        "tests/mount-proof.test.ts": "sha256:a513a939aa6c23c48c98278228c8037c405cb886a8782a280e6d0a7aa5e654ff"
       }
     },
     {
@@ -731,13 +731,13 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:1c12644ccf56ac544d3943dc66b816fec19fc2953b2ea4494a6f3ef79e8040f1",
         "recipe.json": "sha256:d420d3a599e2ec854516dbc927f3e6346ccc3d16b1613b43a5a2ade816638cbe",
-        "server/adapter.ts": "sha256:81e31a03dcd2a6345323b960ae068b072bf63c01734e7616133fc69cbd257ecb",
+        "server/adapter.ts": "sha256:7b517db3571e264b3be160dbf56741870ff7b0eef448d557f979e0441f2597f9",
         "server/client-contract.ts": "sha256:402d9fd8cd01b4299e04506cb009882874eca907653bdc06e2ff6edf8dd5b90f",
-        "server/index.ts": "sha256:0b659398be5eef39ee39ac59548ab2f6b7c2b5bc3baccf4287b35d7a53985dcb",
+        "server/index.ts": "sha256:330792371c039745ecfab3e7729f39df54fbab0d6ba7bbe0935b863594d1a470",
         "server/webhook.ts": "sha256:a52437c4da01b9f6f437bf5a484d2e31381266474a2d5fad32c2dc552de5eb3d",
-        "tests/conformance.test.ts": "sha256:295b37e47e6980cd2c95c09e64b82d1bca56173c739cf253b957d54bcbcc99db",
+        "tests/conformance.test.ts": "sha256:c37a15f100990937ac1cbc33d17e6879e53f5283a4af992e81325def45c063f1",
         "tests/fixtures.ts": "sha256:9e4df8369f179097effc9b0e26cbecb56b1d73e1faca4aa72e8c92e4c74afd7a",
-        "tests/mount-proof.test.ts": "sha256:7f3872c20e903279dde0349d233048436ea4b679d1726c38c731ccc397cc0341"
+        "tests/mount-proof.test.ts": "sha256:2e82f9b9b2aaee86c217dfcb1e9476ba0fe388cae3d55e1f8fb4eb61608774dc"
       }
     },
     {
@@ -780,13 +780,13 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:76c93d83703030e56cd159781a42eeb530cce7ef71e32a88504f6a7f1f194e7c",
         "recipe.json": "sha256:41bd93bb5d1766f67aa3d02f68c846cd1ccde8df5fd7774f7b6c4d21f6591162",
-        "server/adapter.ts": "sha256:3bb8852fa6f73ba0154f931a843e1ea40ab1946033dd4820d57a175f9e188888",
+        "server/adapter.ts": "sha256:5d70d335f64ec00dc6760b238f6785fb4d6908b94ce1877d6d9e5e064d3fe72a",
         "server/client-contract.ts": "sha256:5de126d9bc2a7f6c9bdaa454eecc024f27a6e2e795904759ea6b45cac48bc8b3",
-        "server/index.ts": "sha256:96e3f51066f250db8cf28852b14b0e8fb5104eace3ba53ca8c01c454ecb2d35a",
+        "server/index.ts": "sha256:729e76a789744df4e0f8314dd7a695f5398399798bbb576390d1b12945db0c41",
         "server/webhook.ts": "sha256:2c22b77eed8287081180a9c73af91bd9d8eaf9a7ea3038a4153acc635d4df5c4",
-        "tests/conformance.test.ts": "sha256:59157ad3862c79167581bb7b69e15ee2cf78aa47c10284473ad0b8a899900300",
+        "tests/conformance.test.ts": "sha256:695f2319ef38e40ec4564a4fe89b69fbbaa3140c97858c736972238b68c1a372",
         "tests/fixtures.ts": "sha256:78f8bdb53a36522ebc6f3575af3f051d1ea2d3b07697ace50f9ab5339412712a",
-        "tests/mount-proof.test.ts": "sha256:d646052ae2ccedb716a504c275e81207f84d1752f4a75ec45f260be2d28e538e"
+        "tests/mount-proof.test.ts": "sha256:6ad91720b24ea7c0bc761adeb3e43a917c72da46c188953fcad22bede27bfebd"
       }
     },
     {
@@ -831,13 +831,13 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:d763f68d4ae4174e7eae0bfeaadc1e9b7ba781bf85fe895bee847be2881a30b1",
         "recipe.json": "sha256:8c00028c0f839c12d8bde7d8bc1dc81d01560c69793cb8e666943c244f4606d1",
-        "server/adapter.ts": "sha256:7ad8ddf01f499f15ff01145db765606a6742538acb09290e8619bdb9e45f184d",
+        "server/adapter.ts": "sha256:b26ff9e2f7e9ac89f01f7926a4cb32c56aaae8a82e5c1664c93d4ba98193a126",
         "server/client-contract.ts": "sha256:246849ad13308982caab80f466b5ef4c3a4df90da511f5ac752555abdca10932",
-        "server/index.ts": "sha256:eff658e0fddbdf16c4143a159e0067dc0f858acb33565e5e8a3e51c676cba718",
+        "server/index.ts": "sha256:deabafe9a11855bcdb08e61457edba54affe7ebf1712f4a08fc2729d5eef1694",
         "server/webhook.ts": "sha256:dcb34adaf1cdee7578dde10770750196c768c34a78c78f064491f90e1db6c242",
-        "tests/conformance.test.ts": "sha256:77661931f58fb3afc6b99a24afa9b9563276419732d32a8612609d7f68870e7c",
+        "tests/conformance.test.ts": "sha256:3b555b407e0f7f03d3be5a1a8d303b9c25c2975b1e924319bbe3252e451705a1",
         "tests/fixtures.ts": "sha256:d0912f5e8944eef05c7d01d1b726def9632072c8b60c9ddc0c80e6d409f98c32",
-        "tests/mount-proof.test.ts": "sha256:67121219e8880004c63c13d03720c75ce2ee6e5fc718a1fcf239aac710f6de72"
+        "tests/mount-proof.test.ts": "sha256:28c95d673ee8fbb7740ea3fd551ffcffc0f2e9b2a10dbe1d35a8e84f8f6bf51e"
       }
     },
     {
@@ -877,12 +877,12 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:d3ef80b6ed4ca95dbf82e17f070b2da1227820c6c5ef18a3f1f2234735af7fbb",
         "recipe.json": "sha256:6a212a5e749aa6f195ad778649a7b42987ab72ee473647b056fb53e9d3ba5532",
-        "server/adapter.ts": "sha256:ab402503c6a02300890a93351ff6587f0d80a4e6adc19d35cd8856d0280c3994",
+        "server/adapter.ts": "sha256:2a8c976435940276fca9d491b7bd9ec94d4788f193a3660098bd4684e4b5f83b",
         "server/client-contract.ts": "sha256:d893f458875b350c93fff52c71f26ed0194d36a40c7dfcdb64dc237e7a970fa8",
-        "server/index.ts": "sha256:5798f13da85862b9192b6b3921245c9eeb9bb7800acfe430d8c12e4116a9bc79",
-        "tests/conformance.test.ts": "sha256:f3bebc9fb7d26633054532eae6ccce6e338a7cf917bcbeb9b0ff28561ba327a5",
-        "tests/fixtures.ts": "sha256:fe2324d4f9aea229892eea67fa7f050aa473a2265fc1c190fcd68e9249b92507",
-        "tests/mount-proof.test.ts": "sha256:112e6f4b4793bd76da736d81078c7b8896afa23ce9c2f66beefa0d04b307c320"
+        "server/index.ts": "sha256:010173073cc42c15bd13fe6dfa949d3b84b0e447aa04307412eddfdea478c748",
+        "tests/conformance.test.ts": "sha256:6bcc2270281effb9608a5476a8ef227fb95382c92354a76cb42b382e355a75c4",
+        "tests/fixtures.ts": "sha256:76c1f02a0dd323328b23c9916a3bafac0d1ee690fbf135a458db61337676e930",
+        "tests/mount-proof.test.ts": "sha256:3d6347d7af60074d98bdb88d5b436e8d5079e3711e0f0a2f23d592b2b3003b3f"
       }
     },
     {
@@ -920,12 +920,12 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:b1a0b6f477101c0c7888f901cca3c956f467d45ea6f88377033d3ac9504a6ac8",
         "recipe.json": "sha256:252830cc8bd4406f53286f5b1eda162baff3d5741bef0056625023c407b2c05c",
-        "server/adapter.ts": "sha256:a084f65956d5f81f6efa98060c79995a548939826f4f2132003a05b51f2bf7bd",
+        "server/adapter.ts": "sha256:4acf5e2097c949e970423f4f575b38f5d06ea618d206d4abf5fc2d0c42eb55b8",
         "server/client-contract.ts": "sha256:2c92a1a8114a50f58737f053d8031c07db2744ae9e0d38b0301ba88a884e7ea8",
-        "server/index.ts": "sha256:55b716e7c5a88ff1bb18a6377cb2ce0490d6fdfe4d37399d6c792961534df32b",
-        "tests/conformance.test.ts": "sha256:03477a5b273b201f1129d4a3bd93ad6c247dacdd76b91d2bdd3c334abfe3a90a",
-        "tests/fixtures.ts": "sha256:a9ac43aa2aa101aaf0a67d1cfc3b2133d49dbfa13ab91804a650ad3012c3f1ac",
-        "tests/mount-proof.test.ts": "sha256:59b6d2c24a2a11658906df22cfde29c11092cd61b62383367500de95b219a612"
+        "server/index.ts": "sha256:df66a2b9aa8d13a11a4962b2bf3f78640766cb8e779ee3e28e97730c3ae079e0",
+        "tests/conformance.test.ts": "sha256:02622e1c450dcb42ddc443a92f55b15eb247869dd9a280622a884cd2be716a55",
+        "tests/fixtures.ts": "sha256:f30209b7291ef7444f6101341545289454201ef43ebecc067232176f91bb3efe",
+        "tests/mount-proof.test.ts": "sha256:3f099044a6d40c970c8aff4edf6bfb04d2683421a637cfac7b4d20ee1c75a55f"
       }
     },
     {
@@ -977,15 +977,15 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:4a263046c346b180b4c99813b08b3b0fac3c665c60e98106c2258ff5065e1f8d",
         "recipe.json": "sha256:44fc0a86dbf2a256e6c68beb375d9a4c924a50a1b0c68af45c5d5937e83449d5",
-        "server/adapter.ts": "sha256:2939a59edc97cef5f94738cca1f598b628b91ead071ca83f151fe09d9d878158",
-        "server/client-contract.ts": "sha256:a065f8c1ce2ad202f60fad2645fa5ebaa4effbf54dddd190d72a1b17a544050b",
-        "server/index.ts": "sha256:ddd7433fdfb0a050d623c96aca34d36737d983b89836e1d00a7aeef6ed53c766",
-        "server/lwa.ts": "sha256:29882e148d6c0ade96db137540873c9b387d99353d8419bfba3db3b5838f11f1",
+        "server/adapter.ts": "sha256:558b5e6ed6de728f3b4c67dab0bdf0e96b8a66c1a7ed2981911fe41db66dc52e",
+        "server/client-contract.ts": "sha256:60c647e385a5d52663667e4d9c3868af962a6953ad86151537d03787d4b15361",
+        "server/index.ts": "sha256:4f60913b571d54e73a2fd20d80815d2c9e7c2fe3dd7603b472248a97b7a96d54",
+        "server/lwa.ts": "sha256:112935afe7351795dcef783fd0452dafb2b3ecb1e2b293bb3a6464911adad401",
         "server/sigv4.ts": "sha256:3ae54d9381937ae022ec4f3b350555e6b02d7ec2815275defad4eb26cae33699",
         "server/webhook.ts": "sha256:2e91b493180800a60f67ae5611f64c6953913ce324017d21f35bc75a560d5ade",
-        "tests/conformance.test.ts": "sha256:0bfe0bee338e564dea53a405cc3c589d7caf394659e4fadf4980aea038929df8",
-        "tests/fixtures.ts": "sha256:6153adbc367d3465ec3905c517ce7b95547c687c423fcad3f384298933238d66",
-        "tests/mount-proof.test.ts": "sha256:6833ff3893587fb706654cf1b2b5945bfe53109e21a1504b5c0cb053b12fb1f3"
+        "tests/conformance.test.ts": "sha256:1db2da3a8c3a1a1f07fae85449f496c9cca6efc58c2fcde029894fb08f68981a",
+        "tests/fixtures.ts": "sha256:cfd720c406eb82ff58c1c1771166bfe3da3f0fd9c514201a03e189973b781de2",
+        "tests/mount-proof.test.ts": "sha256:203fb8fdf59f824a939e8c4f5a0cce06b57321b7bc243be8f8a28d04a061a31b"
       }
     },
     {
@@ -1032,12 +1032,12 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:c5d8cf60ec5e936b3ea0422c683e97e292a855bb62150c9052976e52dd3a9511",
         "recipe.json": "sha256:1cbf40a180cb4f27799ea60f4f49487f54d5fc23379dfa010d1bb141b273b423",
-        "server/adapter.ts": "sha256:f43c393df3c25f2eb9d64ae3643668117a82c7206f9456746c082cebb9b9682b",
+        "server/adapter.ts": "sha256:38c6438e44b0cb93faaa756ac449544ffe6ace175eabfab56a2c0a78f0063642",
         "server/client-contract.ts": "sha256:107afe1dc3bd928edaca669922b3c4e5145ef9f1f83e7609ac5bb30963a5ae07",
-        "server/index.ts": "sha256:0a8f4c4ea28c92b3ea08ecc101a923ada1abb9dc90af04cfbeb73e831aad589b",
-        "tests/conformance.test.ts": "sha256:3a47f1c1af60788739bd267ada92616646118db45a16420ad5b6a5cbbc5e5899",
-        "tests/fixtures.ts": "sha256:3f1bb1aa361079f867ab89a84f0198333dfd0410e4bb2c4a9c78ce8b6c3ac9f3",
-        "tests/mount-proof.test.ts": "sha256:a743b4e4391ae2004f4e91b7513be5cd20ed9e1c2f0306bfad47dca5c5f0cba1"
+        "server/index.ts": "sha256:4fa59965dcc07b489bfd9cc25a48aa4fadb0e7d9c5d3c01bf2d86932daf9a5a4",
+        "tests/conformance.test.ts": "sha256:ab30c8b9ce36b5b4f0d4c9a3c1736d1e978cf3be4672c096d31fe1303f714cae",
+        "tests/fixtures.ts": "sha256:9bee57789e6230e7dde9bfb15bb8b14c313493f3ba99cda262156f22c4cf82cf",
+        "tests/mount-proof.test.ts": "sha256:3d72d24b2515fcfb9ebef2c1ee7ec3a3ec085d8d0e8bf8a3523e1d12b87dcf07"
       }
     },
     {
@@ -1079,12 +1079,12 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:8409c742ce547b99c3dd3baa0b9ff5811ed8cb6746dcdbe1dd3c40e0ca8d668d",
         "recipe.json": "sha256:304b9053a98f7f378407f47fc5ab35c485371700b9c19aa768523d4a3d69861a",
-        "server/adapter.ts": "sha256:998afa576332d115d70a6ec961a8aa02510af0219d6899740e83cef2a393b4fc",
+        "server/adapter.ts": "sha256:68d1915a8f0be64960eb226df32ba32507e2ffadf5b044b74971ca8e0fe0cc98",
         "server/client-contract.ts": "sha256:89b62afa1b77fc1923ae05e872f8caa8777873e519fff22fa4ea6b094e73c122",
-        "server/index.ts": "sha256:6cedd351add6868a707c29f6aa6c2424a66fea0d5b71afecb8b2fe76c27d3a2d",
-        "tests/conformance.test.ts": "sha256:e867151820c349b56f108e612f4769a1f3f949d09c9e680a9be47d11a8ad378e",
-        "tests/fixtures.ts": "sha256:f52c693f417f5f90bff1c6ad4d80a5c817000742ad03d420488026317b0cb6ac",
-        "tests/mount-proof.test.ts": "sha256:8b448489e83ad5d9900660e95183e43b304a15a8852944e381876ebd03a90656"
+        "server/index.ts": "sha256:d53a0c35ea2379448457286536c5672744305369b161922ef46e8591c9db32c1",
+        "tests/conformance.test.ts": "sha256:6d8863dcaced4b307f51d1997ddf05c2045f785b11cf59f6aaec492996b06231",
+        "tests/fixtures.ts": "sha256:af4aae7a8f027b8308da5e1397cff17d6a65c14ae1c9040467a2a4009bade5a0",
+        "tests/mount-proof.test.ts": "sha256:59868abc39c4cfc095b6323ae97cc33b786b8f7e9ec8b3782685fead0ec0b16b"
       }
     },
     {
@@ -1130,13 +1130,13 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:46413eb44501592c9b58316dd0fbabf32a1d150a9af77622f8104f3764073a91",
         "recipe.json": "sha256:67027aeede4cecae05ecd0b7d376a899f908f4bf4b00e1045ded3505da0b62be",
-        "server/adapter.ts": "sha256:85c22be01ebe9527a798aaa4ad4ecf10601021291c79f67b175cffb78c6baa1d",
+        "server/adapter.ts": "sha256:19d798fdf19d33c023698eea390ec08a76c8ebe12d84a2136429a055eae9e4bd",
         "server/client-contract.ts": "sha256:901d2863844f147d5d50a85dff4cc5f051049190c1ff9331807da8970fc7a011",
-        "server/index.ts": "sha256:3c07c0b667d16e7fe06cacc86c54e96106747a9c24ef83bf960b8324d77223ed",
+        "server/index.ts": "sha256:d224ebf225329e8b5ab1e90c5c9dea38c9049307e6decfc825a6620e08566612",
         "server/webhook.ts": "sha256:84dd9fca09b99d9b77a522e6a35d2cb1561a26d8417736e17fbd22df9e6892f9",
-        "tests/conformance.test.ts": "sha256:205bc8c48577a3f13225a33f82c66189598f77c7c43c795c2f0b6b9238d55ebc",
-        "tests/fixtures.ts": "sha256:39c72803a4114acf4907cbe0be6b4074eee1edca8e96766cda778e880e574eb0",
-        "tests/mount-proof.test.ts": "sha256:63f2e6fc6be8ad9ca4c9883d63b758e81c58d9e8d58d5a400b980324544e4f0f"
+        "tests/conformance.test.ts": "sha256:62c1d36a6ee8f2630cd916c8459870482470b4400f82c033ee1ab214543e9c6e",
+        "tests/fixtures.ts": "sha256:5ac8f54807a6d6b0d73ef397febf5d80010d80af1b4185663f0755f6352d79ff",
+        "tests/mount-proof.test.ts": "sha256:fd2b0b19f9439fffb66fa4c3e172280859ac80e49f16deba192ae2818fab4b29"
       }
     },
     {
@@ -1179,13 +1179,13 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:d6b2302549f403ff87b4b39b0414635345ca5c6fa912e97b5258b4bad04bd5a9",
         "recipe.json": "sha256:9d85a7c981ca5c1b3ee576c5c90013c7a0da08b284819b8f35189b121a1b7159",
-        "server/adapter.ts": "sha256:809168e06755ff35366b0470e133f31dde39373284f6c2033fc02cec5ce2a0de",
+        "server/adapter.ts": "sha256:2a05f5b6f501ea598696ec0c7ae2007e9e5e8ed36f9ddee62b4705d907542be9",
         "server/client-contract.ts": "sha256:f95a5aa10c3470d5d85e4c7b38a39f8c0da237472dabec3e0e23f86d4279beae",
-        "server/index.ts": "sha256:208c79080c1994ae74bcafb0d6df82d18cbbc291b3ca7daaeb05840f785cc938",
+        "server/index.ts": "sha256:5647b525039d1db6f8878245c045ecb1d161e897ea7ee0adb214e312559b10f9",
         "server/webhook.ts": "sha256:e045789325c17f658f6692f5cfddb670c8cc4998bb39748a42efd885a91f6727",
-        "tests/conformance.test.ts": "sha256:bbddf5718867d15f28a88a30023a1bf00e1bd05011ac292306f4a74043268fd5",
-        "tests/fixtures.ts": "sha256:1ae0a360c03fc155a27a94bc3a980965f2974dc89ac691a00ceb9812fe4ee5d2",
-        "tests/mount-proof.test.ts": "sha256:e660701702155b3bf1d99982864466a88840bc5bbe9a45dc46600727d683296d"
+        "tests/conformance.test.ts": "sha256:40ade66ed040fce5550481f64be2c918b4c5dad4231e2c515f25e472a4d8998e",
+        "tests/fixtures.ts": "sha256:7e295df46eb3896ed3e046565bdeba912b9a81090d07a20c1cc3be0ae06ee1f8",
+        "tests/mount-proof.test.ts": "sha256:26048bcaf96708712875f6d168425fb65695cc4e0b5341cff3eb73289847574b"
       }
     },
     {
@@ -1229,13 +1229,13 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:cc5b2f79768964cb30653018bf3aa7651730f69e59099865e3f1efdcd6d1698e",
         "recipe.json": "sha256:1de6c92048ea2340dfbc4526e441ea9b2a92f7406a83e27f45a61c2865fdc795",
-        "server/adapter.ts": "sha256:95c449bdf93e7f40176c1ba7e57706e669f44220a1cb6d24f3996ff75b6984ad",
+        "server/adapter.ts": "sha256:0635704361130f2bffa31050121795b7d3b9075e28726bd932ea4f412668f373",
         "server/client-contract.ts": "sha256:81d7d01e038f3deb604a99d1c58b32a4a5fb1bcc2e376be523d2ff7f051ef876",
-        "server/index.ts": "sha256:8898544db30950a4bffc398a03d0325d9d65d4aa8edacf172c53031d6423af5c",
+        "server/index.ts": "sha256:1e3a8a146c26fd07429cde98ad5fddaf6e20d9d2bee9ecf41a731e90a38f1926",
         "server/webhook.ts": "sha256:431fba861dbf0750fb04f2402b71acdc04ae8993bab9cdd715d50bfbb465ed12",
-        "tests/conformance.test.ts": "sha256:5b810e892f0fe873495b8f86ea184bb6e9428a55b283de76781ec85bccb6b077",
-        "tests/fixtures.ts": "sha256:02b730cb0ce4a8434a3c68a62c9dc5b57c52c65b724c5577e12e6a0f2e9fe91e",
-        "tests/mount-proof.test.ts": "sha256:cce9d521ddb894626d3f58b36152b403a411825d2771924fe46c34b7930e87df"
+        "tests/conformance.test.ts": "sha256:fe6199b84e9688928791fcc53e6c04929640c4fedca88e259874b7e9abf966c9",
+        "tests/fixtures.ts": "sha256:cf4423e5e43c37cb5aebd286ba9ddf5b634fee7de11f2202ade2eae355844235",
+        "tests/mount-proof.test.ts": "sha256:16c34d8af685569997d987a8479c2d0edc69ccd25ec0f1cf4ef0a754ecb48792"
       }
     },
     {
@@ -1276,12 +1276,12 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:1fb69c58ab1dfe574586949eac341c8f065f9bf5c55062206db9dac18ea55670",
         "recipe.json": "sha256:b13523f4fa18e6219ca33bcbeb6b717efe4c1aa4268c07b5ea3204b116ce577e",
-        "server/adapter.ts": "sha256:1df5ce72f51036c1eb4bc33db06147cbd2176aea74de50cee9f84dcd7bc3a9c9",
+        "server/adapter.ts": "sha256:1fb318fcea22c99c6ffe3f4a2e7f6a09dcdd4eb1904eb10a0a45a462415c4185",
         "server/client-contract.ts": "sha256:d4613ce44c2c3bc4ff9a4ddc4db23e6bfa6ccf5bcd1f722310ce39281395372e",
-        "server/index.ts": "sha256:588142b083c3f15589f93d36fef6f34d2f72727b4c5db9ebbf3587f29aca6975",
-        "tests/conformance.test.ts": "sha256:40f018584b7a76f43e4130c2ada1f51e0de8d95337f36bec81913f7aa1c69754",
-        "tests/fixtures.ts": "sha256:8f99353ef04bf978c148a40cc870007919b602af4723ba9002fc98272d218513",
-        "tests/mount-proof.test.ts": "sha256:c426d9fe6f7bf72680a92081aa420d054188e6bbf5a3f41625019e847989641c"
+        "server/index.ts": "sha256:fb49d548ed75fe68168aa6b783fb019df00cdef032e70c19ce312830b77d8419",
+        "tests/conformance.test.ts": "sha256:22ec54f4cf6175138d69458bb85b7eede4efd36395af52f38ab53652205b290d",
+        "tests/fixtures.ts": "sha256:e4d679afbda51d84db4b338177870a7b675a860a5de9ce7f18c0da6f84f13c4d",
+        "tests/mount-proof.test.ts": "sha256:429e2caa72f70babe1042f9dfbd9e1653ea37a789601406b79c9725786448605"
       }
     },
     {
@@ -1322,12 +1322,12 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:ac41c5dfe069738c0967f125257ca087cb62bd29eb78a72352f1e7e48a06fdee",
         "recipe.json": "sha256:37b8952af74c68b4973ef9ba888bbedeb48da6b0e1b56603f772023a0ef06bf0",
-        "server/adapter.ts": "sha256:fba94488ba3446409e4ff47cff33574dc4c10e3e33f35edb23647b8351b7ccfe",
+        "server/adapter.ts": "sha256:b38f22023441f7c440b01a39be9e81ffdd9a7c92d7274b6b55f924d31f3e5099",
         "server/client-contract.ts": "sha256:711bc50ad542572f28f42d434d65798ba57aafaf3f76789225155fc59da7ca6d",
-        "server/index.ts": "sha256:991d0e5ca430c5f323e7eac961c1c9654f3e0a4d183d15fe6b02f63d2d5e6eca",
-        "tests/conformance.test.ts": "sha256:03b4af66fc8d9809abba80eafc3bec6dce4abbf3636ba2392266fa5ba6254333",
+        "server/index.ts": "sha256:08a449a920b4250e8e2c9c1469a387dabe4731654e02dc79f8a009f59672838f",
+        "tests/conformance.test.ts": "sha256:538289d9ca825dc59f255b3830c237406a5a7ff18c83c6225abada4fa0015282",
         "tests/fixtures.ts": "sha256:ce302201172d3b3651a14e2a9d3092e4ed448300364b4cdffe2afab90b1c89ba",
-        "tests/mount-proof.test.ts": "sha256:2505e7a7cdd67affbe6b2aaa5885360821d7b51aed930510ecaf2d9dc0ba6f6d"
+        "tests/mount-proof.test.ts": "sha256:94cf5b984185bbd725b627d33f64cf0d903229e11006f3197e9dd8d743b34891"
       }
     },
     {
@@ -1369,12 +1369,12 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:c9164a21eac2e2beff1dc1b801ab013b8dd4f2e51c19de2b67c00d1985fb13c3",
         "recipe.json": "sha256:6489f3b806f22bcb5ec2cd2ba0966cfe7bec7a69238aa9acc95eb742dbaadc00",
-        "server/adapter.ts": "sha256:1070339862cc0423c3f8efd90c3af82aed76fc936b722a7a3ac5e42a58f046d6",
+        "server/adapter.ts": "sha256:d36f985129b8ae9e70f3bcf05d9c78a8a025f1790e56b9d7767b6072331c9b6a",
         "server/client-contract.ts": "sha256:258d74261cdf92ccb66e00a4e5483c77c5f8c450ee04ed94d521d3414c48a0ae",
-        "server/index.ts": "sha256:ea15d8be53cc63970f730540ecf555ff009b3d1612a1b7eb6f6187ed33b61b63",
-        "tests/conformance.test.ts": "sha256:fb5e4603d181b2ca5d8054f117f10320db66478af62c601024614a784fa199e3",
+        "server/index.ts": "sha256:3ecce965be3d44d3c0e41548924bf11d3a75b9f83a03f879e4a2a4895b649aa6",
+        "tests/conformance.test.ts": "sha256:0091a3cea8f5c1b1427e5484eadb3cf4c05b7fa5b496a62041dfe10fdf75e512",
         "tests/fixtures.ts": "sha256:850bc241cf95de56b9ec593d9015c836882236f0033ef4f481922ab454523289",
-        "tests/mount-proof.test.ts": "sha256:7ed458f2c4002271312b4ede60375ec39c4d3388231ec8924604ae6cbd91abf0"
+        "tests/mount-proof.test.ts": "sha256:b18163d12d165875cc74aa10348c19c1ed5ce35472db7e7af28c3aef79e653a4"
       }
     },
     {
@@ -1431,13 +1431,13 @@
         "browser/csp.json": "sha256:cc1726122987a9b944cb11fc994cef55d138cadc9ec263efb5df3c80a62bd261",
         "browser/index.ts": "sha256:e02f48cbf74dd0128e68451b9cc34f2408da5ef287493e120d775df8224f0db9",
         "recipe.json": "sha256:89675b7c4434c9b6d076a4bde3ed194559289dbf33678618ca5600ad01321ab8",
-        "server/adapter.ts": "sha256:b1c04fd1d52772fda8ac621998f15c1aa92f3b34b0da5c65879a88f9030ddfa9",
+        "server/adapter.ts": "sha256:a7a682003271727c6cfdd44bb96ce2b3a335d06020cbe8d2e45363b22b85a904",
         "server/client-contract.ts": "sha256:91201a21e3a4c7fc5ba0a6ef2b8af6c7737aa0bf467b4787170b9854e85bff6d",
-        "server/index.ts": "sha256:0be266706ce702157186f8ea431c5cd6c1f57eab0af2b0bbdd40d21d49447125",
+        "server/index.ts": "sha256:7d7156b22b5125417d08b89d14163f8a3d20f6bc05fb51e16b710e28c4ed91cc",
         "server/webhook.ts": "sha256:de06a3de724e2de4daf3db7b6c5b0d6e46f48fd4151fb37e0db8f1ba048ba4e5",
-        "tests/conformance.test.ts": "sha256:3fd3c7638f6b96535b13b0470e6a462067a85f58530a024f8071d3f430b901fb",
-        "tests/fixtures.ts": "sha256:c2e491d7b49350efc78a1fbe3683245c061a0b5b5e847c16ef851a6f4bbc0d40",
-        "tests/mount-proof.test.ts": "sha256:c8d8a5dd962b5aee1bdd4d46a6336c93fbab7a109a61077d220100306e671cb2"
+        "tests/conformance.test.ts": "sha256:0991616337853c2d1c52c729c55c5e00bba777b654d8747ea0de77ea7381a35b",
+        "tests/fixtures.ts": "sha256:58d145c97379353e53d0c8276afee1c890ba7c6d5e7c7f5f55adc49c15d34bc9",
+        "tests/mount-proof.test.ts": "sha256:f94f1aa4858de87f0d4a5014e576d4fa77a85c7a8e4a1dfee4fdee168f62a557"
       }
     },
     {
@@ -1488,13 +1488,13 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:620606d2f177e0ff12c2e3356296c561193c549292fdd4bbe47f5c437f80e521",
         "recipe.json": "sha256:9648c760993044a3136ecd6a9a274cded726d61f7ebe4ffbf79147ee60f1d01e",
-        "server/adapter.ts": "sha256:7e6f0403645cf38bd526707cad98de941416257b015d3123c87b466076a83102",
+        "server/adapter.ts": "sha256:48b95227e1c5b42dd271fddfc6dc587eff368abb662dea50760d6c0bd5119a88",
         "server/client-contract.ts": "sha256:a7a2b4cc98a35aa38d005960990065e5e2e00214fa99d542c9730591d470d41d",
-        "server/index.ts": "sha256:aa24069c6c206fcae6058d5438b6f199b373675f984ad140d7594d619e67d840",
-        "server/webhook.ts": "sha256:84d0f4523945429d9e5f85149cfd879373fade37f1e0df01ed9f6f19fac93f21",
-        "tests/conformance.test.ts": "sha256:6684f10b719fc7fb1ba9e747a84b00445e1303f4a4db5772349e500cc68f2f89",
-        "tests/fixtures.ts": "sha256:5ddfa3389220533e18dfd958b1d7e13d0f945fe7218197bb3f6b65773831aa94",
-        "tests/mount-proof.test.ts": "sha256:ce7b72f20a4142037c514fb484474df3258fcfd45707a2f34fd12bdd1ddb4070"
+        "server/index.ts": "sha256:4293b6d53eae582caba9cffec55f0ecabb9c926af2513fa0272f26f1de936bec",
+        "server/webhook.ts": "sha256:75561873f7394262d8f657d9c2f1583f06fd4eb79e05b68b4e0f89c5e5c409e5",
+        "tests/conformance.test.ts": "sha256:cdda173f2bb9faec7eca742182a87c1d0a16fad43901a52eb5c8f80d81f0ee33",
+        "tests/fixtures.ts": "sha256:c4b3d9744dad2aa6048e6d35984593511b7b4f67ff5181f82f08cc41e171736a",
+        "tests/mount-proof.test.ts": "sha256:e5398d9b46e41935b9da2ca4382813569d2dc29f6efd764cc9876a587845fd5e"
       }
     },
     {
@@ -1541,13 +1541,13 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:2491d86c8df122cda365e9443143a4b961fa692e2325e74dc11b5207cf67ef80",
         "recipe.json": "sha256:2d697ee23fdbca8c7d87776b4b4f5519da3e6efac08ed70b45bafb58842c9306",
-        "server/adapter.ts": "sha256:d16fd40006f07bbcd2cd0ee639cb6c30cbe86d85499a155459c677af518293ec",
+        "server/adapter.ts": "sha256:de8605b0c494754c91701742dbda5d37043506b78ccdbb9234a81ce07d44fa40",
         "server/client-contract.ts": "sha256:da8ee8a6f7c361e6c8b6873b2d022cdc257684e334c96d3e25e7d71d477f4731",
-        "server/index.ts": "sha256:f054d985d73fa1d7aca9768981796da6e19cad1cc4926219dadbfff0d2ace98c",
-        "server/webhook.ts": "sha256:4d559f646e9a8142d9fdf3f8b81b00d574ee1a723160bbe0a7e24e27b0f5b3de",
-        "tests/conformance.test.ts": "sha256:c701a29e484a340d7188f967c2e397bba5cc13c8b354bf03127335b613eb43c3",
-        "tests/fixtures.ts": "sha256:7689bff33b43247ea04bdaa780232d8608b1f44daa9f8d2d04e619b84198bf7d",
-        "tests/mount-proof.test.ts": "sha256:e1e493f7a84e783fe3c2cf2c652dee4114a15d25a47734626673cee376ccc2f3"
+        "server/index.ts": "sha256:3104c7edaa43c1993bce527056dae3ab83373c3babb6eef2b13c62c6d494e412",
+        "server/webhook.ts": "sha256:dccbc37e16fa9c13c6eb0d61e6b5e5140063b881f2fb06f8e901511cdcbc3985",
+        "tests/conformance.test.ts": "sha256:df31ad9789ec77c2744fea757e1aa030a95cb2927cfd52ab886e6c5b19fda484",
+        "tests/fixtures.ts": "sha256:92a3fb299fcb9b70728bcbb3ee86ab676194ba3faeca36b7ea8d1da71d7ba936",
+        "tests/mount-proof.test.ts": "sha256:fe53cba96670a8974b67b97d0c26714cb1ec87a552833e691acffa545089bd24"
       }
     },
     {
@@ -1594,13 +1594,13 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:86b6fbf8b98a622f78a72d198afa41d392f890c269ffb9d5080d9205c0775bab",
         "recipe.json": "sha256:1278361eedb4406c14be9c1eb57bb66c1fb680df98c07638632b02847d2e2955",
-        "server/adapter.ts": "sha256:2c62761809088b20c64b8fb609c788f4f6f107230978ba21450ee4c38b903da3",
+        "server/adapter.ts": "sha256:6fdeb9ffdce9230124cacf7bb7d51581b0437f666cf172dba7d08c842b2850ba",
         "server/client-contract.ts": "sha256:44e658e3244968a2cca2d4125ccef2f2b7f26c01e54f127798c9abe733cf84e0",
-        "server/index.ts": "sha256:a040ba7ac8597a3ad74cb2f83d1d47307aa029328e9d37493fb3a4536695299f",
-        "server/webhook.ts": "sha256:2cb2eb863ed6e8f1f0efbc0fe5eab12b63a56c36dd084996e77daaf4e612356c",
-        "tests/conformance.test.ts": "sha256:6d432f11fb997626d20484d2a99291c5750b3f711f77871560e51f549534798e",
-        "tests/fixtures.ts": "sha256:4a79c59dd27ac1c731bceeffda87a07f75d402315df7b99a1de8c074405da35f",
-        "tests/mount-proof.test.ts": "sha256:839eef20aa0c3d5146c1493bf2acf8c90823e9fa889dfe6b26510cb934f89013"
+        "server/index.ts": "sha256:7577afbeb034659f0eb111d043970ef8bce2cdf29f854e278ff77ec5b1a1ca8a",
+        "server/webhook.ts": "sha256:ebfcf958e8d13006e851f440d71a47667dcd357f3e8f8884467d884a1b03fd0b",
+        "tests/conformance.test.ts": "sha256:0e362b64e46336b5f6d8e65da20a4092f5d8267fba18255afd5f72162da48e24",
+        "tests/fixtures.ts": "sha256:998eee344aca4c89eeadb07bc9de71c3f0a278e95247c0ae24d3b6b532fb9aed",
+        "tests/mount-proof.test.ts": "sha256:f0519a815053e2f27e1e8b550ae11eeefe3df633eb6f2b82515b876d39ffd710"
       }
     },
     {
@@ -1649,13 +1649,13 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:db2f8cce280da35b807b2997f5790151622d1ffb8c5234a76449e78416dafc9f",
         "recipe.json": "sha256:56a9016c2d2a2919f22a32107b990d2e873cd9cfdd1dd8493dc23f49dad631e3",
-        "server/adapter.ts": "sha256:93b5da629f1f5b40ae252f6b94866328fb316191c8daaa5eafb53b01a0a60d21",
+        "server/adapter.ts": "sha256:4926b18a4930964eb44ce7ac50d6811600f41fcf4e768542b8df6dab1658253c",
         "server/client-contract.ts": "sha256:895eeced5aeb08b328668289048426a76b600acca75e44d3e80490c85aadc282",
-        "server/index.ts": "sha256:623ff596eed929a3296efdd50398ec00c13c6034aa8f6f942a5640e87729f087",
-        "server/webhook.ts": "sha256:7313fb5233d163ae86f0cdcde1dcc4c110d6afe1215379d656e5f3f150eefceb",
-        "tests/conformance.test.ts": "sha256:31b976588e3cb746b758cbf5bfe9d608990b35dfea42a53d8e0f03ab043fc6aa",
-        "tests/fixtures.ts": "sha256:4ea6e7fc47b919cb0bd3f77e8430475a9f1eea157eb5358759edb7aa76ceec40",
-        "tests/mount-proof.test.ts": "sha256:5e98b1e1989cd583af4b9bbb0774756f72cd875f25ec897305bebf0ee18542ce"
+        "server/index.ts": "sha256:f576557bc1cbfe78df476933da56ebfa9adc79a842b72498d0a5547e236a2eb1",
+        "server/webhook.ts": "sha256:c4991e7b1e9df85ad15486e498f7bb8c5b94aef20a650be48dec1c9ea75194fc",
+        "tests/conformance.test.ts": "sha256:7b75d2509694b52445110bbe8250da1e0b1f67753c21ce13e444da94e95d6b2b",
+        "tests/fixtures.ts": "sha256:32ce76f98b2321d8fc27e090ccfa78b9768df90ebb00c164b6619a86622b85fc",
+        "tests/mount-proof.test.ts": "sha256:5e1ee45decd0376c8eb4e6feaa1f9c0e7157562be1b0991bd106c7e17f0fb51d"
       }
     },
     {
@@ -1702,13 +1702,13 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:28d5c2e249ab680b5c0f633d5d56ce6978deaab77d926aa1069ffb78a3d18afe",
         "recipe.json": "sha256:184b16354196b2ec5afda1e104582a4fe17517a370fbf65298604917c465ae52",
-        "server/adapter.ts": "sha256:e0164b4a3af2932a66693378839a5274ac3f84e8e28eded6a044a291471d12bf",
+        "server/adapter.ts": "sha256:d5ba7e3e54400e9d53f3261fce3ff62fe9ea0f0300b20929865618367a7207bb",
         "server/client-contract.ts": "sha256:e536ffe40f013a3be0facafaaca311189bf54c018f36882dff809f28cd7de0ec",
-        "server/index.ts": "sha256:90eb8999b3c3fca6a34fe3acb8bf4d410bff31969ac5b89fa378a14b81d9557f",
-        "server/webhook.ts": "sha256:8c3de82ba293393d2e2c51562b8f27190988f47315f95362f3f1bfde8e055b78",
-        "tests/conformance.test.ts": "sha256:4bc65b5b48ff127ee9926165de5ffefd0c4a8bb580448cd7c16f4800020676c4",
-        "tests/fixtures.ts": "sha256:e180c5e815563da8307e19f58cf2b2284fc4b6ac07a49897764a45d1f92e9626",
-        "tests/mount-proof.test.ts": "sha256:5063e0d10361cc2e8cf373c3625bd4de99dcb1dbe5ad274b3332859acd8117bc"
+        "server/index.ts": "sha256:526f97a50e3cb788ccb281676397e95bf6aa8845ecbeb4269cf1aaa3d7540bdd",
+        "server/webhook.ts": "sha256:67ce675ade5b121d415183e72161b6c5a001d9aeb59f7451bb99ccb96d4e5031",
+        "tests/conformance.test.ts": "sha256:c685987fa5392471feecb2b38be8e27eb49d798439b3b50a10cd84142ee6e5f4",
+        "tests/fixtures.ts": "sha256:01616d75b5d236c5ceed647cef011b10d6e6ac348020f1a3c1ec05b1603cc4de",
+        "tests/mount-proof.test.ts": "sha256:07bda0f839eba670857d4504ccd0be36df9f83dc070510890391199b3bcbf392"
       }
     },
     {
@@ -1752,12 +1752,12 @@
         "LIVE_QUALIFICATION.md": "sha256:20f0ac1d9e4a46f7f47bd2ce6615c314bbe927a6afa38e3e6a405bec7a22cdc1",
         "README.md": "sha256:57bb4049fa1a2e35d1121875276904a8d9705b72268329517c9986383c03a510",
         "recipe.json": "sha256:925a1c0f82f0a3df00e11f2e693b83aa2b6d802814c0d1854e5b1936924c1bfa",
-        "server/adapter.ts": "sha256:470b1d681fd6751d08e3bff0e1dbd3977678addf1b67a154237eeeb17af82acf",
+        "server/adapter.ts": "sha256:80eba48465590558e96ffda5445ff4b9419f0b8123b3072d030fe23102370f41",
         "server/client-contract.ts": "sha256:559b9b4f3c08de0f1d6eaf1d08c971a10c8a98ab5ce439d77541e222beac8f03",
-        "server/index.ts": "sha256:6d3c6d90e13d16b1e07816a283782236512529bf443e1ea6e2e46430f58858a2",
-        "tests/conformance.test.ts": "sha256:e32d8368037c27ccf807f1c41e034bc4ef909a5846960d78eb9bd0f7123604e2",
-        "tests/fixtures.ts": "sha256:7de2068cfd2300077449d9229730523a5d31589e75eed19e9af3367926831dd3",
-        "tests/mount-proof.test.ts": "sha256:bbf1a3515c87c06561dc3b4f89bc9569999c1fb43bdf404225d1be06c21b91fb"
+        "server/index.ts": "sha256:46f3b1137de49d5cd6e223bd508bd920ed910d525ea836432dac6feceadf0b64",
+        "tests/conformance.test.ts": "sha256:250ab7c0692fc9e6832804b5d15fe0b6de990eb1f838e4fa6a0787e3ce0ef43c",
+        "tests/fixtures.ts": "sha256:9ab2276680e6ffd46dec34f1459891b7368dbe4a9bf4889ac7bef2aeb21e7d4f",
+        "tests/mount-proof.test.ts": "sha256:74e143a8a11be1ccfc4d4cef13fad6b3a8476d5f48851641c447b54e75026b45"
       }
     },
     {
@@ -1801,12 +1801,12 @@
         "LIVE_QUALIFICATION.md": "sha256:4c74c41a871dc50305db1dce68db8528ab1a71cf761a5837d7b808c14e72fbde",
         "README.md": "sha256:eb720b6f52eff6ddbbe1bdc8008a5d475bb0fccb20258cbdd1159044475be67a",
         "recipe.json": "sha256:f6e808df8387ea2f7ec89fb2ec3cb09193f31b0e533a18c3bbcdf475c922f817",
-        "server/adapter.ts": "sha256:7734061afd0d8ffdd56292e3eeb43b990408d8be9f9a855248a72b6fae055431",
+        "server/adapter.ts": "sha256:aa23c0d19d5832272c5f7ca7d5ca49b793a2e219cc3ba7f9f8d82fcac81101b8",
         "server/client-contract.ts": "sha256:412ca57709def3ccc195c798cca0c2e526195010371296c9e922755d69e053b3",
-        "server/index.ts": "sha256:b0c8de6cb0ecd901cbac3ffdecfde74d940200da4ad9586bdaf617c7fbe1db28",
-        "tests/conformance.test.ts": "sha256:ec4db2754ba6f2944cf68e7a0e78ec5c9143e3fc9fb1172e4fbc2f2cc4d95cfa",
-        "tests/fixtures.ts": "sha256:e8a87826c1e822f470bab55030e30d470a900514023537a790b9e5fa8f139ec8",
-        "tests/mount-proof.test.ts": "sha256:8164ee2b119a22a6b08fc6e7827c962305a57d24cb5e069845f59da90db272ac"
+        "server/index.ts": "sha256:17d1eccdd1d275f8257529e5de90a8e92687c5ee6d3ec1a54501d00087fca4af",
+        "tests/conformance.test.ts": "sha256:9c7b399770659bdf110cf3d95becfeda5403cde7d062cec72aba59713366d687",
+        "tests/fixtures.ts": "sha256:7fd69173bb8e97ea55f30bc9ea228f54c2ac19406483dc251380e1694050f732",
+        "tests/mount-proof.test.ts": "sha256:d8cd76f2d417243f16a83ecf414d2d54e512d75aceeec32af87ee2f445fa939d"
       }
     },
     {
@@ -1851,12 +1851,12 @@
         "LIVE_QUALIFICATION.md": "sha256:18b93be6142c8c919d591c2116dc84aa642c724fd631dab2db78c4688c029dd7",
         "README.md": "sha256:da057c480acfcc850ffb8dfcd323bdda0d0c1aaed1d9ccc60fa290cdd00fe321",
         "recipe.json": "sha256:2ad147dcdccd23b019c704835ea287154141607e44062f70b325c96fe47ab6d1",
-        "server/adapter.ts": "sha256:aaaab27c2e9386e61e614203dbd0460d6eef41acec1932029ade4154afc91209",
+        "server/adapter.ts": "sha256:48d053976760532fa249564265b6b117db3836c20b6a6b555511b8459b6c2c01",
         "server/client-contract.ts": "sha256:0fef481b7fce8e48ed833cb7647a65d29df478e212e68133f3b514edbe539693",
-        "server/index.ts": "sha256:5bb7450fb39adb159b5378a07b200d6e20b08d692bbc3f92077f0e4ef67f5431",
-        "tests/conformance.test.ts": "sha256:ac29378e689e32b1b6594caaaa17ab106d2facfe2cc0b1e78838d301bac49306",
-        "tests/fixtures.ts": "sha256:7157ee6147b961e75df131552d904e4f0cb04c78c38ed8875a015b23af1c9044",
-        "tests/mount-proof.test.ts": "sha256:f3e6558102f217850124c090242b6924341766891f64852a17cd34bf6214b06c"
+        "server/index.ts": "sha256:225d1d0dd8e1c283406b4315f7e00c19ae5e144a0fc2db47627f83a5b0b11bfa",
+        "tests/conformance.test.ts": "sha256:88aacf455192d40492646a4725ac28a09064308a812ebcaefd56a6070bd44c80",
+        "tests/fixtures.ts": "sha256:62323cd945b3daef16a0cd8503d9439091f7a298260b36a14ac21259500f70cd",
+        "tests/mount-proof.test.ts": "sha256:8a07942511f3eb28513efe6521dc31c4492bd92c38800112ebd1591bd3c52380"
       }
     },
     {
@@ -1898,12 +1898,12 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:ba4c5041b557f72c911712e3ef3feed4f941262cdbc3a210791ca2cb0f625382",
         "recipe.json": "sha256:1746128520596da8eb725aa863fccaac68bdce7b223783ab7dd296ad7148e5ba",
-        "server/adapter.ts": "sha256:e5fcb50768fd0198dbf738c4e9811279d06f75f5f5dd7d7f99eac9bb121b3b26",
+        "server/adapter.ts": "sha256:de01896219aedf0a758d241163fa114ac44fb585f3c36a387a438ae222f6206a",
         "server/client-contract.ts": "sha256:acd6d38c9d2c05b54e2074460a202cec5cb9c02eedc948f1127677454ec62552",
-        "server/index.ts": "sha256:3d5e1037012697c4349cf0983c3d2c0e3bc1a8a516f1e783043b6d732f2edd69",
-        "tests/conformance.test.ts": "sha256:bee86f72531af14ef645a2adfa6a0b5a7570bd068969b605468ee572a1e8e971",
-        "tests/fixtures.ts": "sha256:64359338ee1e55a16f6f188ecb6324c75314b39e21013b4473fa5e27d5323715",
-        "tests/mount-proof.test.ts": "sha256:98f7af8ee04f83e567119d7cbc79696bd062b47ac16c8592ee10c4f50eda893b"
+        "server/index.ts": "sha256:a0d1a9b123603218116fabc77066683fbb3331ddc00fad6066b3c20e97d40c9a",
+        "tests/conformance.test.ts": "sha256:a39f57115b0dd848e6608772819c65d174e568864e6398254d3b41efbb1d206c",
+        "tests/fixtures.ts": "sha256:cdc5395ace96e32a8abd78f8535dbce63e31c449f3f4aa6305375ec394f47983",
+        "tests/mount-proof.test.ts": "sha256:806e814f59c8cc196daafeb6c72dd46af987d3493da68277008bf9656e4eb658"
       }
     },
     {
@@ -1942,12 +1942,12 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:a0fd8b600d09814046ffed9833d707c4eb0e43e7341361ed3a79d89a7cc398f6",
         "recipe.json": "sha256:f96c73b6cef1293f38f0a5a56eddb31681ee3dff95247203e8ee74e44fdccc1e",
-        "server/adapter.ts": "sha256:a5bde64ea89221eaf21ce844ef5f34eddabe984f5a4a257b5e644782ef7f3198",
+        "server/adapter.ts": "sha256:be71ed0fa3fd7308106719910a78c4b0ca46288302bd979088d789d0fbfc9832",
         "server/client-contract.ts": "sha256:5743f1444172381fca33d08caa694da1321d49720378b7cd0dcdaaab6f83cad1",
-        "server/index.ts": "sha256:5bde2ae390ffaa4e0699a9b330e13ce6a54e9301194601cf38a4a116364bd924",
-        "tests/conformance.test.ts": "sha256:9e779667262d69736fb1e0d59062b29f8a88c0ba9958b9e3225639e7a75e0f5f",
-        "tests/fixtures.ts": "sha256:3137b3fdcdda56d67f975bbe72ae91ce2e2ccc2446a412843fd2274d1282d71c",
-        "tests/mount-proof.test.ts": "sha256:e902ebe545967501aba18dd0f9bbda1eb2a17cf7b251bb406ed975b3d923d712"
+        "server/index.ts": "sha256:7434b3a1fbc9ccdb3dc90e951aa9dfef04a5964910343b23e829bfbaa9e7bbcf",
+        "tests/conformance.test.ts": "sha256:ba1bc53eb745d278c3d60674fc258dc1635d22eb88b6c13ecb121fed68b1f2cd",
+        "tests/fixtures.ts": "sha256:5f510c291a3e4150874ece9fcd2b87ad267a995771ba4804b25f5fb78fd183b7",
+        "tests/mount-proof.test.ts": "sha256:629c46e333bbd375afa4e1693f37d6f0af613a890b78796494924b6754ebdde6"
       }
     },
     {
@@ -1987,12 +1987,12 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:8f5090b337543826aeb8fcb5db5dab479fc4941fc6154eb620af41c0944dbdc6",
         "recipe.json": "sha256:4858862df0705f24028393df470000ee152740ef8bbc657fde4575f79e9d0bbb",
-        "server/adapter.ts": "sha256:1283f94f38f101b3378e58f582d5628e814279f1b4030bab343550501532dfcd",
+        "server/adapter.ts": "sha256:b0dd0575709d17f5fd7d8cdba7861e2b4b794851e6b690d3eaa6958106f0dedd",
         "server/client-contract.ts": "sha256:d8b3639a934143cac7208dab02c1a58b4d20c52d8ddead0f34cf46967e849475",
-        "server/index.ts": "sha256:27abb64110b585b9556820943c066177bd7436d0fe9a3fe44cd99af4b203fec9",
-        "tests/conformance.test.ts": "sha256:9bae82a3fd50344b6ae1fc523943783aec04590984d1069d70b14687cd919d1b",
-        "tests/fixtures.ts": "sha256:202790a2847fcdf2fd981918fd0bc6de8e79c851f2242edf6dd6fc578a2c1abb",
-        "tests/mount-proof.test.ts": "sha256:6b055b93f7dd17ba1a81410fe43bf9a60b9a01aa7aaf427e2b5d5eaa06f60991"
+        "server/index.ts": "sha256:fc3b344379ff535b43d9c5046b2017af92b3e5062b8127b5007f29fcc44cf7e3",
+        "tests/conformance.test.ts": "sha256:99d492d4514ca8e49edcc95b650828ee3833f111084ed105d7c8a861497b20be",
+        "tests/fixtures.ts": "sha256:33bccaeab40edf35534572e59e22dc020b2bef3709cdea6d5f9e60b2ff1d1de8",
+        "tests/mount-proof.test.ts": "sha256:45ec558bc0617a5d1519f995addc364f6844ed363ac8bd4e35391f79348a0b91"
       }
     },
     {
@@ -2035,12 +2035,12 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:9b3e095245874020b0e88cd27ed0fa95414467f9a0dcb08be0cd9f3eaadf9a0e",
         "recipe.json": "sha256:950291333f91913009cdf354eccb99d128b38a2e319eb0532f8953830585165d",
-        "server/adapter.ts": "sha256:48c71adf5392577d36c68d8b47db478a753479dcb16577f0b7b682e370e7cc2f",
+        "server/adapter.ts": "sha256:4aa3a1b84ffe21ba03b14b8226051dc901fd6386720b035735c2a5c8e30adf18",
         "server/client-contract.ts": "sha256:da60be1e06f68f5dad2db3538fe86e0d00d415b3e56a4b569865acb2c386ddba",
-        "server/index.ts": "sha256:6f2c1d2a6e9012518dd97740f569c00ffc33ebaade396d0efcb936a64d04cff1",
-        "tests/conformance.test.ts": "sha256:8b4e115883904248440fad4075e940ba516f73a1ab2f317b64a045dd4448d0d9",
-        "tests/fixtures.ts": "sha256:ff16411aaddd14d84801d227df6f22d87b4152df5c20a66bdb0f0a7cd3e7eec4",
-        "tests/mount-proof.test.ts": "sha256:8ad0a56663a8540129a990a1e4fe303180edacd0c300ce5d12f63bd7fb8c23f3"
+        "server/index.ts": "sha256:ea19753852505026d665ba0b9a39825862371bbecb770431502f78b1395159bc",
+        "tests/conformance.test.ts": "sha256:b2db90460ddf0ab9d226c6c38fad6678a67b0f7f5bf5a5301306ce97abc1c03c",
+        "tests/fixtures.ts": "sha256:a4af0d134a996e3475dba7253e64184aebebf797588e8b7f358c519e6051cc82",
+        "tests/mount-proof.test.ts": "sha256:9413eba81baeecb6bc656b5d691e58cd3f206346a8c7ddbaf98a25b1f0c2e9d8"
       }
     },
     {
@@ -2081,12 +2081,12 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:078f5ca3be4224d4019117ec5c0668921a038e4d558b069ce0225df2e1c13dd0",
         "recipe.json": "sha256:90319015387b7ec447d16e1edcce85d3de8b31a3aaa2410b2161daa53838699a",
-        "server/adapter.ts": "sha256:76c1296392feae515181e1eaa28ea164f33871e3527723af67df22bd4d01a12e",
+        "server/adapter.ts": "sha256:b8fdc66e67d2bf9a0c1910977a50ded3b1df225033c41cd2f9298fdca89f93ac",
         "server/client-contract.ts": "sha256:65331f8e390094e851213f5209aa4aec924d41796c9802853c761ba9d9c293c3",
-        "server/index.ts": "sha256:b0b52139d073e4777ebc8f3f21fc00f1d132692b473d3dae4b369d8c565c8133",
-        "tests/conformance.test.ts": "sha256:90ab055cfc4bd4793527636bfdcca483bc45e100ea860a4d1eb68766a870788b",
-        "tests/fixtures.ts": "sha256:2dd2afc22d7527b061f9dece7878935b272ccf782e8f0dd10843a2168569cf35",
-        "tests/mount-proof.test.ts": "sha256:d8e5292751c59b5aca91152a98df7cb7953c8751824853cf7297c72da4eaf51b"
+        "server/index.ts": "sha256:0aecc265ce3738b17323302a8a8b080c3054e9b0f863bfea04b99bd634e50547",
+        "tests/conformance.test.ts": "sha256:9b384af6676ea642099cc57793c264efc6bf47fde8856199722ac90d5581e986",
+        "tests/fixtures.ts": "sha256:093bc4db3b48fcc5f3115428f81867d68b65f75304a1727f2be590fdcbdf14de",
+        "tests/mount-proof.test.ts": "sha256:b37154b78edc9e620a8bf51bcee24be1de2adb207616e7edc416092983d43dd9"
       }
     },
     {
@@ -2127,12 +2127,12 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:74ae7b6df2c3e0ef85fab680cb79074cf429db835cea3d2cb2b145a9e4f734f4",
         "recipe.json": "sha256:d780aff2a4ccc46c7181deaf13e544600c0457ab4d4392a20393fc65b84a7e23",
-        "server/adapter.ts": "sha256:9048162fe9491e725e987fdbe21285fbd76b1effc7362808cc644241c6467b3a",
+        "server/adapter.ts": "sha256:686522e8efd332c16866d79ba3bcb69c8b77d67dcf7db0ff1d2e44f07f87b602",
         "server/client-contract.ts": "sha256:414117648ee2064edef948bca5f5eda6d634e2b074d6677903fc861a37fc6e27",
-        "server/index.ts": "sha256:313b3ab9e41e01251644719ff0aeefab6e74aa52a21756b825e4507653265da4",
-        "tests/conformance.test.ts": "sha256:e1f092000618acaa88cdf51c1d13845a416bae4109a998f3e8f9faf1fe068dbc",
-        "tests/fixtures.ts": "sha256:4e398f739522ed37d0586b0dca6764c822626003221aa83934c760feecfb6024",
-        "tests/mount-proof.test.ts": "sha256:56a09eec788ff7a9463122e843f3844d446435fab01d722b638e205140acf5dd"
+        "server/index.ts": "sha256:f0332054328e607da1134ff4b8602add6ef6e2f4b3eea9668642e157e7f937ff",
+        "tests/conformance.test.ts": "sha256:f7c9270bc89fbacda772b756fc77f51ef4fcbd93fea1c1cf870e79475e58c968",
+        "tests/fixtures.ts": "sha256:bacd110d8dad914a624b6592703d2829abd6b5b99045b94b5eeb58db87f7b0bc",
+        "tests/mount-proof.test.ts": "sha256:ec8359f8193692f44547bdf501e606c5797f6cd6b51a447b142644b67542765c"
       }
     },
     {
@@ -2175,12 +2175,12 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:a08ab7ddde98e0690cb39aa74024544908a2ef0db53679d9bc2da0ce4a1eddc9",
         "recipe.json": "sha256:9dae4a586d44d605453988715e2b9a8c5a66e30f4a5306577eacee5973db6f78",
-        "server/adapter.ts": "sha256:e598ef13622242ec63b873bfce8b992ff5bb8fe2ea397f8d77c1c96050cd93de",
+        "server/adapter.ts": "sha256:64837e0642351340a39b8b14ebf9826a06f7924d59283ded660783b9faa9388b",
         "server/client-contract.ts": "sha256:43ba100b7b47902b2925c3d340ac933e3da79fd4ac9b18390c71a73d1f0ea446",
-        "server/index.ts": "sha256:e56c8484776eb31ffe3d68203f1fadda6feabcd4983298d9fe2a4998898ef793",
-        "tests/conformance.test.ts": "sha256:dda7d5a652e6de983a52213ba1bf5c1711de92b29fd8c4d78189f64602a09b67",
-        "tests/fixtures.ts": "sha256:f16b7b5cc01781d6b12009507c504a8c7422109a1fec8d66aa47dbea86ba1ad1",
-        "tests/mount-proof.test.ts": "sha256:dec56641e9bbde9e969397fa9b1b4a38ead7eca0adc14881fed77c827f2e8266"
+        "server/index.ts": "sha256:b00ba927dcbd61397d70dbd66e415f61303ae2a270832b1685141eaa295b5a06",
+        "tests/conformance.test.ts": "sha256:656ae9ade12afb5efca94007cb618890d296b9810a8f42b0637fc2a5afab39e2",
+        "tests/fixtures.ts": "sha256:b8886aa6b536fe28786ea35437ce14c0c500968589949a160b664ca10710e39b",
+        "tests/mount-proof.test.ts": "sha256:4eb0c3f33e8994e547155fa9f1722590b9e881b52ad4b3bf2ce7ea153fda63e1"
       }
     },
     {
@@ -2219,13 +2219,13 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:57cd55e7aea6e0e4a82da3279c8b251cdf9aa7bf6620d6b67215975c8ff4b049",
         "recipe.json": "sha256:1ce719160605948e72cdb0f9c00fc76b7d7abe63c7eb0861d8b0455d66c45abb",
-        "server/adapter.ts": "sha256:3eee78490a1549da74bf84a7a97704bbf30e6f860944c48a312a0418d5806e1c",
-        "server/client-contract.ts": "sha256:75ab7d8a89bb35b52939221a4962ead6099cf6fc57e4fbfe72ea4fe23026c3ed",
-        "server/index.ts": "sha256:614ecb5ee555e7f3e6764b7c82f10504cf1090228d576d16993d666950b52767",
+        "server/adapter.ts": "sha256:7e51026c74c10840d3d8bdecc11642507c54aef1c704e9a0a34ce5c322857618",
+        "server/client-contract.ts": "sha256:f2de603ef4064847758028537edfc9866508af7b42dbf598d8cbd584a63132a9",
+        "server/index.ts": "sha256:5d329f7ab06de162d7789a0e8898e1476b7161cca57d95626769591225861b6f",
         "server/oauth.ts": "sha256:a137b33d370779e44ad769aa06c4afd42c75f8840fd0dbadb0590e5f345917d5",
-        "tests/conformance.test.ts": "sha256:f1a0d3a1235bc284510d582072b046807b6e555bcf7ab976e1073aeae5f039f5",
-        "tests/fixtures.ts": "sha256:41243ad6beee03c6834c03e4210b4878b6ffc533067c15317447c81e2d0aaa4b",
-        "tests/mount-proof.test.ts": "sha256:428e45c87b16c290ee91d1b859ec568fd5d9b69918a86448c369e576ae812a29"
+        "tests/conformance.test.ts": "sha256:9b7e4d842adcd66058624266de5c9d9265409cd0a89bc8cd47e1a6dab15fc0cd",
+        "tests/fixtures.ts": "sha256:7868aeb74641e65f3f6caf7b21de6a60aa5051a355dc879bbd4363191ad5b5df",
+        "tests/mount-proof.test.ts": "sha256:7dc23ebdf9ea897084aaf70e276f1a87e480d3a9801503d65ab09bd27053ad66"
       }
     },
     {
@@ -2271,12 +2271,12 @@
         "LIVE_QUALIFICATION.md": "sha256:cba85fa77696b11bd182d31296eac1b0621fcd9adc7bef8da53169308256f970",
         "README.md": "sha256:953f64517edae44a1c31bb5e79eee289822d4cbf3c870106de564f9686b7a491",
         "recipe.json": "sha256:fe36de83c086d490fd144dd887d294a1992647bfd18a52fc245756800c66d932",
-        "server/adapter.ts": "sha256:4dc0681c2c7326145050362ee926def83bf2db1293048ae46fbf7d5ab940e4bf",
+        "server/adapter.ts": "sha256:7f7895bbd8755cf9a0948abe3472e47f79fb58bc7eb65b95ed0e3043d6ac6d30",
         "server/client-contract.ts": "sha256:7415b2c362af5f5dced0b6c5193dc82dfe315c5928727b6b59faa8ab4b59f32f",
-        "server/index.ts": "sha256:c238fe7ee9d478e80a948f189c4d42d08ae4c65fd7ddfecae2a5d219a387c0a6",
-        "tests/conformance.test.ts": "sha256:7295967b557310c26a5f8f34d7049017772c2caac968f9459d3b8f182a2f8863",
-        "tests/fixtures.ts": "sha256:873f521d39243719a868958fcb502d6283aa36ded39f4dd535b700c5617d1850",
-        "tests/mount-proof.test.ts": "sha256:d990cef33d0f565734e6aaef5a7eab161f9aebedb2305c03addade5821e94fd4"
+        "server/index.ts": "sha256:5e4ddc0bd2f11daab668ef1d3c224dd89a49024b669ad03b8d771982e6b75a79",
+        "tests/conformance.test.ts": "sha256:e668683b2d40e22808f60884db671ae35c35476b61e57d8deda83445068abfd6",
+        "tests/fixtures.ts": "sha256:4e145173b04201febd6cdf6c5f0aaadb89b5df1ba43c9f1e4d92cf8e68c332e9",
+        "tests/mount-proof.test.ts": "sha256:e53325eed9850be98644dced187f4d178e26822061bcaba05781ffc47f08fb09"
       }
     },
     {
@@ -2323,13 +2323,13 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:b64f4e64a43ed97b57ab712d8f62b4a5da048b39ca228ed6a290b15c56c77ade",
         "recipe.json": "sha256:e5ac6f93aed1e1267b8cc7739745e2c6e452b9372622a0c9cb6aba0679ba7167",
-        "server/adapter.ts": "sha256:1af7d968860f32a0ec0c8ddaf22cd79dfbab7e0bd7055bd316be55b211c89ac5",
+        "server/adapter.ts": "sha256:216656f0f0fbe7464cb5de8020aab4d66c89fd082e88f5b14c2aecdea9badd5d",
         "server/client-contract.ts": "sha256:dc15f164215ef81c7ab336e0377327b8b3aab297a79fd4c9dec09c354fc48ea1",
         "server/digests.ts": "sha256:835231457aeb565193657b8f3895317a19d754ca34e5eef2129b261491c50e5c",
-        "server/index.ts": "sha256:cfbfd3b7099b1ed7169e44042a38e2e3b40a019750e218a17631ea5164c328a6",
-        "tests/conformance.test.ts": "sha256:e43f69f58048f58ee77c86c69cd02b8221d8a8116f8f235018c510032542a9bd",
-        "tests/fixtures.ts": "sha256:b517c63331f39bf8d8154fae61370200762eba759998d3c8b084967c24b71e15",
-        "tests/mount-proof.test.ts": "sha256:ba34b7fd562e56fdc6b8a1719acff1f0853dbe5f925589fbdb7e93bbb15e37a3"
+        "server/index.ts": "sha256:6f7d60466edfe446c2d3d2666989643d91ee173e68b46194b907f35d61adcf25",
+        "tests/conformance.test.ts": "sha256:9ee764dfe38086cb118e123287612c560b134d64b8b4f38df6a846fe8186805e",
+        "tests/fixtures.ts": "sha256:252ca4fbb7792c0179395ea839067a2dff201038d0e43bc9c0bb80511055b342",
+        "tests/mount-proof.test.ts": "sha256:a41c2885a3e8a7d88d1cefed4006cdc7797792eb57cd04319e440864cc909d7d"
       }
     },
     {
@@ -2368,13 +2368,13 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:7cbc1d1bd6154a0c50d873a5019b840ddf2053c6390316c9fe28ed9211ae9eb7",
         "recipe.json": "sha256:6576e8bf26cd3240b4569955a9134876a604691b53cf9bc8bcca1666cd2e98c7",
-        "server/adapter.ts": "sha256:092b3c47b12c46d969a2751999226de93ce7a5f1e9032134659b94c99f5e5158",
+        "server/adapter.ts": "sha256:d6010ef14c4d16d41b0c452e74d5d220c3615b67003772047f25bfa5089bd72a",
         "server/client-contract.ts": "sha256:9d82ee575f245f3c656fc2e7c45992b9a9b85478a53db81f0d2c4257c7524e84",
         "server/digests.ts": "sha256:6da903c72360c82ac786d4b0aff20f426ffc1989bf1f4ddd955dcdf825557d6e",
-        "server/index.ts": "sha256:caa950b42d0371a53a719331d0f9d567901bfe8488199a87531ad0824e08cb13",
-        "tests/conformance.test.ts": "sha256:2a647596e4aefb4bb5432a4ac89312c0bf9f8f20c3f6ebf9ebf0feefb65c815e",
-        "tests/fixtures.ts": "sha256:80dc0b17882d23146c285214a456eda6b933484a5600e37b3e3688470d89128e",
-        "tests/mount-proof.test.ts": "sha256:ae828283d8c5f428e6670155b515b0c1f8e19011498acfed810caefa2618a640"
+        "server/index.ts": "sha256:ad9e14a7426d083e038c1df476c7a24bcdd73438369d506f58e136fafc8c5f49",
+        "tests/conformance.test.ts": "sha256:ed704de1674d7cacf1c9eb79374c502c4244ed862c398bbcc657ef0427a63db3",
+        "tests/fixtures.ts": "sha256:fb326da7f1752b6f1bdbc723626913093f0a1cb0ee587fe1fba96a61fa9d475f",
+        "tests/mount-proof.test.ts": "sha256:b943900a2e4d6f3353cae0ffb87be77cce8d3c013b39f4ba951a58c7d5c2ec07"
       }
     },
     {
@@ -2417,12 +2417,12 @@
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:49b143eb7c679630c0c32c7f94e192477c7e7bf4ba9e8bd086cf33adb0e42d30",
         "recipe.json": "sha256:9245dfab59ec38d88ecd6f27874dce773fc254399cb4ba66b8cd091492f62e5a",
-        "server/adapter.ts": "sha256:7117a782a76795a7f2c7cf7f869d0ed8f58ff2c4d9b506927774b3fdf99f4787",
+        "server/adapter.ts": "sha256:29ab031436909a342da530ca39f003e0811fd01111e7d10ef9dafea85aea334f",
         "server/client-contract.ts": "sha256:d8080b888445433d19f9a886432d7d0d33edaa9eb479e85d2820be941f0391ee",
-        "server/index.ts": "sha256:a7f1caefdd699aa1dc4641af123bdac965bc0e2d137f3995839b596efd29c42e",
-        "tests/conformance.test.ts": "sha256:221e5bc07bc98dc5192c368066696fe4a1d9284e6dee50f1aa624522088c892a",
-        "tests/fixtures.ts": "sha256:70881fce2771905a90d12a65b07e35b314900a9f978dee887208f0c9d364729c",
-        "tests/mount-proof.test.ts": "sha256:8fde27496d11ceb4ff4408bfc35af961e88abaa7b759b4d194b01473c68922af"
+        "server/index.ts": "sha256:4f3e377486bc4d3bc902bffc9fc381499c1d8e413c8f52cef1e0e6f72f74039f",
+        "tests/conformance.test.ts": "sha256:a129a7c8e72bdf8f27a5e546d5706aa59d45f6974e3a9cfddfb835b373450627",
+        "tests/fixtures.ts": "sha256:a4fef28b4ad486d731567cb59ad4077eb63bb102ace88a6158c31b74fc64a205",
+        "tests/mount-proof.test.ts": "sha256:235e06d40b7515f55e1526e0f8070a73aecf6e553079c3776dc90e4909a661da"
       }
     }
   ]

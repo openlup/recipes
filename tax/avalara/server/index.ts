@@ -11,7 +11,7 @@ export {
   type AvalaraRegistrationRecord,
   type AvalaraStaticTaxCapabilities,
   type CreateAvalaraTaxAdapterOptions,
-} from "./adapter.js";
+} from "./adapter.ts";
 export {
   AVALARA_ORIGINS,
   AvalaraTransportError,
@@ -30,7 +30,7 @@ export {
   type AvalaraTransactionResponse,
   type AvalaraVoidTransactionPayload,
   type FetchLike,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 export {
   buildAvalaraCommitCode,
   buildAvalaraReversalCode,
@@ -42,4 +42,4 @@ export {
   majorToMinorAmount,
   minorToMajorAmount,
   taxTaggedDigest,
-} from "./digests.js";
+} from "./digests.ts";

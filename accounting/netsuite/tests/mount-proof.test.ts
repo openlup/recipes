@@ -12,14 +12,14 @@ import {
   createNetSuiteAdapter,
   createNetSuiteHttpClient,
   resolvePinnedNetSuiteOrigin,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   buildNetSuiteExportRecord,
   FIXTURE_ACCOUNT_ID,
   FIXTURE_PRIVATE_KEY_PEM,
   FIXTURE_SENSITIVE_CANARIES,
   FIXTURE_SUBSIDIARY_ID,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const FIXTURE_ORIGIN = resolvePinnedNetSuiteOrigin(FIXTURE_ACCOUNT_ID);
 

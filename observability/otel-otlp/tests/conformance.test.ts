@@ -27,7 +27,7 @@ import {
   type OtlpExportLogsServiceRequest,
   type OtlpExportMetricsServiceRequest,
   type OtlpExportTraceServiceRequest,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_AUTH_HEADER,
   FIXTURE_AUTH_SECRET,
@@ -40,7 +40,7 @@ import {
   FIXTURE_NOW_ISO,
   FIXTURE_PII_EMAIL,
   FIXTURE_SERVICE,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const RECIPE_ROOT = resolve(THIS_DIR, "..");

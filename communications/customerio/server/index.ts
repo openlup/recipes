@@ -6,13 +6,13 @@ export {
   CustomerIoTransportError,
   createCustomerIoHttpClient,
   resolveCustomerIoTrackOrigin,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 export type {
   CustomerIoClient,
   CustomerIoHttpClientOptions,
   CustomerIoRegion,
   CustomerIoTrackEntityPayload,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export {
   CUSTOMERIO_PROVIDER_KIND,
@@ -20,20 +20,20 @@ export {
   createCustomerIoEcommerceEventsPort,
   customerIoStaticCapabilities,
   projectCustomerIoStaticCapabilities,
-} from "./adapter.js";
+} from "./adapter.ts";
 export type {
   CreateCustomerIoConsentPushPortOptions,
   CreateCustomerIoEcommerceEventsPortOptions,
   CustomerIoStaticCapabilities,
-} from "./adapter.js";
+} from "./adapter.ts";
 
 export {
   createCustomerIoWebhookHandler,
   verifyCustomerIoWebhookSignature,
-} from "./webhook.js";
+} from "./webhook.ts";
 export type {
   CustomerIoWebhookEvent,
   CustomerIoWebhookHandlerOptions,
   CustomerIoWebhookRequest,
   CustomerIoWebhookResponse,
-} from "./webhook.js";
+} from "./webhook.ts";

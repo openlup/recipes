@@ -18,14 +18,14 @@ import {
   createMetaCapiHttpClient,
   type FetchLike,
   type MetaCapiRequestBody,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_ACCESS_TOKEN,
   FIXTURE_NOW_ISO,
   FIXTURE_PIXEL_ID,
   FIXTURE_RAW_EMAIL,
   FIXTURE_RAW_PHONE,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 function createTestQuoteEngine() {
   const catalogItem: CommerceQuoteCatalogItem = {
