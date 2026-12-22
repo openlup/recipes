@@ -495,13 +495,10 @@ describe("recipes/payments/braintree — Stage 1 & Stage 2 conformance + securit
 
   it("rejects planted-defect negative controls in runPaymentAdapterConformance", async () => {
     const fixture = createBraintreeSafetyFixture();
-    const brokenSubjects = fixture.subjects.map((subject) => ({
-      ...subject,
-      adapter: {
-        ...subject.adapter,
-        createRefund: undefined,
-      },
-    }));
+    const brokenSubjects = fixture.subjects.map((subject) => {
+      const { createRefund: _removed, ...adapter } = subject.adapter;
+      return { ...subject, adapter };
+    });
     await expect(runPaymentAdapterConformance(brokenSubjects)).rejects.toThrow(
       "payment_adapter_conformance:refundCreate method present",
     );

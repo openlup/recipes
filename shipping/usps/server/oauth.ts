@@ -45,7 +45,7 @@ export class UspsOAuth2Error extends Error {
     readonly code: string;
     readonly status: number | null;
     readonly retryable: boolean;
-    readonly retryAfterSeconds?: number;
+    readonly retryAfterSeconds?: number | undefined;
   }) {
     super(params.code);
     this.name = "UspsOAuth2Error";

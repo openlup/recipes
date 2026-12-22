@@ -224,7 +224,7 @@ export class KlarnaTransportError extends Error {
     diagnosticCode: string;
     httpStatus: number | null;
     phase: "before-dispatch" | "unknown";
-    retryAfterSeconds?: number;
+    retryAfterSeconds?: number | undefined;
   }) {
     const safeCode = toSafeKlarnaDiagnosticCode(input.diagnosticCode, "KLARNA_TRANSPORT_ERROR");
     super(`Klarna transport error: ${safeCode}`);
@@ -389,13 +389,13 @@ export function createKlarnaHttpClient(
   }
 
   const origin = KLARNA_API_ORIGINS[config.mode][region];
-  const cooldown = createRetryAfterCooldown({ clock: config.clock });
+  const cooldown = createRetryAfterCooldown({ ...(config.clock !== undefined ? { clock: config.clock } : {}) });
   const hardened = createHardenedFetch({
     allowedOrigins: [origin],
     fetchImpl: config.fetchImpl,
     timeoutMs,
     maxResponseBytes,
-    clock: config.clock,
+    ...(config.clock !== undefined ? { clock: config.clock } : {}),
     defaultHeaders: {
       accept: "application/json",
     },
@@ -423,7 +423,7 @@ export function createKlarnaHttpClient(
     path: string;
     body?: Record<string, unknown>;
     idempotencyKey?: string;
-    signal?: AbortSignal;
+    signal?: AbortSignal | undefined;
     allow404Null?: boolean;
   }): Promise<{ data: TData | null; headers: Headers; status: number }> {
     assertNotCoolingDown();
@@ -440,7 +440,7 @@ export function createKlarnaHttpClient(
         method: input.method,
         headers,
         ...(input.body !== undefined ? { body: JSON.stringify(input.body) } : {}),
-        signal: input.signal,
+        ...(input.signal !== undefined ? { signal: input.signal } : {}),
       });
       const text = new TextDecoder().decode(res.body).trim();
       if (text.length === 0) {

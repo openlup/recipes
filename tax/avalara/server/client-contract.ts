@@ -25,7 +25,7 @@ export interface AvalaraTransactionLineInput {
   readonly number: string;
   readonly quantity: number;
   readonly amount: number;
-  readonly taxCode?: string;
+  readonly taxCode?: string | undefined;
   readonly itemCode?: string;
   readonly taxIncluded: false;
 }
@@ -53,44 +53,44 @@ export interface AvalaraCreateTransactionPayload {
 }
 
 export interface AvalaraTaxDetail {
-  readonly id?: number;
+  readonly id?: number | undefined;
   readonly jurisType: string;
   readonly jurisCode: string;
-  readonly jurisName?: string;
+  readonly jurisName?: string | undefined;
   readonly country: string;
-  readonly region?: string;
+  readonly region?: string | undefined;
   readonly taxType: string;
-  readonly taxSubTypeId?: string;
-  readonly rateType?: string;
+  readonly taxSubTypeId?: string | undefined;
+  readonly rateType?: string | undefined;
   readonly rate: number;
   readonly taxableAmount: number;
   readonly tax: number;
-  readonly exemptAmount?: number;
-  readonly nonTaxableAmount?: number;
-  readonly nonTaxableRuleId?: number;
-  readonly sourcing?: string;
-  readonly rateRuleId?: number;
+  readonly exemptAmount?: number | undefined;
+  readonly nonTaxableAmount?: number | undefined;
+  readonly nonTaxableRuleId?: number | undefined;
+  readonly sourcing?: string | undefined;
+  readonly rateRuleId?: number | undefined;
 }
 
 export interface AvalaraTransactionLineResponse {
-  readonly id?: number;
+  readonly id?: number | undefined;
   readonly lineNumber: string;
   readonly lineAmount: number;
   readonly taxableAmount: number;
   readonly tax: number;
-  readonly taxCode?: string;
-  readonly taxIncluded?: boolean;
+  readonly taxCode?: string | undefined;
+  readonly taxIncluded?: boolean | undefined;
   readonly details: readonly AvalaraTaxDetail[];
 }
 
 export interface AvalaraTransactionResponse {
-  readonly id?: number;
+  readonly id?: number | undefined;
   readonly code: string;
   readonly status: string;
   readonly currencyCode: string;
   readonly totalAmount: number;
   readonly totalTax: number;
-  readonly totalTaxable?: number;
+  readonly totalTaxable?: number | undefined;
   readonly lines: readonly AvalaraTransactionLineResponse[];
 }
 
@@ -445,7 +445,7 @@ export function createAvalaraHttpClient(options: AvalaraHttpClientOptions): Aval
       const response = await options.fetchImpl(url.href, {
         method: params.method,
         headers,
-        body: bodyText,
+        ...(bodyText !== undefined ? { body: bodyText } : {}),
         redirect: "error",
         signal: controller.signal,
       });

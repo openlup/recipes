@@ -98,7 +98,7 @@ describe("recipes/payments/adyen — Stage 1 & Stage 2 conformance + anti-slop g
       recipes: Array<{ id: string; manifestPath: string }>;
     };
 
-    // Full JSON Schema validation (including egressOrigins regex with {liveUrlPrefix} and if/then browserSurface).
+    // Full JSON Schema validation (including egressOrigins regex with {liveCheckoutLabel} and if/then browserSurface).
     expect(validateRecipeManifest(manifest)).toEqual({ ok: true, errors: [] });
     expect(validateRecipeCspManifest(csp)).toEqual({ ok: true, errors: [] });
 

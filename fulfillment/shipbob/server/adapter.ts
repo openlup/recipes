@@ -200,8 +200,8 @@ function buildObservationFromOrderRecord(params: {
   readonly correlationOverride?: {
     readonly fulfillmentRef?: string | null;
   };
-  readonly approveTrackingUrl?: (url: string) => boolean;
-  readonly observationCodecs?: FulfillmentObservationCodecs;
+  readonly approveTrackingUrl?: ((url: string) => boolean) | undefined;
+  readonly observationCodecs?: FulfillmentObservationCodecs | undefined;
 }): FulfillmentReconciliationObservation {
   const recordOrderId = params.record.id !== null ? String(params.record.id) : null;
   const recordReferenceId = safeRef(params.record.reference_id);

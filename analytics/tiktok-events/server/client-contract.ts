@@ -74,7 +74,7 @@ export interface TikTokEventsClient {
 export interface TikTokEventsHttpClientOptions {
   readonly pixelCode: string;
   readonly accessToken: string;
-  readonly testEventCode?: string;
+  readonly testEventCode?: string | undefined;
   readonly fetchImpl: FetchLike;
   readonly timeoutMs?: number;
   readonly maxResponseBytes?: number;
@@ -100,8 +100,8 @@ export class TikTokEventsClientError extends Error {
     readonly kind: TikTokEventsClientError["kind"];
     readonly diagnosticCode: string;
     readonly retryable: boolean;
-    readonly status?: number;
-    readonly retryAfterSeconds?: number;
+    readonly status?: number | undefined;
+    readonly retryAfterSeconds?: number | undefined;
   }) {
     const safeCode = sanitizeDiagnosticCode(params.diagnosticCode, "TIKTOK_EVENTS_ERROR");
     super(safeCode);
@@ -308,13 +308,13 @@ export function createTikTokEventsHttpClient(
     });
   }
 
-  const cooldown = createRetryAfterCooldown({ clock: options.clock });
+  const cooldown = createRetryAfterCooldown({ ...(options.clock !== undefined ? { clock: options.clock } : {}) });
   const hardened = createHardenedFetch({
     allowedOrigins: [TIKTOK_EVENTS_ORIGIN],
     fetchImpl: options.fetchImpl,
     timeoutMs: options.timeoutMs ?? DEFAULT_TIMEOUT_MS,
     maxResponseBytes: options.maxResponseBytes ?? DEFAULT_MAX_RESPONSE_BYTES,
-    clock: options.clock,
+    ...(options.clock !== undefined ? { clock: options.clock } : {}),
     defaultHeaders: {
       "access-token": accessToken,
       "content-type": "application/json",
@@ -354,7 +354,7 @@ export function createTikTokEventsHttpClient(
         const res = await hardened.fetchJson<unknown>(endpointUrl, {
           method: "POST",
           body: JSON.stringify(body),
-          signal,
+          ...(signal !== undefined ? { signal } : {}),
         });
         return parseTikTokResponse(res.data, cooldown);
       } catch (err) {

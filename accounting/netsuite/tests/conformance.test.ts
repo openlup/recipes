@@ -523,13 +523,13 @@ describe("recipes/accounting/netsuite — Stage 2 conformance, M2M JWT, SuiteQL 
           }
           return res;
         },
-        readEntryByKey: base.adapter.readEntryByKey,
+        ...(base.adapter.readEntryByKey ? { readEntryByKey: base.adapter.readEntryByKey } : {}),
       };
       return {
         adapter: leakyAdapter,
         record: base.record,
         readIoCount: base.readIoCount,
-        readFaultLog: base.readFaultLog,
+        ...(base.readFaultLog ? { readFaultLog: base.readFaultLog } : {}),
       };
     };
 

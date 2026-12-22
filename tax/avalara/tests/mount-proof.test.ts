@@ -41,7 +41,7 @@ describe("recipes/tax/avalara — Stage 3 real-flow mount proof (+ negative cont
       readonly method: string;
       readonly path: string;
       readonly type?: string;
-      readonly code?: string;
+      readonly code?: string | undefined;
       readonly payload?: AvalaraCreateTransactionPayload;
     }[] = [];
     const docsByCode = new Map<string, AvalaraTransactionResponse>();

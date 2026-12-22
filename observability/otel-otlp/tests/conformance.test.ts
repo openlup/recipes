@@ -316,7 +316,7 @@ describe("recipes/observability/otel-otlp — Stages 1 & 2 conformance", () => {
     expect(manifest.status).toBe("verified");
     expect(manifest.openlupPlatformRange).toBe("^1.4.0");
     expect(manifest.testedAgainstPlatformVersion).toBe("1.6.0");
-    expect(manifest.egressOrigins).toEqual(["https://{collectorHost}"]);
+    expect(manifest.egressOrigins).toEqual(["https://{collectorLabel}.example.com"]);
     expect(manifest.sdkPolicy).toBe("zero-dep-fetch");
     expect(manifest.webhookAuth).toBe("none");
     expect(manifest.browserSurface).toEqual({ kind: "none" });

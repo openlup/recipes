@@ -315,7 +315,7 @@ export function createSquareHttpClient(config: SquareHttpClientConfig): SquareCl
     method: "GET" | "POST";
     path: string;
     body?: unknown;
-    signal?: AbortSignal;
+    signal?: AbortSignal | undefined;
   }): Promise<TResponse> {
     const token = readToken();
     const headers: Record<string, string> = {
@@ -331,7 +331,7 @@ export function createSquareHttpClient(config: SquareHttpClientConfig): SquareCl
         method: input.method,
         headers,
         ...(input.body !== undefined ? { body: JSON.stringify(input.body) } : {}),
-        signal: input.signal,
+        ...(input.signal !== undefined ? { signal: input.signal } : {}),
       });
       if (!res.data || typeof res.data !== "object" || Array.isArray(res.data)) {
         throw new SquareTransportError({

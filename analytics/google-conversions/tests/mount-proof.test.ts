@@ -94,7 +94,7 @@ async function executeQuotedCheckoutWithConversion(params: {
   readonly request: CreateQuoteRequest;
   readonly eventId: string;
   readonly consent: ConversionConsentState;
-  readonly conversionPort?: ConversionEventPort;
+  readonly conversionPort?: ConversionEventPort | undefined;
 }): Promise<{
   readonly totalMinor: number;
   readonly conversionResult?: ConversionEventResult;

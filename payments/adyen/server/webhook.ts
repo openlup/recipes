@@ -24,8 +24,8 @@ export interface AdyenWebhookVerifierConfig {
    * or remains pending until a CAPTURE notification arrives (delayed capture).
    * Defaults to "immediate".
    */
-  captureMode?: AdyenCaptureMode;
-  maxBodyBytes?: number;
+  captureMode?: AdyenCaptureMode | undefined;
+  maxBodyBytes?: number | undefined;
 }
 
 type VerificationResult = Awaited<ReturnType<PaymentVerifyNormalizePort["verifyAndNormalize"]>>;

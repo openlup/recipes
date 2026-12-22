@@ -47,26 +47,26 @@ export interface ShipHeroCreateOrderInput {
 }
 
 export interface ShipHeroShipmentLabel {
-  readonly tracking_number?: string;
-  readonly carrier?: string;
-  readonly shipping_method?: string;
-  readonly tracking_url?: string;
+  readonly tracking_number?: string | undefined;
+  readonly carrier?: string | undefined;
+  readonly shipping_method?: string | undefined;
+  readonly tracking_url?: string | undefined;
 }
 
 export interface ShipHeroShipmentRecord {
-  readonly id?: string;
-  readonly status?: string;
-  readonly created_date?: string;
+  readonly id?: string | undefined;
+  readonly status?: string | undefined;
+  readonly created_date?: string | undefined;
   readonly shipping_labels?: readonly ShipHeroShipmentLabel[];
 }
 
 export interface ShipHeroOrderRecord {
   readonly id: string;
   readonly legacy_id?: number | null;
-  readonly order_number?: string;
+  readonly order_number?: string | undefined;
   readonly fulfillment_status: string;
-  readonly order_date?: string;
-  readonly updated_at?: string;
+  readonly order_date?: string | undefined;
+  readonly updated_at?: string | undefined;
   readonly shipments?: readonly ShipHeroShipmentRecord[];
 }
 

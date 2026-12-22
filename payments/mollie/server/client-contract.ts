@@ -28,13 +28,13 @@ export type MolliePaymentStatus =
 export interface MollieCreatePaymentRequest {
   amount: MollieAmount;
   description: string;
-  redirectUrl?: string;
-  webhookUrl?: string;
-  method?: string | readonly string[];
-  sequenceType?: MollieSequenceType;
-  customerId?: string;
-  mandateId?: string;
-  metadata?: Readonly<Record<string, string>>;
+  redirectUrl?: string | undefined;
+  webhookUrl?: string | undefined;
+  method?: string | readonly string[] | undefined;
+  sequenceType?: MollieSequenceType | undefined;
+  customerId?: string | undefined;
+  mandateId?: string | undefined;
+  metadata?: Readonly<Record<string, string>> | undefined;
 }
 
 export interface MolliePaymentLinks {
@@ -56,8 +56,8 @@ export interface MolliePaymentResource {
   amountChargedBack?: MollieAmount | null;
   sequenceType?: MollieSequenceType;
   method?: string | null;
-  customerId?: string | null;
-  mandateId?: string | null;
+  customerId?: string | null | undefined;
+  mandateId?: string | null | undefined;
   subscriptionId?: string | null;
   createdAt?: string | null;
   paidAt?: string | null;
@@ -360,8 +360,8 @@ export function createMollieHttpClient(config: MollieHttpClientConfig): Required
     method: "GET" | "POST" | "DELETE";
     path: string;
     body?: unknown;
-    idempotencyKey?: string;
-    signal?: AbortSignal;
+    idempotencyKey?: string | undefined;
+    signal?: AbortSignal | undefined;
   }): Promise<TResponse> {
     const apiKey = readApiKey();
     const timeoutController = new AbortController();

@@ -335,6 +335,16 @@ export function createViesVatCompanyIdentityProvider(
   };
 }
 
+/** The provider payload may carry explicit undefined; the published company type may not. */
+function withoutUndefined(company: NonNullable<Awaited<ReturnType<CompanyIdentityProvider["lookup"]>>["company"]>): CompanyIdentityCompany {
+  const { regon, vatStatus, ...rest } = company;
+  return {
+    ...rest,
+    ...(regon !== undefined ? { regon } : {}),
+    ...(vatStatus !== undefined ? { vatStatus } : {}),
+  };
+}
+
 /**
  * Standalone `CompanyIdentityLookupPort` for European Commission VIES VAT REST API (v1).
  * Importing this module performs zero I/O, reads zero environment variables,
@@ -394,7 +404,7 @@ export function createViesVatCompanyIdentityAdapter(
           contractVersion: COMPANY_IDENTITY_CONTRACT_VERSION,
           status: "found",
           verificationLevel: "registry_verified",
-          company: result.company,
+          company: withoutUndefined(result.company),
           sources,
           warnings: [],
         };
@@ -405,7 +415,7 @@ export function createViesVatCompanyIdentityAdapter(
           contractVersion: COMPANY_IDENTITY_CONTRACT_VERSION,
           status: "partial",
           verificationLevel: "provider_verified",
-          company: result.company,
+          company: withoutUndefined(result.company),
           sources,
           warnings: ["partial_company_identity"],
         };

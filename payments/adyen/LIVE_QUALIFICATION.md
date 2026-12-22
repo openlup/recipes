@@ -7,7 +7,7 @@
 ## 1. Account & API Prerequisites (Adyen Customer Area)
 - [ ] **Merchant Account:** Confirm exact `merchantAccount` string (case-sensitive; webhooks with mismatched `merchantAccountCode` are rejected).
 - [ ] **API Credential:** Create a dedicated Checkout API credential (`ws_...`) with `Checkout Webservice Role` and generate an `X-API-Key`. Store it in your host secret manager (never commit or read inside the recipe).
-- [ ] **Live URL Prefix (Live mode only):** Copy your account's exact `liveUrlPrefix` (alphanumeric + hyphen only, e.g., `1797a841fbb37ca7-AdyenDemo`). Test mode pins `https://checkout-test.adyen.com/v71` automatically.
+- [ ] **Live URL Prefix (Live mode only):** Copy your account's exact `liveUrlPrefix` (alphanumeric + hyphen only, e.g., `1797a841fbb37ca7-AdyenDemo`). Test mode pins `https://checkout-test.adyen.com/v71` automatically. In `recipe.json#egressOrigins`, `{liveCheckoutLabel}` stands for `<liveUrlPrefix>-checkout-live`.
 - [ ] **Currencies:** Verify every currency listed in `config.supportedCurrencies` (e.g., `["USD", "EUR"]`) is enabled on the merchant account and matches your OpenLup settlement profile.
 - [ ] **Capture Mode Alignment:** Verify your merchant account's **Capture Delay** setting matches `config.captureMode`:
   - `Immediate` capture delay in Adyen → `captureMode: "immediate"` (`AUTHORISATION` settles money).

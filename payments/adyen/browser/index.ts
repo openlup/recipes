@@ -46,7 +46,7 @@ export interface AdyenWebCheckoutLoader {
     environment: AdyenWebEnvironment;
     clientKey: string;
     session: AdyenSessionHandoffPayload;
-    locale?: string;
+    locale?: string | undefined;
     onPaymentCompleted(result: { resultCode?: string }): void;
     onError(error: { name?: string }): void;
   }): Promise<{

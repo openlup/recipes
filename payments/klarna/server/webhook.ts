@@ -21,7 +21,7 @@ export interface KlarnaWebhookVerifierConfig {
   /** Authoritative Order Management client queried before settling any notification. */
   client: Pick<KlarnaClient, "getOrder">;
   supportedCurrencies: readonly string[];
-  maxBodyBytes?: number;
+  maxBodyBytes?: number | undefined;
 }
 
 type VerificationResult = Awaited<ReturnType<PaymentVerifyNormalizePort["verifyAndNormalize"]>>;

@@ -76,8 +76,8 @@ export interface PayPalRefundResource {
 }
 
 export interface PayPalPurchaseUnit {
-  reference_id?: string;
-  custom_id?: string;
+  reference_id?: string | undefined;
+  custom_id?: string | undefined;
   invoice_id?: string;
   description?: string;
   amount?: PayPalAmount;
@@ -100,8 +100,8 @@ export interface PayPalOrderResource {
 export interface PayPalCreateOrderRequest {
   intent: "CAPTURE";
   purchase_units: readonly {
-    reference_id?: string;
-    custom_id?: string;
+    reference_id?: string | undefined;
+    custom_id?: string | undefined;
     description?: string;
     amount: PayPalAmount;
   }[];
@@ -498,7 +498,7 @@ export function createPayPalHttpClient(config: PayPalHttpClientConfig): Required
     path: string;
     body?: unknown;
     idempotencyKey?: string;
-    signal?: AbortSignal;
+    signal?: AbortSignal | undefined;
   }): Promise<TResponse> {
     const tokenManager = resolveTokenManager();
     let accessToken: string;

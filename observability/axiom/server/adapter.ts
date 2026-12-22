@@ -220,7 +220,7 @@ export function createAxiomTelemetryAdapter(
 
   return createSafeTelemetryPort({
     capabilities,
-    enabled: options.enabled,
+    ...(options.enabled !== undefined ? { enabled: options.enabled } : {}),
     async exportBatch(events, signal): Promise<TelemetryFlushResult> {
       const records = events.map((event) => mapTelemetryEventToAxiomRecord(event, service));
       try {

@@ -37,22 +37,22 @@ export interface ShipMonkCreateOrderPayload {
 }
 
 export interface ShipMonkShipmentRecord {
-  readonly id?: string;
-  readonly status?: string;
-  readonly tracking_number?: string;
-  readonly carrier?: string;
-  readonly service?: string;
-  readonly tracking_url?: string;
-  readonly updated_at?: string;
+  readonly id?: string | undefined;
+  readonly status?: string | undefined;
+  readonly tracking_number?: string | undefined;
+  readonly carrier?: string | undefined;
+  readonly service?: string | undefined;
+  readonly tracking_url?: string | undefined;
+  readonly updated_at?: string | undefined;
 }
 
 export interface ShipMonkOrderRecord {
   readonly id: string;
-  readonly order_key?: string;
-  readonly order_number?: string;
+  readonly order_key?: string | undefined;
+  readonly order_number?: string | undefined;
   readonly status: string;
-  readonly created_at?: string;
-  readonly updated_at?: string;
+  readonly created_at?: string | undefined;
+  readonly updated_at?: string | undefined;
   readonly shipments?: readonly ShipMonkShipmentRecord[];
 }
 

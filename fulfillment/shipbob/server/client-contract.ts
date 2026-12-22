@@ -32,32 +32,32 @@ export interface ShipBobCreateOrderPayload {
 }
 
 export interface ShipBobShipmentTracking {
-  readonly tracking_number?: string;
-  readonly carrier?: string;
-  readonly shipping_method?: string;
-  readonly tracking_url?: string;
+  readonly tracking_number?: string | undefined;
+  readonly carrier?: string | undefined;
+  readonly shipping_method?: string | undefined;
+  readonly tracking_url?: string | undefined;
 }
 
 export interface ShipBobShipmentRecord {
-  readonly id?: string;
-  readonly status?: string;
-  readonly last_updated_at?: string;
-  readonly actual_fulfillment_date?: string;
+  readonly id?: string | undefined;
+  readonly status?: string | undefined;
+  readonly last_updated_at?: string | undefined;
+  readonly actual_fulfillment_date?: string | undefined;
   readonly tracking?: ShipBobShipmentTracking;
 }
 
 export interface ShipBobOrderRecord {
   readonly id: number | null;
-  readonly reference_id?: string;
-  readonly order_number?: string;
+  readonly reference_id?: string | undefined;
+  readonly order_number?: string | undefined;
   readonly status: string;
-  readonly created_date?: string;
-  readonly last_updated_at?: string;
+  readonly created_date?: string | undefined;
+  readonly last_updated_at?: string | undefined;
   readonly shipments?: readonly ShipBobShipmentRecord[];
 }
 
 export interface ShipBobInventoryItem {
-  readonly id?: number;
+  readonly id?: number | undefined;
   readonly sku: string;
   readonly total_on_hand_quantity: number;
   readonly total_fulfillable_quantity: number;
@@ -499,7 +499,7 @@ export function createShipBobHttpClient(options: ShipBobHttpClientOptions): Ship
       const response = await options.fetchImpl(url.href, {
         method: params.method,
         headers,
-        body: bodyText,
+        ...(bodyText !== undefined ? { body: bodyText } : {}),
         redirect: "error",
         signal: controller.signal,
       });

@@ -18,7 +18,7 @@ export interface LwaTokenClientOptions {
   readonly clock: () => string;
   readonly timeoutMs?: number;
   readonly maxBodyBytes?: number;
-  readonly refreshSkewMs?: number;
+  readonly refreshSkewMs?: number | undefined;
 }
 
 export class LwaTokenError extends Error {

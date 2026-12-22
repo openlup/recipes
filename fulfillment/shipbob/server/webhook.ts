@@ -22,13 +22,13 @@ export interface ShipBobWebhookVerifierOptions {
   /** One or more Standard Webhooks signing secrets (`whsec_<base64>`, decoded >= 16 bytes) for key rotation. */
   readonly webhookSigningSecrets: readonly string[];
   /** Optional maximum timestamp skew in milliseconds for replay protection against `webhook-timestamp`. */
-  readonly maxTimestampSkewMs?: number;
+  readonly maxTimestampSkewMs?: number | undefined;
   /** Optional carrier tracking URL approval predicate matching host policy. */
-  readonly approveTrackingUrl?: (url: string) => boolean;
+  readonly approveTrackingUrl?: ((url: string) => boolean) | undefined;
   /** Optional explicit observation codecs matching host policy. */
-  readonly observationCodecs?: FulfillmentObservationCodecs;
+  readonly observationCodecs?: FulfillmentObservationCodecs | undefined;
   /** Optional maximum raw webhook body size in bytes (defaults to 2 MiB). */
-  readonly maxBodyBytes?: number;
+  readonly maxBodyBytes?: number | undefined;
 }
 
 export interface MappedShipBobStatus {
@@ -190,7 +190,7 @@ const SHIPMENT_STATUS_PRECEDENCE: readonly string[] = [
  * so an exception or cancellation on one shipment is never masked by another.
  */
 export function resolveShipBobAggregateShipmentStatus(
-  shipments: readonly { readonly status?: string | null }[] | undefined,
+  shipments: readonly { readonly status?: string | null | undefined }[] | undefined,
 ): string | null {
   if (!shipments || shipments.length === 0) return null;
   let bestStatus: string | null = null;
@@ -309,8 +309,8 @@ export function buildNormalizedTrackingRefs(input: {
     readonly serviceRef?: unknown;
     readonly trackingUrl?: unknown;
   }[];
-  readonly approveTrackingUrl?: (url: string) => boolean;
-  readonly codecs?: FulfillmentObservationCodecs;
+  readonly approveTrackingUrl?: ((url: string) => boolean) | undefined;
+  readonly codecs?: FulfillmentObservationCodecs | undefined;
 }): {
   readonly trackingRefs: readonly FulfillmentTrackingReference[];
   readonly rejectedTrackingRefs: number;

@@ -363,7 +363,7 @@ export function createOtelOtlpTelemetryAdapter(
 
   return createSafeTelemetryPort({
     capabilities,
-    enabled: options.enabled,
+    ...(options.enabled !== undefined ? { enabled: options.enabled } : {}),
     async exportBatch(events, signal): Promise<TelemetryFlushResult> {
       const grouped = mapTelemetryEventsToOtlpPayloads(events, service);
       const dispatches: Array<{

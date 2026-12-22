@@ -20,11 +20,11 @@ export interface AmazonMcfWebhookVerifierOptions {
   /** One or more hex-encoded HMAC-SHA256 signing secrets (min 32 hex chars each) for key rotation. */
   readonly signingSecrets: readonly string[];
   /** Optional carrier tracking URL approval predicate matching host policy. */
-  readonly approveTrackingUrl?: (url: string) => boolean;
+  readonly approveTrackingUrl?: ((url: string) => boolean) | undefined;
   /** Optional explicit observation codecs matching host policy. */
-  readonly observationCodecs?: FulfillmentObservationCodecs;
+  readonly observationCodecs?: FulfillmentObservationCodecs | undefined;
   /** Optional maximum timestamp skew in milliseconds for replay protection (disabled when omitted). */
-  readonly maxTimestampSkewMs?: number;
+  readonly maxTimestampSkewMs?: number | undefined;
 }
 
 export interface MappedAmazonMcfStatus {
@@ -125,7 +125,7 @@ const SHIPMENT_STATUS_PRECEDENCE: readonly string[] = [
  * masked by a later shipment.
  */
 export function resolveAmazonMcfAggregateShipmentStatus(
-  shipments: readonly { readonly fulfillmentShipmentStatus?: string | null }[] | undefined,
+  shipments: readonly { readonly fulfillmentShipmentStatus?: string | null | undefined }[] | undefined,
 ): string | null {
   if (!shipments || shipments.length === 0) return null;
   let bestStatus: string | null = null;
@@ -233,8 +233,8 @@ export function buildNormalizedTrackingRefs(input: {
     readonly serviceRef?: unknown;
     readonly trackingUrl?: unknown;
   }[];
-  readonly approveTrackingUrl?: (url: string) => boolean;
-  readonly codecs?: FulfillmentObservationCodecs;
+  readonly approveTrackingUrl?: ((url: string) => boolean) | undefined;
+  readonly codecs?: FulfillmentObservationCodecs | undefined;
 }): {
   readonly trackingRefs: readonly FulfillmentTrackingReference[];
   readonly rejectedTrackingRefs: number;

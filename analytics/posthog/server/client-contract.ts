@@ -67,7 +67,7 @@ export interface PostHogClient {
 
 export interface PostHogHttpClientOptions {
   readonly apiKey: string;
-  readonly host?: string;
+  readonly host?: string | undefined;
   readonly fetchImpl: FetchLike;
   readonly timeoutMs?: number;
   readonly maxResponseBytes?: number;
@@ -93,8 +93,8 @@ export class PostHogClientError extends Error {
     readonly kind: PostHogClientError["kind"];
     readonly diagnosticCode: string;
     readonly retryable: boolean;
-    readonly status?: number;
-    readonly retryAfterSeconds?: number;
+    readonly status?: number | undefined;
+    readonly retryAfterSeconds?: number | undefined;
   }) {
     const safeCode = sanitizeDiagnosticCode(params.diagnosticCode, "POSTHOG_ERROR");
     super(safeCode);
@@ -250,13 +250,13 @@ export function createPostHogHttpClient(options: PostHogHttpClientOptions): Post
     });
   }
 
-  const cooldown = createRetryAfterCooldown({ clock: options.clock });
+  const cooldown = createRetryAfterCooldown({ ...(options.clock !== undefined ? { clock: options.clock } : {}) });
   const hardened = createHardenedFetch({
     allowedOrigins: [origin],
     fetchImpl: options.fetchImpl,
     timeoutMs: options.timeoutMs ?? DEFAULT_TIMEOUT_MS,
     maxResponseBytes: options.maxResponseBytes ?? DEFAULT_MAX_RESPONSE_BYTES,
-    clock: options.clock,
+    ...(options.clock !== undefined ? { clock: options.clock } : {}),
     defaultHeaders: {
       "content-type": "application/json",
       accept: "application/json",
@@ -294,7 +294,7 @@ export function createPostHogHttpClient(options: PostHogHttpClientOptions): Post
         const res = await hardened.fetchBytes(endpointUrl, {
           method: "POST",
           body: JSON.stringify(body),
-          signal,
+          ...(signal !== undefined ? { signal } : {}),
         });
         const text = new TextDecoder().decode(res.body).trim();
         if (text.length === 0) {

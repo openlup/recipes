@@ -351,6 +351,16 @@ export function createCeidgCompanyIdentityProvider(
   };
 }
 
+/** The provider payload may carry explicit undefined; the published company type may not. */
+function withoutUndefined(company: NonNullable<Awaited<ReturnType<CompanyIdentityProvider["lookup"]>>["company"]>): CompanyIdentityCompany {
+  const { regon, vatStatus, ...rest } = company;
+  return {
+    ...rest,
+    ...(regon !== undefined ? { regon } : {}),
+    ...(vatStatus !== undefined ? { vatStatus } : {}),
+  };
+}
+
 /**
  * Standalone `CompanyIdentityLookupPort` for Poland MF VAT White List + CEIDG v2.
  * Importing this module performs zero I/O, reads zero environment variables,
@@ -397,7 +407,7 @@ export function createCeidgCompanyIdentityAdapter(
           contractVersion: COMPANY_IDENTITY_CONTRACT_VERSION,
           status: "found",
           verificationLevel: "registry_verified",
-          company: result.company,
+          company: withoutUndefined(result.company),
           sources,
           warnings: [],
         };
@@ -408,7 +418,7 @@ export function createCeidgCompanyIdentityAdapter(
           contractVersion: COMPANY_IDENTITY_CONTRACT_VERSION,
           status: "partial",
           verificationLevel: "provider_verified",
-          company: result.company,
+          company: withoutUndefined(result.company),
           sources,
           warnings: ["partial_company_identity"],
         };

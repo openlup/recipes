@@ -44,7 +44,7 @@
   "sdkPolicy": "zero-dep-fetch",
   "egressOrigins": [
     "https://checkout-test.adyen.com",
-    "https://{liveUrlPrefix}-checkout-live.adyenpayments.com"
+    "https://{liveCheckoutLabel}.adyenpayments.com"
   ],
   "webhookAuth": "hmac-sha256-canonical",
   "browserSurface": {

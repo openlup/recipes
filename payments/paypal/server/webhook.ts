@@ -22,7 +22,7 @@ export interface PayPalWebhookVerifierConfig {
   webhookId: string;
   client: Pick<PayPalClient, "getOrder" | "verifyWebhookSignature">;
   supportedCurrencies: readonly string[];
-  maxBodyBytes?: number;
+  maxBodyBytes?: number | undefined;
 }
 
 type VerificationResult = Awaited<ReturnType<PaymentVerifyNormalizePort["verifyAndNormalize"]>>;

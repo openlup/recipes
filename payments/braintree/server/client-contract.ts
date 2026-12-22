@@ -518,7 +518,7 @@ export function createBraintreeHttpClient(config: BraintreeHttpClientConfig): Br
   async function executeGraphql<TData>(input: {
     query: string;
     variables?: Record<string, unknown>;
-    signal?: AbortSignal;
+    signal?: AbortSignal | undefined;
   }): Promise<TData> {
     const authorization = readAuthHeader();
     try {
@@ -537,7 +537,7 @@ export function createBraintreeHttpClient(config: BraintreeHttpClientConfig): Br
           query: input.query,
           ...(input.variables ? { variables: input.variables } : {}),
         }),
-        signal: input.signal,
+        ...(input.signal !== undefined ? { signal: input.signal } : {}),
       });
 
       if (!res.data || typeof res.data !== "object" || Array.isArray(res.data)) {

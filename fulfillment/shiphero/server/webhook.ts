@@ -20,11 +20,11 @@ export interface ShipHeroWebhookVerifierOptions {
   /** One or more ShipHero API secrets for base64 `x-shiphero-hmac-sha256` verification and rotation. */
   readonly webhookSigningSecrets: readonly string[];
   /** Optional carrier tracking URL approval predicate matching host policy. */
-  readonly approveTrackingUrl?: (url: string) => boolean;
+  readonly approveTrackingUrl?: ((url: string) => boolean) | undefined;
   /** Optional explicit observation codecs matching host policy. */
-  readonly observationCodecs?: FulfillmentObservationCodecs;
+  readonly observationCodecs?: FulfillmentObservationCodecs | undefined;
   /** Optional maximum raw webhook body size in bytes (defaults to 2 MiB). */
-  readonly maxBodyBytes?: number;
+  readonly maxBodyBytes?: number | undefined;
 }
 
 export interface MappedShipHeroStatus {
@@ -171,8 +171,8 @@ export function buildNormalizedTrackingRefs(input: {
     readonly serviceRef?: unknown;
     readonly trackingUrl?: unknown;
   }[];
-  readonly approveTrackingUrl?: (url: string) => boolean;
-  readonly codecs?: FulfillmentObservationCodecs;
+  readonly approveTrackingUrl?: ((url: string) => boolean) | undefined;
+  readonly codecs?: FulfillmentObservationCodecs | undefined;
 }): {
   readonly trackingRefs: readonly FulfillmentTrackingReference[];
   readonly rejectedTrackingRefs: number;
