@@ -20,11 +20,11 @@ export interface ShipMonkWebhookVerifierOptions {
   /** One or more ShipMonk webhook signing secrets for hex `x-shipmonk-signature` verification and rotation. */
   readonly webhookSigningSecrets: readonly string[];
   /** Optional carrier tracking URL approval predicate matching host policy. */
-  readonly approveTrackingUrl?: (url: string) => boolean;
+  readonly approveTrackingUrl?: ((url: string) => boolean) | undefined;
   /** Optional explicit observation codecs matching host policy. */
-  readonly observationCodecs?: FulfillmentObservationCodecs;
+  readonly observationCodecs?: FulfillmentObservationCodecs | undefined;
   /** Optional maximum raw webhook body size in bytes (defaults to 2 MiB). */
-  readonly maxBodyBytes?: number;
+  readonly maxBodyBytes?: number | undefined;
 }
 
 export interface MappedShipMonkStatus {
@@ -168,8 +168,8 @@ export function buildNormalizedTrackingRefs(input: {
     readonly serviceRef?: unknown;
     readonly trackingUrl?: unknown;
   }[];
-  readonly approveTrackingUrl?: (url: string) => boolean;
-  readonly codecs?: FulfillmentObservationCodecs;
+  readonly approveTrackingUrl?: ((url: string) => boolean) | undefined;
+  readonly codecs?: FulfillmentObservationCodecs | undefined;
 }): {
   readonly trackingRefs: readonly FulfillmentTrackingReference[];
   readonly rejectedTrackingRefs: number;

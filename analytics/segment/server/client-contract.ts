@@ -86,7 +86,7 @@ export interface SegmentClient {
 
 export interface SegmentHttpClientOptions {
   readonly writeKey: string;
-  readonly host?: string;
+  readonly host?: string | undefined;
   readonly fetchImpl: FetchLike;
   readonly timeoutMs?: number;
   readonly maxResponseBytes?: number;
@@ -112,8 +112,8 @@ export class SegmentClientError extends Error {
     readonly kind: SegmentClientError["kind"];
     readonly diagnosticCode: string;
     readonly retryable: boolean;
-    readonly status?: number;
-    readonly retryAfterSeconds?: number;
+    readonly status?: number | undefined;
+    readonly retryAfterSeconds?: number | undefined;
   }) {
     const safeCode = sanitizeDiagnosticCode(params.diagnosticCode, "SEGMENT_ERROR");
     super(safeCode);
@@ -317,7 +317,7 @@ export function createSegmentHttpClient(options: SegmentHttpClientOptions): Segm
         const res = await hardened.fetchBytes(endpointUrl, {
           method: "POST",
           body: JSON.stringify(body),
-          signal,
+          ...(signal !== undefined ? { signal } : {}),
         });
         const text = new TextDecoder().decode(res.body).trim();
         if (text.length === 0) {

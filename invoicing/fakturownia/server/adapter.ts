@@ -120,7 +120,7 @@ function buildCreatePayload(
   facts: InvoiceFacts,
   options: {
     readonly kind: "vat" | "receipt" | "correction";
-    readonly departmentId?: string;
+    readonly departmentId?: string | undefined;
     readonly fromInvoiceId?: string;
     readonly correctionReason?: string;
     readonly sign: 1 | -1;

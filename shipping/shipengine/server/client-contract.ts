@@ -95,7 +95,7 @@ export interface ShipEngineRatesResponse {
 export interface ShipEngineClient {
   getRates(
     request: ShipEngineRatesRequest,
-    options?: { signal?: AbortSignal },
+    options?: { signal?: AbortSignal | undefined },
   ): Promise<ShipEngineRatesResponse>;
 }
 

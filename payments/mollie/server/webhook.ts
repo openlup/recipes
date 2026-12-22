@@ -21,7 +21,7 @@ export interface MollieWebhookVerifierConfig {
   mode: "live" | "test";
   client: Pick<MollieClient, "getPayment">;
   supportedCurrencies: readonly string[];
-  maxBodyBytes?: number;
+  maxBodyBytes?: number | undefined;
 }
 
 type VerificationResult = Awaited<ReturnType<PaymentVerifyNormalizePort["verifyAndNormalize"]>>;

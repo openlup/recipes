@@ -476,13 +476,10 @@ describe("recipes/payments/klarna — Stage 1 & Stage 2 conformance + security i
 
   it("rejects planted-defect negative controls in runPaymentAdapterConformance", async () => {
     const fixture = createKlarnaSafetyFixture();
-    const brokenSubjects = fixture.subjects.map((subject) => ({
-      ...subject,
-      adapter: {
-        ...subject.adapter,
-        createRefund: undefined,
-      },
-    }));
+    const brokenSubjects = fixture.subjects.map((subject) => {
+      const { createRefund: _removed, ...adapter } = subject.adapter;
+      return { ...subject, adapter };
+    });
     await expect(runPaymentAdapterConformance(brokenSubjects)).rejects.toThrow(
       "payment_adapter_conformance:refundCreate method present",
     );

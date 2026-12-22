@@ -229,8 +229,8 @@ function buildObservationFromOrderRecord(params: {
   readonly receivedAt: string;
   readonly externalRefOverride?: string;
   readonly correlationOverride?: { readonly fulfillmentRef?: string | null };
-  readonly approveTrackingUrl?: (url: string) => boolean;
-  readonly observationCodecs?: FulfillmentObservationCodecs;
+  readonly approveTrackingUrl?: ((url: string) => boolean) | undefined;
+  readonly observationCodecs?: FulfillmentObservationCodecs | undefined;
 }): FulfillmentReconciliationObservation {
   const externalRef = params.externalRefOverride ?? String(params.record.orderId);
   const shipmentStatus = params.record.shipmentStatus?.trim() || null;

@@ -154,7 +154,7 @@ function createInMemoryFulfillmentStore(candidate: FulfillmentDispatchRequest): 
 
 describe("recipes/fulfillment/shipbob — Stage 3 real-flow mount proof", () => {
   it("mounts into createFulfillmentProviderRegistry, runs dispatch worker, verified ingress, reconciliation paging, and snapshot-only stock sync", async () => {
-    const calls: { readonly method: string; readonly url: string; readonly body?: string }[] = [];
+    const calls: { readonly method: string; readonly url: string; readonly body?: string | undefined }[] = [];
 
     const fetchImpl: FetchLike = async (urlString, init) => {
       const method = (init?.method ?? "GET").toUpperCase();

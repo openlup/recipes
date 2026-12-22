@@ -59,20 +59,20 @@ export interface AmazonMcfCreateOrderPayload {
 
 export interface AmazonMcfOrderRecord {
   readonly sellerFulfillmentOrderId: string;
-  readonly marketplaceId?: string;
-  readonly displayableOrderId?: string;
+  readonly marketplaceId?: string | undefined;
+  readonly displayableOrderId?: string | undefined;
   readonly fulfillmentOrderStatus: string;
-  readonly statusUpdatedDate?: string;
-  readonly receivedDate?: string;
+  readonly statusUpdatedDate?: string | undefined;
+  readonly receivedDate?: string | undefined;
   readonly fulfillmentShipments?: readonly {
-    readonly amazonShipmentId?: string;
-    readonly fulfillmentShipmentStatus?: string;
-    readonly shippingDate?: string;
+    readonly amazonShipmentId?: string | undefined;
+    readonly fulfillmentShipmentStatus?: string | undefined;
+    readonly shippingDate?: string | undefined;
     readonly fulfillmentShipmentPackage?: readonly {
-      readonly packageNumber?: number;
-      readonly carrierCode?: string;
-      readonly trackingNumber?: string;
-      readonly trackingUrl?: string;
+      readonly packageNumber?: number | undefined;
+      readonly carrierCode?: string | undefined;
+      readonly trackingNumber?: string | undefined;
+      readonly trackingUrl?: string | undefined;
     }[];
   }[];
 }
@@ -84,8 +84,8 @@ export interface AmazonMcfListOrdersResponse {
 
 export interface AmazonMcfInventorySummary {
   readonly sellerSku: string;
-  readonly fnSku?: string;
-  readonly asin?: string;
+  readonly fnSku?: string | undefined;
+  readonly asin?: string | undefined;
   readonly totalQuantity: number;
   readonly fulfillableQuantity: number;
   readonly reservedQuantity: number;
@@ -524,7 +524,7 @@ export function createAmazonMcfHttpClient(options: AmazonMcfHttpClientOptions): 
       response = await options.fetchImpl(url.href, {
         method: params.method,
         headers: signed.headers,
-        body: isMutating ? bodyText : undefined,
+        ...(isMutating ? { body: bodyText } : {}),
         redirect: "error",
         signal: controller.signal,
       });
@@ -673,7 +673,7 @@ export function createAmazonMcfHttpClient(options: AmazonMcfHttpClientOptions): 
       const result = await requestJson({
         method: "GET",
         path: "/fba/outbound/2020-07-01/fulfillmentOrders",
-        query: input?.nextToken ? { nextToken: input.nextToken } : undefined,
+        ...(input?.nextToken ? { query: { nextToken: input.nextToken } } : {}),
       });
       const root = (result.payload ?? {}) as Record<string, unknown>;
       const inner = (root["payload"] && typeof root["payload"] === "object"

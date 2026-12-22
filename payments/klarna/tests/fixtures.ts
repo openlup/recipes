@@ -16,7 +16,6 @@ import {
   createKlarnaPaymentAdapter,
   KlarnaTransportError,
   type KlarnaClient,
-  type KlarnaOrderResource,
   type KlarnaSessionResource,
   type KlarnaTokenOrderResource,
 } from "../server/index.js";

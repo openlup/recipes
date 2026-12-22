@@ -78,8 +78,8 @@ export class AxiomClientError extends Error {
     readonly kind: AxiomClientError["kind"];
     readonly diagnosticCode: string;
     readonly retryable: boolean;
-    readonly status?: number;
-    readonly retryAfterSeconds?: number;
+    readonly status?: number | undefined;
+    readonly retryAfterSeconds?: number | undefined;
   }) {
     const safeCode = sanitizeDiagnosticCode(params.diagnosticCode, "AXIOM_ERROR");
     super(safeCode);
@@ -256,7 +256,7 @@ export function createAxiomHttpClient(options: AxiomHttpClientOptions): AxiomCli
     fetchImpl: options.fetchImpl,
     timeoutMs: options.timeoutMs ?? DEFAULT_TIMEOUT_MS,
     maxResponseBytes: options.maxResponseBytes ?? DEFAULT_MAX_RESPONSE_BYTES,
-    clock: options.clock,
+    ...(options.clock !== undefined ? { clock: options.clock } : {}),
     defaultHeaders: {
       authorization: `Bearer ${token}`,
       "content-type": "application/json",
@@ -278,7 +278,7 @@ export function createAxiomHttpClient(options: AxiomHttpClientOptions): AxiomCli
         const res = await hardened.fetchBytes(ingestUrl, {
           method: "POST",
           body: JSON.stringify(events),
-          signal,
+          ...(signal !== undefined ? { signal } : {}),
         });
         const text = new TextDecoder().decode(res.body);
         return parseIngestResponse(text, events.length);

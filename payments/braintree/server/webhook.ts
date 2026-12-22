@@ -22,7 +22,7 @@ export interface BraintreeWebhookVerifierConfig {
   /** Authoritative GraphQL client queried before settling any notification. */
   client: Pick<BraintreeClient, "getTransaction">;
   supportedCurrencies: readonly string[];
-  maxBodyBytes?: number;
+  maxBodyBytes?: number | undefined;
 }
 
 type VerificationResult = Awaited<ReturnType<PaymentVerifyNormalizePort["verifyAndNormalize"]>>;

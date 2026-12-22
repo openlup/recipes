@@ -54,16 +54,16 @@ export interface ExtensivCreateOrderPayload {
 
 export interface ExtensivOrderRecord {
   readonly orderId: number;
-  readonly referenceNum?: string;
-  readonly poNum?: string;
+  readonly referenceNum?: string | undefined;
+  readonly poNum?: string | undefined;
   readonly status: string;
-  readonly shipmentStatus?: string;
-  readonly trackingNumber?: string;
-  readonly carrier?: string;
-  readonly mode?: string;
-  readonly trackingUrl?: string;
-  readonly creationDate?: string;
-  readonly lastModifiedDate?: string;
+  readonly shipmentStatus?: string | undefined;
+  readonly trackingNumber?: string | undefined;
+  readonly carrier?: string | undefined;
+  readonly mode?: string | undefined;
+  readonly trackingUrl?: string | undefined;
+  readonly creationDate?: string | undefined;
+  readonly lastModifiedDate?: string | undefined;
 }
 
 export interface ExtensivClient {

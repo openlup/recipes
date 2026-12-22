@@ -17,7 +17,7 @@ export interface SquareWebhookVerifierConfig {
   /** One or more Square webhook signature keys (supports zero-downtime rotation). */
   signatureKeys: readonly string[];
   supportedCurrencies: readonly string[];
-  maxBodyBytes?: number;
+  maxBodyBytes?: number | undefined;
 }
 
 type VerificationResult = Awaited<ReturnType<PaymentVerifyNormalizePort["verifyAndNormalize"]>>;

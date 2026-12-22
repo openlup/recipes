@@ -159,8 +159,8 @@ export class OtelOtlpClientError extends Error {
     readonly kind: OtelOtlpClientError["kind"];
     readonly diagnosticCode: string;
     readonly retryable: boolean;
-    readonly status?: number;
-    readonly retryAfterSeconds?: number;
+    readonly status?: number | undefined;
+    readonly retryAfterSeconds?: number | undefined;
   }) {
     const safeCode = sanitizeDiagnosticCode(params.diagnosticCode, "OTEL_OTLP_ERROR");
     super(safeCode);
@@ -375,7 +375,7 @@ export function createOtelOtlpHttpClient(options: OtelOtlpHttpClientOptions): Ot
     fetchImpl: options.fetchImpl,
     timeoutMs: options.timeoutMs ?? DEFAULT_TIMEOUT_MS,
     maxResponseBytes: options.maxResponseBytes ?? DEFAULT_MAX_RESPONSE_BYTES,
-    clock: options.clock,
+    ...(options.clock !== undefined ? { clock: options.clock } : {}),
     defaultHeaders,
   });
 
@@ -389,7 +389,7 @@ export function createOtelOtlpHttpClient(options: OtelOtlpHttpClientOptions): Ot
       const res = await hardened.fetchBytes(`${origin}${path}`, {
         method: "POST",
         body: JSON.stringify(payload),
-        signal,
+        ...(signal !== undefined ? { signal } : {}),
       });
       const text = new TextDecoder().decode(res.body);
       return parseOtlpResponse(text, rejectedField);

@@ -94,8 +94,8 @@ export class GoogleConversionsClientError extends Error {
     readonly kind: GoogleConversionsClientError["kind"];
     readonly diagnosticCode: string;
     readonly retryable: boolean;
-    readonly status?: number;
-    readonly retryAfterSeconds?: number;
+    readonly status?: number | undefined;
+    readonly retryAfterSeconds?: number | undefined;
   }) {
     const safeCode = sanitizeDiagnosticCode(params.diagnosticCode, "GOOGLE_CONVERSIONS_ERROR");
     super(safeCode);
@@ -254,13 +254,13 @@ export function createGoogleConversionsHttpClient(
     });
   }
 
-  const cooldown = createRetryAfterCooldown({ clock: options.clock });
+  const cooldown = createRetryAfterCooldown({ ...(options.clock !== undefined ? { clock: options.clock } : {}) });
   const hardened = createHardenedFetch({
     allowedOrigins: [GOOGLE_CONVERSIONS_ORIGIN],
     fetchImpl: options.fetchImpl,
     timeoutMs: options.timeoutMs ?? DEFAULT_TIMEOUT_MS,
     maxResponseBytes: options.maxResponseBytes ?? DEFAULT_MAX_RESPONSE_BYTES,
-    clock: options.clock,
+    ...(options.clock !== undefined ? { clock: options.clock } : {}),
     defaultHeaders: {
       "content-type": "application/json",
       accept: "application/json",
@@ -295,7 +295,7 @@ export function createGoogleConversionsHttpClient(
         const res = await hardened.fetchBytes(endpointUrl, {
           method: "POST",
           body: JSON.stringify(body),
-          signal,
+          ...(signal !== undefined ? { signal } : {}),
         });
         const text = new TextDecoder().decode(res.body);
         return parseCollectResponse(res.status, text);

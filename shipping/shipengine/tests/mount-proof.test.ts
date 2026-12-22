@@ -47,7 +47,7 @@ function createMountedCommerceQuotePort(options: {
   const adjust = createQuotePromotionCodeAdjustments({ minimumProductPayableMinor: 100 });
 
   const shippingPromotions = createQuoteShippingPromotions({
-    promotionCodeQuotePort: options.promoCodePort,
+    ...(options.promoCodePort !== undefined ? { promotionCodeQuotePort: options.promoCodePort } : {}),
     commerceSettingsPort: {
       async getShippingSettings(): Promise<ShippingSettings> {
         if (!options.rateAdapter) {

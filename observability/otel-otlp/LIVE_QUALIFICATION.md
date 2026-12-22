@@ -7,7 +7,7 @@ This recipe has passed offline full-mode conformance (`runTelemetryAdapterConfor
 ## 1. Collector Origin & Authentication Setup
 
 - [ ] Provision an HTTPS OTLP/HTTP JSON collector endpoint (`https://{collectorHost}`) exposing `/v1/traces`, `/v1/metrics`, and `/v1/logs` (zero path prefix, query string, userinfo, or plaintext `http://`).
-- [ ] Pass `collectorOrigin` into `createOtelOtlpHttpClient` and allowlist that exact HTTPS origin in host network egress policy (matching `recipe.json#egressOrigins` `"https://{collectorHost}"`).
+- [ ] Pass `collectorOrigin` into `createOtelOtlpHttpClient` and allowlist that exact HTTPS origin in host network egress policy. Replace the example origin `"https://{collectorLabel}.example.com"` in your installed `recipe.json#egressOrigins` with it, because `openlup recipe plan` reports that value.
 - [ ] If your collector requires authentication, inject `authorization` (e.g., Bearer token) or custom headers via `headers` from the adopter's secret manager at the composition root (never read ambient runtime environment variables inside domain/adapter code).
 
 ## 2. Signal Routing, Scrubbing & Fail-Open Verification

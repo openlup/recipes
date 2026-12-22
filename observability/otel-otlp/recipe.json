@@ -33,7 +33,7 @@
   },
   "sdkPolicy": "zero-dep-fetch",
   "egressOrigins": [
-    "https://{collectorHost}"
+    "https://{collectorLabel}.example.com"
   ],
   "webhookAuth": "none",
   "browserSurface": {

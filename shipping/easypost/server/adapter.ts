@@ -26,11 +26,11 @@ export interface EasyPostCarrierRateAdapterConfig {
   /** Narrow structural client (use createEasyPostHttpClient for zero-SDK REST v2). */
   readonly client: EasyPostRateClient;
   /** Optional host-configured canonical 3-letter ISO-4217 uppercase currency codes. */
-  readonly supportedCurrencies?: readonly string[];
+  readonly supportedCurrencies?: readonly string[] | undefined;
   /** Optional host-configured ISO-3166-1 alpha-2 uppercase origin countries, or "any". */
-  readonly supportedOriginCountries?: readonly string[] | "any";
+  readonly supportedOriginCountries?: readonly string[] | "any" | undefined;
   /** Optional host-configured ISO-3166-1 alpha-2 uppercase destination countries, or "any". */
-  readonly supportedDestinationCountries?: readonly string[] | "any";
+  readonly supportedDestinationCountries?: readonly string[] | "any" | undefined;
 }
 
 const PROVIDER_KIND = "easypost" as const;

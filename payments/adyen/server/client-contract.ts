@@ -39,7 +39,7 @@ export interface AdyenCreatePaymentRequest {
   amount: AdyenAmount;
   reference: string;
   returnUrl: string;
-  shopperReference?: string;
+  shopperReference?: string | undefined;
   shopperInteraction: "Ecommerce" | "ContAuth";
   recurringProcessingModel?: "Subscription" | "CardOnFile" | "UnscheduledCardOnFile";
   paymentMethod: Readonly<Record<string, unknown>>;
