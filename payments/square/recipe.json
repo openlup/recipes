@@ -90,7 +90,7 @@
     "starterMountSymbol": "createOwnedPaymentRail",
     "webhookRoute": {
       "method": "POST",
-      "suggestedPath": "/api/bff/payment/webhooks/square",
+      "suggestedPath": "/api/webhooks/square",
       "ackStatus": 200,
       "transportAuthNote": "Square signs notificationUrl + rawBody with base64 HMAC-SHA256 in x-square-hmacsha256-signature."
     }

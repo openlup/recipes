@@ -31,7 +31,7 @@ export const SQUARE_TEST_CANARIES = Object.freeze({
 
 export const SQUARE_TEST_LOCATION_ID = "L_SANDBOX_LOC_01";
 export const SQUARE_TEST_REDIRECT_URL = "https://store.example.test/checkout/return";
-export const SQUARE_TEST_WEBHOOK_URL = "https://store.example.test/api/bff/payment/webhooks/square";
+export const SQUARE_TEST_WEBHOOK_URL = "https://store.example.test/api/webhooks/square";
 export const SQUARE_TEST_OCCURRED_AT = "2030-06-15T12:00:00.000Z";
 
 export function buildSignedSquareWebhook(

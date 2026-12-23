@@ -135,7 +135,7 @@
     "starterMountSymbol": "createOwnedFulfillmentRegistry",
     "webhookRoute": {
       "method": "POST",
-      "suggestedPath": "/api/bff/fulfillment/webhooks/amazon-mcf",
+      "suggestedPath": "/api/webhooks/amazon-mcf",
       "ackStatus": 200,
       "transportAuthNote": "Amazon SP-API delivers notifications via SQS/EventBridge; a host HTTPS bridge forwards raw bytes signed with x-mcf-timestamp and x-mcf-signature."
     }

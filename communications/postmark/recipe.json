@@ -61,7 +61,7 @@
     "starterMountSymbol": "createOwnedEmailTransport",
     "webhookRoute": {
       "method": "POST",
-      "suggestedPath": "/api/bff/communications/webhooks/postmark",
+      "suggestedPath": "/api/webhooks/postmark",
       "ackStatus": 200,
       "ackBody": "ok",
       "transportAuthNote": "Postmark authenticates webhooks via HTTP Basic Auth credentials embedded in the registered HTTPS webhook URL."

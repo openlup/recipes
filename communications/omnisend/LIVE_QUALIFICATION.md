@@ -12,7 +12,7 @@ This recipe has passed offline conformance (`runEcommerceEventsPortConformance` 
 
 ## 2. Webhook Verification
 
-- [ ] Register `/api/bff/communications/webhooks/omnisend` and pass `OMNISEND_WEBHOOK_SECRET` into `createOmnisendWebhookHandler`.
+- [ ] Register `/api/webhooks/omnisend` and pass `OMNISEND_WEBHOOK_SECRET` into `createOmnisendWebhookHandler`.
 - [ ] Confirm valid `X-Omnisend-Signature` payloads normalize `contact.subscribed`, `contact.unsubscribed`, and `contact.bounced` while tampered payloads return `401` with `0` mutations.
 
 ## 3. Sandbox & Production Smoke Tests

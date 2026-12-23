@@ -31,7 +31,7 @@ export function createOwnedHelpdeskPort(config: {
 }
 ```
 
-Mount the webhook route at `POST /webhooks/gorgias` preserving the raw request body bytes, and verify every request before parsing with `verifyGorgiasWebhook`.
+Mount the webhook route at `POST /api/webhooks/gorgias` preserving the raw request body bytes, and verify every request before parsing with `verifyGorgiasWebhook`.
 
 ## Environment Variables
 

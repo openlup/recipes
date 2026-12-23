@@ -13,7 +13,7 @@ This recipe has passed offline conformance (`runExternalFraudPortConformance`) a
 
 ## 2. Webhook Endpoint & Signature Verification
 
-- [ ] Mount the webhook route at `/webhooks/signifyd` (POST, raw body bytes preserved before JSON parsing) and verify every request with `verifySignifydWebhook` / `normalizeSignifydWebhookEvent` against the `x-signifyd-sec-hmac-sha256` header.
+- [ ] Mount the webhook route at `/api/webhooks/signifyd` (POST, raw body bytes preserved before JSON parsing) and verify every request with `verifySignifydWebhook` / `normalizeSignifydWebhookEvent` against the `x-signifyd-sec-hmac-sha256` header.
 - [ ] Verify that webhook secret rotation succeeds when both old and new secrets are passed in `secrets: [newSecret, oldSecret]`, and that tampered bodies or missing signatures are rejected with HTTP `401`.
 
 ## 3. Sandbox / Controlled Live Smoke Verification

@@ -92,7 +92,7 @@
     "starterMountSymbol": "createOwnedPaymentRail",
     "webhookRoute": {
       "method": "POST",
-      "suggestedPath": "/api/bff/payment/webhooks/klarna",
+      "suggestedPath": "/api/webhooks/klarna",
       "ackStatus": 200,
       "transportAuthNote": "Readback-authoritative: notification carries order_id (and optional refund_id) and the server queries authoritative order state via GET /ordermanagement/v1/orders/{order_id} before settling."
     }

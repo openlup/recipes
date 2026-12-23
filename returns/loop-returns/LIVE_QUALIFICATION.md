@@ -13,7 +13,7 @@ This recipe has passed offline conformance (`runReturnsPortConformance`) and rea
 
 ## 2. Webhook Endpoint & Signature Verification
 
-- [ ] Mount the webhook route at `POST /webhooks/loop-returns` with raw request body bytes preserved before JSON parsing, and verify every request with `verifyLoopReturnsWebhook` / `normalizeLoopReturnsWebhookEvent` against the `X-Loop-Signature` header.
+- [ ] Mount the webhook route at `POST /api/webhooks/loop-returns` with raw request body bytes preserved before JSON parsing, and verify every request with `verifyLoopReturnsWebhook` / `normalizeLoopReturnsWebhookEvent` against the `X-Loop-Signature` header.
 - [ ] Confirm webhook secret rotation succeeds when both new and previous secrets are passed in `secrets: [newSecret, oldSecret]`, and that tampered bodies or missing signatures are rejected with HTTP `401`.
 
 ## 3. Sandbox / Controlled Live Smoke Verification

@@ -27,7 +27,7 @@ export function createOwnedReturnsPort(config: {
 }
 ```
 
-Mount the webhook route at `POST /webhooks/loop-returns` preserving the raw request body bytes, and verify every event before parsing with `verifyLoopReturnsWebhook` / `normalizeLoopReturnsWebhookEvent`.
+Mount the webhook route at `POST /api/webhooks/loop-returns` preserving the raw request body bytes, and verify every event before parsing with `verifyLoopReturnsWebhook` / `normalizeLoopReturnsWebhookEvent`.
 
 ## Environment Variables
 

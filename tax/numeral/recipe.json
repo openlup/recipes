@@ -72,7 +72,7 @@
     "factoryExport": "createNumeralTaxAdapter",
     "configTypeExport": "CreateNumeralTaxAdapterOptions",
     "starterSeam": "owned/tax-adapter.ts",
-    "starterMountSymbol": "createOwnedTaxAdapter"
+    "starterMountSymbol": "createOwnedTaxQuoteAdapter"
   },
   "credentials": [
     {

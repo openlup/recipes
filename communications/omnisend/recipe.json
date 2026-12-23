@@ -58,7 +58,7 @@
     "starterMountSymbol": "createOwnedMarketingSync",
     "webhookRoute": {
       "method": "POST",
-      "suggestedPath": "/api/bff/communications/webhooks/omnisend",
+      "suggestedPath": "/api/webhooks/omnisend",
       "ackStatus": 200,
       "ackBody": "ok",
       "transportAuthNote": "Omnisend signs webhook JSON bodies with hex HMAC-SHA256 in X-Omnisend-Signature."

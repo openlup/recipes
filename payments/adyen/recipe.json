@@ -112,7 +112,7 @@
     "starterMountSymbol": "createOwnedPaymentRail",
     "webhookRoute": {
       "method": "POST",
-      "suggestedPath": "/api/bff/payment/webhooks/adyen",
+      "suggestedPath": "/api/webhooks/adyen",
       "ackStatus": 200,
       "ackBody": {
         "notificationResponse": "[accepted]"

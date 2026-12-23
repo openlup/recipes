@@ -92,7 +92,7 @@
     "starterMountSymbol": "createOwnedPaymentRail",
     "webhookRoute": {
       "method": "POST",
-      "suggestedPath": "/api/bff/payment/webhooks/mollie",
+      "suggestedPath": "/api/webhooks/mollie",
       "ackStatus": 200,
       "transportAuthNote": "Mollie sends unsigned form-urlencoded id=tr_... callbacks; authenticity is established strictly by readback via GET /v2/payments/{id}."
     }

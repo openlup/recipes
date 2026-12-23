@@ -128,7 +128,7 @@
     "starterMountSymbol": "createOwnedFulfillmentRegistry",
     "webhookRoute": {
       "method": "POST",
-      "suggestedPath": "/api/bff/fulfillment/webhooks/shipmonk",
+      "suggestedPath": "/api/webhooks/shipmonk",
       "ackStatus": 200
     }
   },

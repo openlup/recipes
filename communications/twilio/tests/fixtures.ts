@@ -4,7 +4,7 @@ export const FIXTURE_ACCOUNT_SID = `${"AC"}${"0".repeat(32)}`;
 export const FIXTURE_MESSAGING_SERVICE_SID = `${"MG"}${"0".repeat(32)}`;
 export const FIXTURE_FROM_E164 = "+14155550100";
 export const FIXTURE_TO_E164 = "+14155550199";
-export const FIXTURE_WEBHOOK_URL = "https://store.example.com/api/bff/communications/webhooks/twilio";
+export const FIXTURE_WEBHOOK_URL = "https://store.example.com/api/webhooks/twilio";
 export const FIXTURE_NOW_MS = Date.parse("2026-04-01T12:00:00.000Z");
 
 export const FIXTURE_SENSITIVE_CANARIES = {

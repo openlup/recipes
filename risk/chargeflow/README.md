@@ -28,7 +28,7 @@ export function createOwnedDisputeAutomation(config: {
 }
 ```
 
-Mount a `POST /webhooks/chargeflow` route preserving the raw request body and pass it to `normalizeChargeflowWebhookEvent` (or `verifyChargeflowWebhook`) with your rotated `secrets: [currentSecret, previousSecret]`.
+Mount a `POST /api/webhooks/chargeflow` route preserving the raw request body and pass it to `normalizeChargeflowWebhookEvent` (or `verifyChargeflowWebhook`) with your rotated `secrets: [currentSecret, previousSecret]`.
 
 ## Environment & Credentials
 
