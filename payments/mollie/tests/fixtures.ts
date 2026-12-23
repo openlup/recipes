@@ -29,7 +29,7 @@ export const MOLLIE_TEST_CANARIES = Object.freeze({
 });
 
 export const MOLLIE_TEST_REDIRECT_URL = "https://store.example.test/checkout/return";
-export const MOLLIE_TEST_WEBHOOK_URL = "https://store.example.test/api/bff/payment/webhooks/mollie";
+export const MOLLIE_TEST_WEBHOOK_URL = "https://store.example.test/api/webhooks/mollie";
 export const MOLLIE_TEST_OCCURRED_AT = "2030-06-15T12:00:00.000Z";
 export const MOLLIE_TEST_EXPIRES_AT = "2030-06-15T13:00:00.000Z";
 

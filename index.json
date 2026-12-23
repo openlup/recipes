@@ -586,7 +586,7 @@
       "manifestPath": "channels/shopify/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:999b79315c6bec47eec0958fbc0e6ae5de2bab016e26e2ec350fc6bdc36fc668",
-        "recipe.json": "sha256:81b39bced8e2c457ab95de6f1c9a4ac181320f3a144833cbc9c7b6dd6e3c8877",
+        "recipe.json": "sha256:e277c6b0eaa5ce698ed76ee2869cebf8e00754879915aed0b43a6b94d7a857ad",
         "server/adapter.ts": "sha256:b8958904155984089d06c919dccd611469b7475c877b5166d0c151eaaab67bbf",
         "server/client-contract.ts": "sha256:57f949373fa6a2cd24cc81b88d229871a79126876412930e18990da7dda832b6",
         "server/index.ts": "sha256:2f848a13b818e5769d6a6f13bd6457a1cb1482fe3be6b9c60298ec1e5c734411",
@@ -633,8 +633,8 @@
       "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "communications/customerio/recipe.json",
       "fileDigests": {
-        "LIVE_QUALIFICATION.md": "sha256:fa00e3fc1e2a6c3da65d32ac48cfd7c7ad0bc51718d17ea8401d0d7d2ae5dfe1",
-        "recipe.json": "sha256:c49658978447c0a127775fa7d60f9f645a993569cc1de55a85f36165f651e79b",
+        "LIVE_QUALIFICATION.md": "sha256:030ea28c60408e6a77a02c35111b191a8d22f4877ea9431a0a43148f0e050f53",
+        "recipe.json": "sha256:788dfaf2cdcf0026b488e6c8d28717713e8277ed4b84ed5354db3fff145ba3db",
         "server/adapter.ts": "sha256:7194783ded587700071c477debed2dc180d44a6aeaf6ec4c866857663e5a2b7c",
         "server/client-contract.ts": "sha256:eace896c48f916f7078b4056740e5739b96c170c7fea1be2f785c41fd263858e",
         "server/index.ts": "sha256:1fe4e3b0326b42141784e293cf488f1ee7dd95c9709f2175cab1298b2aaad4c4",
@@ -681,8 +681,8 @@
       "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "communications/omnisend/recipe.json",
       "fileDigests": {
-        "LIVE_QUALIFICATION.md": "sha256:942c374c1de4775e0855f0c716c41209757180bff473ba3c5803417768c48ad4",
-        "recipe.json": "sha256:d0613404674cc168e0250f111d933e1d3ba383d6dbb562c57c4a0d8747f94a8e",
+        "LIVE_QUALIFICATION.md": "sha256:420a8c028ba8757d88370a4d55f2e82773e4168c3c48c627a77fa199a7859367",
+        "recipe.json": "sha256:2ef057fc1526f4cb259c504c7374075e6fb51a66dc0cfebaf19d46b02fa917ff",
         "server/adapter.ts": "sha256:46af3ab6f3ae76494b748be27dbf3330268256944e86c8bf96bff9c4053455ec",
         "server/client-contract.ts": "sha256:7f1136095661fdff44a76fc2639b21be93b1d8a50f76a087504e4d7444858d89",
         "server/index.ts": "sha256:71bc9bb122a97c329540b23abfc5e3d2c282410494328fd08397b73789f2d80d",
@@ -730,7 +730,7 @@
       "manifestPath": "communications/postmark/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:1c12644ccf56ac544d3943dc66b816fec19fc2953b2ea4494a6f3ef79e8040f1",
-        "recipe.json": "sha256:cb68ef515883884d39fd2d288f193c1625c19045a891e4f3a134c9ed15527b45",
+        "recipe.json": "sha256:865b4966e042313aabc695aa5c736d87212c81a570b7216048ab968cdf1000a0",
         "server/adapter.ts": "sha256:7b517db3571e264b3be160dbf56741870ff7b0eef448d557f979e0441f2597f9",
         "server/client-contract.ts": "sha256:402d9fd8cd01b4299e04506cb009882874eca907653bdc06e2ff6edf8dd5b90f",
         "server/index.ts": "sha256:330792371c039745ecfab3e7729f39df54fbab0d6ba7bbe0935b863594d1a470",
@@ -778,8 +778,8 @@
       "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "communications/postscript/recipe.json",
       "fileDigests": {
-        "LIVE_QUALIFICATION.md": "sha256:76c93d83703030e56cd159781a42eeb530cce7ef71e32a88504f6a7f1f194e7c",
-        "recipe.json": "sha256:16ff048d6d4fbdf23121a4de71f3d768bb6d0bad03d13be9ce4b4bf55005da5c",
+        "LIVE_QUALIFICATION.md": "sha256:91a29acacbaa2117cbfe612f9b699a7b172c919356ed476521e0f417c96189a9",
+        "recipe.json": "sha256:2d636186ae84701441f788b2af6e93b51b7227607e42a33d8f05a733b07294db",
         "server/adapter.ts": "sha256:5d70d335f64ec00dc6760b238f6785fb4d6908b94ce1877d6d9e5e064d3fe72a",
         "server/client-contract.ts": "sha256:5de126d9bc2a7f6c9bdaa454eecc024f27a6e2e795904759ea6b45cac48bc8b3",
         "server/index.ts": "sha256:729e76a789744df4e0f8314dd7a695f5398399798bbb576390d1b12945db0c41",
@@ -829,14 +829,14 @@
       "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "communications/twilio/recipe.json",
       "fileDigests": {
-        "LIVE_QUALIFICATION.md": "sha256:d763f68d4ae4174e7eae0bfeaadc1e9b7ba781bf85fe895bee847be2881a30b1",
-        "recipe.json": "sha256:64933f658c3ef63700f3fdd17883713c32c4b59d6494414b1e0e80994d676b55",
+        "LIVE_QUALIFICATION.md": "sha256:6ebd124321ede3c4aedb7e3d48b7872239f146f478da7dbb3dc897e5a25b8ef5",
+        "recipe.json": "sha256:a516c3da3050f9206f96d3c11b7674e276284db225140b9580138c2a0b449c92",
         "server/adapter.ts": "sha256:b26ff9e2f7e9ac89f01f7926a4cb32c56aaae8a82e5c1664c93d4ba98193a126",
         "server/client-contract.ts": "sha256:246849ad13308982caab80f466b5ef4c3a4df90da511f5ac752555abdca10932",
         "server/index.ts": "sha256:deabafe9a11855bcdb08e61457edba54affe7ebf1712f4a08fc2729d5eef1694",
         "server/webhook.ts": "sha256:dcb34adaf1cdee7578dde10770750196c768c34a78c78f064491f90e1db6c242",
         "tests/conformance.test.ts": "sha256:3b555b407e0f7f03d3be5a1a8d303b9c25c2975b1e924319bbe3252e451705a1",
-        "tests/fixtures.ts": "sha256:d0912f5e8944eef05c7d01d1b726def9632072c8b60c9ddc0c80e6d409f98c32",
+        "tests/fixtures.ts": "sha256:573f0b768ad040858b5e540de016e982d70975587543f3d68801ae37cc2789e1",
         "tests/mount-proof.test.ts": "sha256:28c95d673ee8fbb7740ea3fd551ffcffc0f2e9b2a10dbe1d35a8e84f8f6bf51e"
       }
     },
@@ -976,7 +976,7 @@
       "manifestPath": "fulfillment/amazon-mcf/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:4a263046c346b180b4c99813b08b3b0fac3c665c60e98106c2258ff5065e1f8d",
-        "recipe.json": "sha256:6b7fdf4af70a8924f81eee4ce71c953aba9154c9a872955fe7bcf06be78e34fa",
+        "recipe.json": "sha256:9636496cd545bc2f97260ad0a6ba4bf5a2a01fb8b397bc023ef7fdb9df2bf3c6",
         "server/adapter.ts": "sha256:558b5e6ed6de728f3b4c67dab0bdf0e96b8a66c1a7ed2981911fe41db66dc52e",
         "server/client-contract.ts": "sha256:60c647e385a5d52663667e4d9c3868af962a6953ad86151537d03787d4b15361",
         "server/index.ts": "sha256:4f60913b571d54e73a2fd20d80815d2c9e7c2fe3dd7603b472248a97b7a96d54",
@@ -1129,7 +1129,7 @@
       "manifestPath": "fulfillment/shipbob/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:46413eb44501592c9b58316dd0fbabf32a1d150a9af77622f8104f3764073a91",
-        "recipe.json": "sha256:ee1ef0746a968e6de104314f30211b422d882dde1a2df7fcbfc38a6a270f1ce4",
+        "recipe.json": "sha256:aadc2a32341c7c35b6069dd4f99e76a9b1695416b8d24ae7275499fcf42e8305",
         "server/adapter.ts": "sha256:19d798fdf19d33c023698eea390ec08a76c8ebe12d84a2136429a055eae9e4bd",
         "server/client-contract.ts": "sha256:901d2863844f147d5d50a85dff4cc5f051049190c1ff9331807da8970fc7a011",
         "server/index.ts": "sha256:d224ebf225329e8b5ab1e90c5c9dea38c9049307e6decfc825a6620e08566612",
@@ -1178,7 +1178,7 @@
       "manifestPath": "fulfillment/shiphero/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:d6b2302549f403ff87b4b39b0414635345ca5c6fa912e97b5258b4bad04bd5a9",
-        "recipe.json": "sha256:575acf9d46a4ff36e684ae43070b699dd7cad72f0d3e1b8911af718804a07437",
+        "recipe.json": "sha256:209823395dfde40c9d06142a50861fe1b962e38f62e3a07cd081b3e6f001c451",
         "server/adapter.ts": "sha256:2a05f5b6f501ea598696ec0c7ae2007e9e5e8ed36f9ddee62b4705d907542be9",
         "server/client-contract.ts": "sha256:f95a5aa10c3470d5d85e4c7b38a39f8c0da237472dabec3e0e23f86d4279beae",
         "server/index.ts": "sha256:5647b525039d1db6f8878245c045ecb1d161e897ea7ee0adb214e312559b10f9",
@@ -1228,7 +1228,7 @@
       "manifestPath": "fulfillment/shipmonk/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:cc5b2f79768964cb30653018bf3aa7651730f69e59099865e3f1efdcd6d1698e",
-        "recipe.json": "sha256:e14e7d7c614f18429972b8567bd430fa2f366eedd095cd6880d607235b1b0aac",
+        "recipe.json": "sha256:b40e76b71d347a53ff751b069ce11d9872909209560f93a4d4794a6199accbe2",
         "server/adapter.ts": "sha256:0635704361130f2bffa31050121795b7d3b9075e28726bd932ea4f412668f373",
         "server/client-contract.ts": "sha256:81d7d01e038f3deb604a99d1c58b32a4a5fb1bcc2e376be523d2ff7f051ef876",
         "server/index.ts": "sha256:1e3a8a146c26fd07429cde98ad5fddaf6e20d9d2bee9ecf41a731e90a38f1926",
@@ -1427,10 +1427,10 @@
       "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "payments/adyen/recipe.json",
       "fileDigests": {
-        "LIVE_QUALIFICATION.md": "sha256:c7f266e6788b0a8f096a48fc0cc8cbfa26cc5afa3fd6901a88fd46c88aeea776",
+        "LIVE_QUALIFICATION.md": "sha256:55c97113c19e3abd63440003bc52cc48ef4c3d9d9795ab83dc79783422bc55c1",
         "browser/csp.json": "sha256:cc1726122987a9b944cb11fc994cef55d138cadc9ec263efb5df3c80a62bd261",
         "browser/index.ts": "sha256:e02f48cbf74dd0128e68451b9cc34f2408da5ef287493e120d775df8224f0db9",
-        "recipe.json": "sha256:5a2557e731b0eedb0c6767723a74b8cf407878961285ee232b6a182114fbf1d1",
+        "recipe.json": "sha256:c5d995785f42b2fd4e28e4d7fa8aeddce29a2e18990e650b5e638aff22e3579a",
         "server/adapter.ts": "sha256:a7a682003271727c6cfdd44bb96ce2b3a335d06020cbe8d2e45363b22b85a904",
         "server/client-contract.ts": "sha256:91201a21e3a4c7fc5ba0a6ef2b8af6c7737aa0bf467b4787170b9854e85bff6d",
         "server/index.ts": "sha256:7d7156b22b5125417d08b89d14163f8a3d20f6bc05fb51e16b710e28c4ed91cc",
@@ -1487,7 +1487,7 @@
       "manifestPath": "payments/braintree/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:620606d2f177e0ff12c2e3356296c561193c549292fdd4bbe47f5c437f80e521",
-        "recipe.json": "sha256:7956697c9cfa1f2d2fa4b4361b3a08849ff0b1b6fe4184b11824691fc0e08ee2",
+        "recipe.json": "sha256:6dce163f34a7a94d9a342e8d670408424cda1d8fc26046194aee589f91bfaf9a",
         "server/adapter.ts": "sha256:48b95227e1c5b42dd271fddfc6dc587eff368abb662dea50760d6c0bd5119a88",
         "server/client-contract.ts": "sha256:a7a2b4cc98a35aa38d005960990065e5e2e00214fa99d542c9730591d470d41d",
         "server/index.ts": "sha256:4293b6d53eae582caba9cffec55f0ecabb9c926af2513fa0272f26f1de936bec",
@@ -1540,7 +1540,7 @@
       "manifestPath": "payments/klarna/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:2491d86c8df122cda365e9443143a4b961fa692e2325e74dc11b5207cf67ef80",
-        "recipe.json": "sha256:1f693f846ee32168e16d3565a443024e7affb18c8e16ebbaa08b4b82d038b8bb",
+        "recipe.json": "sha256:ec7d9313b83dc2730df0e2bbdf430037958d587fd16015f021b57193b7b30008",
         "server/adapter.ts": "sha256:de8605b0c494754c91701742dbda5d37043506b78ccdbb9234a81ce07d44fa40",
         "server/client-contract.ts": "sha256:da8ee8a6f7c361e6c8b6873b2d022cdc257684e334c96d3e25e7d71d477f4731",
         "server/index.ts": "sha256:3104c7edaa43c1993bce527056dae3ab83373c3babb6eef2b13c62c6d494e412",
@@ -1592,14 +1592,14 @@
       "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "payments/mollie/recipe.json",
       "fileDigests": {
-        "LIVE_QUALIFICATION.md": "sha256:86b6fbf8b98a622f78a72d198afa41d392f890c269ffb9d5080d9205c0775bab",
-        "recipe.json": "sha256:ad234287052f4d344a11b08886a59487345f439ed528a89232a213d6d5467c73",
+        "LIVE_QUALIFICATION.md": "sha256:feabecda110651cf3593b403844a8fb65342f4ac259222e95f6663503a668064",
+        "recipe.json": "sha256:0534031acd5fca435b69817b7ca4352abebde817e217fbc4ef6b41385588432c",
         "server/adapter.ts": "sha256:6fdeb9ffdce9230124cacf7bb7d51581b0437f666cf172dba7d08c842b2850ba",
         "server/client-contract.ts": "sha256:44e658e3244968a2cca2d4125ccef2f2b7f26c01e54f127798c9abe733cf84e0",
         "server/index.ts": "sha256:7577afbeb034659f0eb111d043970ef8bce2cdf29f854e278ff77ec5b1a1ca8a",
         "server/webhook.ts": "sha256:ebfcf958e8d13006e851f440d71a47667dcd357f3e8f8884467d884a1b03fd0b",
         "tests/conformance.test.ts": "sha256:0e362b64e46336b5f6d8e65da20a4092f5d8267fba18255afd5f72162da48e24",
-        "tests/fixtures.ts": "sha256:998eee344aca4c89eeadb07bc9de71c3f0a278e95247c0ae24d3b6b532fb9aed",
+        "tests/fixtures.ts": "sha256:dfa696df834f65ebeab527d2ba4abd1534c57df655a8cbac15885244f82052e5",
         "tests/mount-proof.test.ts": "sha256:f0519a815053e2f27e1e8b550ae11eeefe3df633eb6f2b82515b876d39ffd710"
       }
     },
@@ -1648,7 +1648,7 @@
       "manifestPath": "payments/paypal/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:db2f8cce280da35b807b2997f5790151622d1ffb8c5234a76449e78416dafc9f",
-        "recipe.json": "sha256:e47219918cbe3277e63b91ddce421d9780f0ac02e66858a3bb481d5ad1eb2e35",
+        "recipe.json": "sha256:711b8c3f7e9d58423784c65ae05860c25da0ab4fa8b8608f64b0e79c57f25527",
         "server/adapter.ts": "sha256:4926b18a4930964eb44ce7ac50d6811600f41fcf4e768542b8df6dab1658253c",
         "server/client-contract.ts": "sha256:895eeced5aeb08b328668289048426a76b600acca75e44d3e80490c85aadc282",
         "server/index.ts": "sha256:f576557bc1cbfe78df476933da56ebfa9adc79a842b72498d0a5547e236a2eb1",
@@ -1701,13 +1701,13 @@
       "manifestPath": "payments/square/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:28d5c2e249ab680b5c0f633d5d56ce6978deaab77d926aa1069ffb78a3d18afe",
-        "recipe.json": "sha256:e0f5b09a4d09badbae9a73fc5f32b71543fa2a0ca5270e2d18d24548c794cb21",
+        "recipe.json": "sha256:3bb9b33c6cdb891b876ad97bce86676e94e1322a25ec134a8f664b254eb4eeee",
         "server/adapter.ts": "sha256:d5ba7e3e54400e9d53f3261fce3ff62fe9ea0f0300b20929865618367a7207bb",
         "server/client-contract.ts": "sha256:e536ffe40f013a3be0facafaaca311189bf54c018f36882dff809f28cd7de0ec",
         "server/index.ts": "sha256:526f97a50e3cb788ccb281676397e95bf6aa8845ecbeb4269cf1aaa3d7540bdd",
         "server/webhook.ts": "sha256:67ce675ade5b121d415183e72161b6c5a001d9aeb59f7451bb99ccb96d4e5031",
         "tests/conformance.test.ts": "sha256:c685987fa5392471feecb2b38be8e27eb49d798439b3b50a10cd84142ee6e5f4",
-        "tests/fixtures.ts": "sha256:01616d75b5d236c5ceed647cef011b10d6e6ac348020f1a3c1ec05b1603cc4de",
+        "tests/fixtures.ts": "sha256:63a2f01507c971afc35c9057508989d8216d7d9c6faa5d6133d0e799f39c713b",
         "tests/mount-proof.test.ts": "sha256:07bda0f839eba670857d4504ccd0be36df9f83dc070510890391199b3bcbf392"
       }
     },
@@ -1749,9 +1749,9 @@
       "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "returns/loop-returns/recipe.json",
       "fileDigests": {
-        "LIVE_QUALIFICATION.md": "sha256:20f0ac1d9e4a46f7f47bd2ce6615c314bbe927a6afa38e3e6a405bec7a22cdc1",
-        "README.md": "sha256:57bb4049fa1a2e35d1121875276904a8d9705b72268329517c9986383c03a510",
-        "recipe.json": "sha256:666a29de77c938ec3ab8537de1df34fbf95f9446613c7d25110bbab6df922862",
+        "LIVE_QUALIFICATION.md": "sha256:52a109f8a99b513424b406b5480c5ba80a1b1812c69f79834eb98f6864acd9cc",
+        "README.md": "sha256:ae6007c0abb546838ad0c1e9294d660c09e21749b6510c7fd9fcb15715803545",
+        "recipe.json": "sha256:bf5c789558fed13a96e2136fc75290b5437029c6e4c25a57e1e04d62943ef492",
         "server/adapter.ts": "sha256:80eba48465590558e96ffda5445ff4b9419f0b8123b3072d030fe23102370f41",
         "server/client-contract.ts": "sha256:559b9b4f3c08de0f1d6eaf1d08c971a10c8a98ab5ce439d77541e222beac8f03",
         "server/index.ts": "sha256:46f3b1137de49d5cd6e223bd508bd920ed910d525ea836432dac6feceadf0b64",
@@ -1798,9 +1798,9 @@
       "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "risk/chargeflow/recipe.json",
       "fileDigests": {
-        "LIVE_QUALIFICATION.md": "sha256:4c74c41a871dc50305db1dce68db8528ab1a71cf761a5837d7b808c14e72fbde",
-        "README.md": "sha256:eb720b6f52eff6ddbbe1bdc8008a5d475bb0fccb20258cbdd1159044475be67a",
-        "recipe.json": "sha256:f0559f80b750bd107eae783533fbb7ae520de5b65ac02044b8b078163ab5ade8",
+        "LIVE_QUALIFICATION.md": "sha256:9eb1e230395f5109f9057e6e7bc9888bed182db265f49d6ba037e3ba3724bfc7",
+        "README.md": "sha256:fa54ae081ce6cd2cffd38cfc858abd082b89f3409596996623321046c616979c",
+        "recipe.json": "sha256:e7285aab4a8e32b97044c6ac0e14b6e8e1ad83570af89d4c9e0f7758f9a8948d",
         "server/adapter.ts": "sha256:aa23c0d19d5832272c5f7ca7d5ca49b793a2e219cc3ba7f9f8d82fcac81101b8",
         "server/client-contract.ts": "sha256:412ca57709def3ccc195c798cca0c2e526195010371296c9e922755d69e053b3",
         "server/index.ts": "sha256:17d1eccdd1d275f8257529e5de90a8e92687c5ee6d3ec1a54501d00087fca4af",
@@ -1848,9 +1848,9 @@
       "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "risk/signifyd/recipe.json",
       "fileDigests": {
-        "LIVE_QUALIFICATION.md": "sha256:18b93be6142c8c919d591c2116dc84aa642c724fd631dab2db78c4688c029dd7",
-        "README.md": "sha256:da057c480acfcc850ffb8dfcd323bdda0d0c1aaed1d9ccc60fa290cdd00fe321",
-        "recipe.json": "sha256:a67420539da102227e4eaaa8e1ac8e08c3472a5e9e80e0b38977ba2f485455cc",
+        "LIVE_QUALIFICATION.md": "sha256:55776c5dfefd77793913ed3956920fde5dd37ae7d701991391ae9370e39344c0",
+        "README.md": "sha256:83b0cfa85a07c4576e8dcd25bd1be27435862d8d8c67bf99782182a951f7262d",
+        "recipe.json": "sha256:c8d9f29ed997fc61725c07cdfc2d70576b95516fd50dd083ee751b751a1ca2e9",
         "server/adapter.ts": "sha256:48d053976760532fa249564265b6b117db3836c20b6a6b555511b8459b6c2c01",
         "server/client-contract.ts": "sha256:0fef481b7fce8e48ed833cb7647a65d29df478e212e68133f3b514edbe539693",
         "server/index.ts": "sha256:225d1d0dd8e1c283406b4315f7e00c19ae5e144a0fc2db47627f83a5b0b11bfa",
@@ -2268,9 +2268,9 @@
       "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "support/gorgias/recipe.json",
       "fileDigests": {
-        "LIVE_QUALIFICATION.md": "sha256:cba85fa77696b11bd182d31296eac1b0621fcd9adc7bef8da53169308256f970",
-        "README.md": "sha256:953f64517edae44a1c31bb5e79eee289822d4cbf3c870106de564f9686b7a491",
-        "recipe.json": "sha256:f21f9a41ce208dd354e18fb74894357744f51d839d0e057f1a21ffb5cba3ba5f",
+        "LIVE_QUALIFICATION.md": "sha256:a905473101d66b7b18fe7730f7b08a67339309c947093d707ec14422c35a5a50",
+        "README.md": "sha256:adc192c2bdf6182b3567ba339a7d2dab617ce8d40c2c2243993e889b20243111",
+        "recipe.json": "sha256:bba5e729123e1a1ff8b8abd3bfae60807a5b2c1d0d6db5368b3eb683fd1e762d",
         "server/adapter.ts": "sha256:7f7895bbd8755cf9a0948abe3472e47f79fb58bc7eb65b95ed0e3043d6ac6d30",
         "server/client-contract.ts": "sha256:7415b2c362af5f5dced0b6c5193dc82dfe315c5928727b6b59faa8ab4b59f32f",
         "server/index.ts": "sha256:5e4ddc0bd2f11daab668ef1d3c224dd89a49024b669ad03b8d771982e6b75a79",
@@ -2322,7 +2322,7 @@
       "manifestPath": "tax/avalara/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:b64f4e64a43ed97b57ab712d8f62b4a5da048b39ca228ed6a290b15c56c77ade",
-        "recipe.json": "sha256:fcb5085b4df0d74b1fe6eb9dce2abb9ceeb84f6abef579a7e752daef8e6ebed0",
+        "recipe.json": "sha256:fe1897e52d701254dc2ec6ced0973566e536ec03a5552e9c7df4bdea2a2d282d",
         "server/adapter.ts": "sha256:216656f0f0fbe7464cb5de8020aab4d66c89fd082e88f5b14c2aecdea9badd5d",
         "server/client-contract.ts": "sha256:dc15f164215ef81c7ab336e0377327b8b3aab297a79fd4c9dec09c354fc48ea1",
         "server/digests.ts": "sha256:835231457aeb565193657b8f3895317a19d754ca34e5eef2129b261491c50e5c",
@@ -2367,7 +2367,7 @@
       "manifestPath": "tax/numeral/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:7cbc1d1bd6154a0c50d873a5019b840ddf2053c6390316c9fe28ed9211ae9eb7",
-        "recipe.json": "sha256:8a3b442f157537242fcc7951f5ab320d1c3035476d31b235fa2f42e017b9cb62",
+        "recipe.json": "sha256:0a008665761d776ca58fbed989db798dc165987de596185399bfefea18cd9e98",
         "server/adapter.ts": "sha256:d6010ef14c4d16d41b0c452e74d5d220c3615b67003772047f25bfa5089bd72a",
         "server/client-contract.ts": "sha256:9d82ee575f245f3c656fc2e7c45992b9a9b85478a53db81f0d2c4257c7524e84",
         "server/digests.ts": "sha256:6da903c72360c82ac786d4b0aff20f426ffc1989bf1f4ddd955dcdf825557d6e",
@@ -2415,8 +2415,8 @@
       "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "tracking/aftership/recipe.json",
       "fileDigests": {
-        "LIVE_QUALIFICATION.md": "sha256:49b143eb7c679630c0c32c7f94e192477c7e7bf4ba9e8bd086cf33adb0e42d30",
-        "recipe.json": "sha256:a196148cd995b2bb86b41cc9fe81ebfae3f6ee1ccee7bbcad22a8e886bc6dbb4",
+        "LIVE_QUALIFICATION.md": "sha256:64d9f2ca639fe83c594acf72ae980fd610dfc3439ffaece6be1b6c899a64d215",
+        "recipe.json": "sha256:722178f03541a51b79b710aa132bcc12e510b0fce0ff0d32d8ec244dcc68482a",
         "server/adapter.ts": "sha256:29ab031436909a342da530ca39f003e0811fd01111e7d10ef9dafea85aea334f",
         "server/client-contract.ts": "sha256:d8080b888445433d19f9a886432d7d0d33edaa9eb479e85d2820be941f0391ee",
         "server/index.ts": "sha256:4f3e377486bc4d3bc902bffc9fc381499c1d8e413c8f52cef1e0e6f72f74039f",

@@ -13,7 +13,7 @@
 ---
 
 ## 2. Readback-Authenticated Webhook Contract
-- [ ] **Form-Urlencoded Endpoint:** Configure your host HTTPS webhook route (`POST /api/bff/payment/webhooks/mollie`) to preserve untouched raw request bytes (up to `MAX_WEBHOOK_BODY_BYTES`, 1 MiB) and forward them directly to `verifyPort.verifyAndNormalize(...)`.
+- [ ] **Form-Urlencoded Endpoint:** Configure your host HTTPS webhook route (`POST /api/webhooks/mollie`) to preserve untouched raw request bytes (up to `MAX_WEBHOOK_BODY_BYTES`, 1 MiB) and forward them directly to `verifyPort.verifyAndNormalize(...)`.
 - [ ] **No Webhook Signature — Readback Authentication:** Mollie sends `application/x-www-form-urlencoded` (`id=tr_...`) with **no** HMAC signature. Authenticity is established solely by verifying the `tr_...` identifier via `GET https://api.mollie.com/v2/payments/{id}` over TLS with `redirect: "error"` and checking `payment.id === id` and `payment.mode === config.mode`.
 - [ ] **HTTP 200 Acknowledgement & 400 Refusal:** Map `result.status === 200` from `createVerifiedPaymentIngress` to HTTP `200` so Mollie stops retrying; forged or non-existent IDs (`404`/`401`/`403`) return `{ kind: "refusal", reason: "signature" }` → HTTP `400` with zero ledger writes.
 - [ ] **Metadata Preservation:** Keep `metadata.intentRef` and `metadata.attemptRef` attached at payment creation so readback-verified webhooks correlate back to the exact OpenLup intent and attempt.

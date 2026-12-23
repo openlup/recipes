@@ -61,7 +61,7 @@
     "starterMountSymbol": "createOwnedSmsTransport",
     "webhookRoute": {
       "method": "POST",
-      "suggestedPath": "/api/bff/communications/webhooks/postscript",
+      "suggestedPath": "/api/webhooks/postscript",
       "ackStatus": 200,
       "ackBody": "ok",
       "transportAuthNote": "Postscript signs webhook JSON payloads with a hex HMAC-SHA256 digest in X-Postscript-Signature over the raw request body."

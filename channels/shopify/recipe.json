@@ -67,7 +67,7 @@
     "starterMountSymbol": "createOwnedSalesChannel",
     "webhookRoute": {
       "method": "POST",
-      "suggestedPath": "/api/bff/channels/webhooks/shopify",
+      "suggestedPath": "/api/webhooks/shopify",
       "ackStatus": 200
     }
   },

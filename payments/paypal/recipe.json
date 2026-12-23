@@ -92,7 +92,7 @@
     "starterMountSymbol": "createOwnedPaymentRail",
     "webhookRoute": {
       "method": "POST",
-      "suggestedPath": "/api/bff/payment/webhooks/paypal",
+      "suggestedPath": "/api/webhooks/paypal",
       "ackStatus": 200,
       "transportAuthNote": "Verified via POST /v1/notifications/verify-webhook-signature followed by authoritative order readback."
     }

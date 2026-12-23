@@ -29,7 +29,7 @@ export function createOwnedExternalFraud(config: {
 }
 ```
 
-Mount a `POST /webhooks/signifyd` route preserving the raw request body and pass it to `normalizeSignifydWebhookEvent` (or `verifySignifydWebhook`) with your rotated `secrets: [currentSecret, previousSecret]`.
+Mount a `POST /api/webhooks/signifyd` route preserving the raw request body and pass it to `normalizeSignifydWebhookEvent` (or `verifySignifydWebhook`) with your rotated `secrets: [currentSecret, previousSecret]`.
 
 ## Environment & Credentials
 

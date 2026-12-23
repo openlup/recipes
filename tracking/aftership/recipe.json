@@ -53,7 +53,7 @@
     "starterMountSymbol": "createOwnedCarrierTracking",
     "webhookRoute": {
       "method": "POST",
-      "suggestedPath": "/webhooks/aftership",
+      "suggestedPath": "/api/webhooks/aftership",
       "ackStatus": 200,
       "ackBody": {
         "ok": true

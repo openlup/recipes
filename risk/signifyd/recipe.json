@@ -56,7 +56,7 @@
     "starterMountSymbol": "createOwnedExternalFraud",
     "webhookRoute": {
       "method": "POST",
-      "suggestedPath": "/webhooks/signifyd",
+      "suggestedPath": "/api/webhooks/signifyd",
       "ackStatus": 200,
       "ackBody": {
         "ok": true

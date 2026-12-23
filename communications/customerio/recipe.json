@@ -64,7 +64,7 @@
     "starterMountSymbol": "createOwnedMarketingSync",
     "webhookRoute": {
       "method": "POST",
-      "suggestedPath": "/api/bff/communications/webhooks/customerio",
+      "suggestedPath": "/api/webhooks/customerio",
       "ackStatus": 200,
       "ackBody": "ok",
       "transportAuthNote": "Customer.io signs reporting webhooks with X-CIO-Signature = hex(HMAC-SHA256(secret, 'v0:' + X-CIO-Timestamp + ':' + rawBody))."

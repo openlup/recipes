@@ -12,7 +12,7 @@ This recipe has passed offline conformance (`runSmsTransportConformance`) and re
 
 ## 2. Webhook Signature & Inbound STOP Handling
 
-- [ ] Configure the StatusCallback URL and inbound SMS webhook URL on the Twilio Messaging Service to point to `/api/bff/communications/webhooks/twilio`.
+- [ ] Configure the StatusCallback URL and inbound SMS webhook URL on the Twilio Messaging Service to point to `/api/webhooks/twilio`.
 - [ ] Pass the exact public `https://` URL and active `authTokens` (supporting zero-downtime token rotation) into `createTwilioWebhookHandler`.
 - [ ] Verify that `X-Twilio-Signature` validation succeeds for real Twilio status callbacks (`queued`, `sent`, `delivered`, `undelivered`, `failed`) and inbound `STOP` / `OptOutType=STOP` webhooks, while tampered or unsigned requests return `401` with `0` mutations.
 

@@ -12,7 +12,7 @@ This recipe has passed offline conformance (`runEcommerceEventsPortConformance` 
 
 ## 2. Reporting Webhook Verification
 
-- [ ] Configure `/api/bff/communications/webhooks/customerio` in Customer.io Reporting Webhooks and pass the signing secret (`CUSTOMERIO_WEBHOOK_SECRET`) to `createCustomerIoWebhookHandler`.
+- [ ] Configure `/api/webhooks/customerio` in Customer.io Reporting Webhooks and pass the signing secret (`CUSTOMERIO_WEBHOOK_SECRET`) to `createCustomerIoWebhookHandler`.
 - [ ] Confirm valid `X-CIO-Timestamp` + `X-CIO-Signature` payloads normalize `email_unsubscribed`, `email_bounced`, `email_spammed`, `sms_unsubscribed`, `sms_delivered`, and `sms_failed`, while stale timestamps or tampered signatures return `401` with `0` mutations.
 
 ## 3. Sandbox & Production Smoke Tests

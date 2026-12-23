@@ -59,7 +59,7 @@
     "starterMountSymbol": "createOwnedSmsTransport",
     "webhookRoute": {
       "method": "POST",
-      "suggestedPath": "/api/bff/communications/webhooks/twilio",
+      "suggestedPath": "/api/webhooks/twilio",
       "ackStatus": 200,
       "ackBody": "ok",
       "transportAuthNote": "Twilio signs POST form webhooks using X-Twilio-Signature (base64 HMAC-SHA1 of the exact public HTTPS URL concatenated with sorted form key/value pairs)."

@@ -14,7 +14,7 @@ This recipe has passed offline conformance (`runHelpdeskPortConformance`) and re
 
 ## 2. Webhook Endpoint & Signature Verification
 
-- [ ] Mount the webhook route at `POST /webhooks/gorgias` with raw request body bytes preserved before JSON parsing, and verify every request with `verifyGorgiasWebhook` against the `X-Gorgias-Signature` header (`sha256=<hex>`).
+- [ ] Mount the webhook route at `POST /api/webhooks/gorgias` with raw request body bytes preserved before JSON parsing, and verify every request with `verifyGorgiasWebhook` against the `X-Gorgias-Signature` header (`sha256=<hex>`).
 - [ ] Confirm webhook secret rotation succeeds when both new and previous secrets are passed in `secrets: [newSecret, oldSecret]`, and that tampered bodies or missing signatures are rejected with HTTP `401`.
 
 ## 3. Sandbox / Controlled Live Smoke Verification

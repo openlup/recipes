@@ -54,7 +54,7 @@
     "starterMountSymbol": "createOwnedDisputeAutomation",
     "webhookRoute": {
       "method": "POST",
-      "suggestedPath": "/webhooks/chargeflow",
+      "suggestedPath": "/api/webhooks/chargeflow",
       "ackStatus": 200,
       "ackBody": {
         "ok": true

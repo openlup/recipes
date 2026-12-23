@@ -95,7 +95,7 @@
     "starterMountSymbol": "createOwnedPaymentRail",
     "webhookRoute": {
       "method": "POST",
-      "suggestedPath": "/api/bff/payment/webhooks/braintree",
+      "suggestedPath": "/api/webhooks/braintree",
       "ackStatus": 200,
       "transportAuthNote": "Readback-authoritative: webhook carries a notification/transaction ID and the server queries authoritative transaction status via Braintree GraphQL node(id) before settling."
     }

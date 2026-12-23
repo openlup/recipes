@@ -55,7 +55,7 @@
     "starterMountSymbol": "createOwnedReturnsPort",
     "webhookRoute": {
       "method": "POST",
-      "suggestedPath": "/webhooks/loop-returns",
+      "suggestedPath": "/api/webhooks/loop-returns",
       "ackStatus": 200,
       "ackBody": {
         "ok": true

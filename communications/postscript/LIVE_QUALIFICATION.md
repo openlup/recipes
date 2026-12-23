@@ -12,7 +12,7 @@ This recipe has passed offline conformance (`runSmsTransportConformance` and `ru
 
 ## 2. Webhook Verification
 
-- [ ] Register `/api/bff/communications/webhooks/postscript` in Postscript and configure the signing secret (`POSTSCRIPT_WEBHOOK_SECRET`) on `createPostscriptWebhookHandler`.
+- [ ] Register `/api/webhooks/postscript` in Postscript and configure the signing secret (`POSTSCRIPT_WEBHOOK_SECRET`) on `createPostscriptWebhookHandler`.
 - [ ] Confirm valid `X-Postscript-Signature` requests normalize `subscriber.opted_in`, `subscriber.opted_out`, `message.delivered`, and `message.failed`, while invalid signatures return `401` with `0` side effects.
 
 ## 3. Sandbox & Production Smoke Tests

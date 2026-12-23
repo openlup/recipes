@@ -56,7 +56,7 @@
     "starterMountSymbol": "createOwnedHelpdeskPort",
     "webhookRoute": {
       "method": "POST",
-      "suggestedPath": "/webhooks/gorgias",
+      "suggestedPath": "/api/webhooks/gorgias",
       "ackStatus": 200,
       "ackBody": {
         "ok": true

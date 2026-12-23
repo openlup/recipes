@@ -13,7 +13,7 @@ This recipe has passed offline conformance (`runDisputeAutomationPortConformance
 
 ## 2. Webhook Endpoint & Signature Verification
 
-- [ ] Mount the webhook route at `/webhooks/chargeflow` (POST, raw body bytes preserved before JSON parsing) and verify every request with `verifyChargeflowWebhook` / `normalizeChargeflowWebhookEvent` against the `x-chargeflow-signature` header.
+- [ ] Mount the webhook route at `/api/webhooks/chargeflow` (POST, raw body bytes preserved before JSON parsing) and verify every request with `verifyChargeflowWebhook` / `normalizeChargeflowWebhookEvent` against the `x-chargeflow-signature` header.
 - [ ] Verify that webhook secret rotation succeeds when both old and new secrets are passed in `secrets: [newSecret, oldSecret]`, and that tampered bodies or missing signatures are rejected with HTTP `401`.
 
 ## 3. Sandbox / Controlled Live Smoke Verification
