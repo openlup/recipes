@@ -28,7 +28,7 @@ import {
   projectChargeflowStaticCapabilities,
   verifyChargeflowWebhook,
   type ChargeflowFetchLike,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_API_KEY,
   FIXTURE_DISPUTE_REFERENCE,
@@ -37,7 +37,7 @@ import {
   FIXTURE_SUBMITTED_RECORD,
   FIXTURE_WEBHOOK_SECRET,
   FIXTURE_WON_RECORD,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const RECIPE_ROOT = resolve(THIS_DIR, "..");
@@ -373,8 +373,8 @@ describe("risk/chargeflow — Stages 1 & 2 conformance", () => {
     expect(manifest.domain).toBe("risk");
     expect(manifest.providerKind).toBe("chargeflow");
     expect(manifest.status).toBe("exemplar");
-    expect(manifest.openlupPlatformRange).toBe(">=1.9.0 <2.0.0");
-    expect(manifest.testedAgainstPlatformVersion).toBe("1.9.0");
+    expect(manifest.openlupPlatformRange).toBe("^1.17.0");
+    expect(manifest.testedAgainstPlatformVersion).toBe("1.17.0");
     expect(manifest.sdkPolicy).toBe("zero-dep-fetch");
     expect(manifest.egressOrigins).toEqual([CHARGEFLOW_API_ORIGIN]);
     expect(manifest.webhookAuth).toBe("hmac-sha256-raw");

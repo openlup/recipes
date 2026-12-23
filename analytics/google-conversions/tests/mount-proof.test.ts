@@ -17,14 +17,14 @@ import {
   createGoogleConversionsHttpClient,
   type FetchLike,
   type GoogleGa4RequestBody,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_API_SECRET,
   FIXTURE_MEASUREMENT_ID,
   FIXTURE_NOW_ISO,
   FIXTURE_RAW_EMAIL,
   FIXTURE_RAW_PHONE,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 function createTestQuoteEngine() {
   const catalogItem: CommerceQuoteCatalogItem = {

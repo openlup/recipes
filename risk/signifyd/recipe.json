@@ -21,8 +21,8 @@
     "webhook-verification"
   ],
   "status": "exemplar",
-  "openlupPlatformRange": ">=1.9.0 <2.0.0",
-  "testedAgainstPlatformVersion": "1.9.0",
+  "openlupPlatformRange": "^1.17.0",
+  "testedAgainstPlatformVersion": "1.17.0",
   "contractImports": [
     "@openlup/platform/risk",
     "@openlup/platform/risk/contracts",

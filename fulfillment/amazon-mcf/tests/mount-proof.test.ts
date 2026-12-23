@@ -25,7 +25,7 @@ import {
   createAmazonMcfFulfillmentAdapter,
   createAmazonMcfHttpClient,
   type FetchLike,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_EARLIER_ISO,
   FIXTURE_MARKETPLACE_US,
@@ -39,7 +39,7 @@ import {
   buildLwaTokenResponse,
   buildSignedNotificationInput,
   buildSpApiInventoryPayload,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 function createInMemoryFulfillmentStore(candidate: FulfillmentDispatchRequest): {
   readonly store: FulfillmentStorePort;

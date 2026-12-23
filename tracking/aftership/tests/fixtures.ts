@@ -1,4 +1,4 @@
-import type { AfterShipTrackingPayload } from "../server/index.js";
+import type { AfterShipTrackingPayload } from "../server/index.ts";
 
 export const FIXTURE_API_KEY = "asat_test_canary_key_9f8e7d6c5b4a/+=123";
 export const FIXTURE_WEBHOOK_SECRET = "whsec_aftership_canary_secret_42/+=xyz";

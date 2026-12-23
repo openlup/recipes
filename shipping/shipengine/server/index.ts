@@ -8,8 +8,8 @@ export {
   createShipEngineRateAdapter,
   projectShipEngineStaticCapabilities,
   shipEngineRateCapabilities,
-} from "./adapter.js";
-export type { ShipEngineRateAdapterConfig } from "./adapter.js";
+} from "./adapter.ts";
+export type { ShipEngineRateAdapterConfig } from "./adapter.ts";
 
 export {
   assertValidShipEngineApiKey,
@@ -20,7 +20,7 @@ export {
   SHIPENGINE_API_ORIGIN,
   ShipEngineTransportError,
   toSafeDiagnosticCode,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 export type {
   ShipEngineAddress,
   ShipEngineClient,
@@ -32,4 +32,4 @@ export type {
   ShipEngineRatesRequest,
   ShipEngineRatesResponse,
   ShipEngineTransportErrorKind,
-} from "./client-contract.js";
+} from "./client-contract.ts";

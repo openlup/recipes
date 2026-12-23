@@ -14,7 +14,7 @@ import {
   PayPalTransportError,
   type PayPalClient,
   type PayPalOrderResource,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export interface PayPalWebhookVerifierConfig {
   mode: "live" | "test";

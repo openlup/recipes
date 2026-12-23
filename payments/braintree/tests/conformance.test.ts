@@ -14,13 +14,13 @@ import {
   createBraintreePaymentAdapter,
   minorToBraintreeAmount,
   projectBraintreeStaticCapabilities,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   BRAINTREE_TEST_CANARIES,
   BRAINTREE_TEST_OCCURRED_AT,
   buildBraintreeWebhookInput,
   createBraintreeSafetyFixture,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const RECIPE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 

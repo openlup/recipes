@@ -1,6 +1,6 @@
 # OpenLup Provider Recipes — Agent & Author Guide
 
-Status: standalone orientation and author guide for `openlup/recipes` (**49 recipes across 16 domains**, `@openlup/platform@^1.9.0`).
+Status: standalone orientation and author guide for `openlup/recipes` (**49 recipes across 16 domains**, `@openlup/platform@^1.17.0`).
 
 Provider Recipes are small, zero-SDK (or structurally injected), source-owned adapters that implement OpenLup's neutral Tier 1 domain ports and run directly inside an adopter's store (`owned/adapters/<domain>/<provider>`).
 
@@ -27,7 +27,7 @@ Provider Recipes are small, zero-SDK (or structurally injected), source-owned ad
 
 ## Non-Negotiable Isolation & Quality Rules
 
-1. **Public Imports Only:** Import ONLY declared public exports of `@openlup/core`, `@openlup/platform` (including `@openlup/platform/adapter-kit` and `@openlup/platform/recipe-guardrails`), `@openlup/outbox`, Node built-ins (in `server/` and `tests/` only), and relative modules inside your own `<domain>/<provider>/` directory.
+1. **Public Imports Only:** Import ONLY declared public exports of `@openlup/core`, `@openlup/platform` (including `@openlup/platform/adapter-kit` and `@openlup/platform/recipe-guardrails`), `@openlup/outbox`, Node built-ins (in `server/` and `tests/` only), and relative modules inside your own `<domain>/<provider>/` directory. Relative imports name the file on disk with its `.ts` extension: the starter host runs TypeScript without a bundler, and Node does not map `.js` to `.ts`.
 2. **Zero Ambient I/O:** No ambient environment reads, no `node:process`, and no ambient `fetch(`. Always inject `fetchImpl` (or a structural client), credentials, and `clock`, and pass `redirect: "error"` on outbound HTTP requests.
 3. **Browser Separation:** Never import `node:*` or `../server` inside `browser/`. Declare every browser origin in `browser/csp.json` (strict HTTPS origins only; `frame-ancestors`, `base-uri`, and `form-action` are immutable host policy) and set `secret: false` on every `credentials` entry with `target: "browser"`.
 4. **Single-Source Schema & Manifest v1.1:** Validate `recipe.json` (and `browser/csp.json` when present) using `validateRecipeManifest` / `validateRecipeCspManifest` from `@openlup/platform/recipe-guardrails`. Populate `wiring`, `credentials`, `capabilityTags`, and `providerApiVersion`, and keep `staticCapabilities` strictly equal to the runtime static projection.

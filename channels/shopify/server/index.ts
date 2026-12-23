@@ -7,8 +7,8 @@
 export {
   createShopifyChannelAdapter,
   shopifyChannelCapabilities,
-} from "./adapter.js";
-export type { ShopifyChannelAdapterConfig } from "./adapter.js";
+} from "./adapter.ts";
+export type { ShopifyChannelAdapterConfig } from "./adapter.ts";
 
 export {
   assertValidShopifyAccessToken,
@@ -21,7 +21,7 @@ export {
   SHOPIFY_SHOP_DOMAIN_PATTERN,
   ShopifyTransportError,
   toSafeDiagnosticCode,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 export type {
   ShopifyAddress,
   ShopifyAdminClient,
@@ -37,4 +37,4 @@ export type {
   ShopifyShippingLine,
   ShopifyTaxLine,
   ShopifyTransportErrorKind,
-} from "./client-contract.js";
+} from "./client-contract.ts";

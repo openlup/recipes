@@ -20,7 +20,7 @@ import {
   type EasyPostParcelInput,
   type EasyPostRateClient,
   type EasyPostShipmentResponse,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export interface EasyPostCarrierRateAdapterConfig {
   /** Narrow structural client (use createEasyPostHttpClient for zero-SDK REST v2). */

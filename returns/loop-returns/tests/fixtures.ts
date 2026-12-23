@@ -1,4 +1,4 @@
-import type { LoopReturnsRecordPayload } from "../server/index.js";
+import type { LoopReturnsRecordPayload } from "../server/index.ts";
 
 export const FIXTURE_API_KEY = "loop_test_key_9f8e7d6c5b4a+secret/value";
 export const FIXTURE_WEBHOOK_SECRET = "whsec_loop_test_3a2b1c+secret/value";

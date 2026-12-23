@@ -13,7 +13,7 @@ import {
   createUpsCarrierRateAdapter,
   createUpsHttpClient,
   type UpsRateShopResponse,
-} from "../server/index.js";
+} from "../server/index.ts";
 
 /** Synthetic high-visibility canaries used to prove zero secret/PII leakage. */
 export const UPS_TEST_CANARIES = Object.freeze({

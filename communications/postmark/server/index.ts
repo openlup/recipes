@@ -5,7 +5,7 @@ export {
   createPostmarkHttpClient,
   parseRetryAfterSeconds,
   sanitizePostmarkText,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 export type {
   PostmarkAttachment,
   PostmarkClient,
@@ -14,7 +14,7 @@ export type {
   PostmarkHttpClientOptions,
   PostmarkSendEmailInput,
   PostmarkSendResponse,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export {
   POSTMARK_OBSERVATION_EVENTS,
@@ -22,20 +22,20 @@ export {
   createPostmarkEmailTransport,
   postmarkStaticCapabilities,
   projectPostmarkStaticCapabilities,
-} from "./adapter.js";
+} from "./adapter.ts";
 export type {
   CreatePostmarkEmailTransportOptions,
   PostmarkObservationEvent,
   PostmarkStaticCapabilities,
-} from "./adapter.js";
+} from "./adapter.ts";
 
 export {
   createPostmarkWebhookHandler,
   verifyPostmarkBasicAuth,
-} from "./webhook.js";
+} from "./webhook.ts";
 export type {
   PostmarkWebhookHandlerOptions,
   PostmarkWebhookRequest,
   PostmarkWebhookResponse,
   VerifyPostmarkBasicAuthInput,
-} from "./webhook.js";
+} from "./webhook.ts";

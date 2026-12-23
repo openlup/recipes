@@ -27,7 +27,7 @@ import {
   shipmonkFulfillmentCapabilities,
   type ShipMonkFetchLike,
   type ShipMonkOrderRecord,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_EARLIER_ISO,
   FIXTURE_LATER_ISO,
@@ -40,7 +40,7 @@ import {
   buildDispatchRequest,
   buildShipMonkOrderPayload,
   buildSignedShipMonkWebhookInput,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const RECIPE_ROOT = resolve(THIS_DIR, "..");

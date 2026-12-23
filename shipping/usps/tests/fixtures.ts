@@ -1,6 +1,6 @@
 import { CARRIER_RATE_QUOTE_CONTRACT_VERSION } from "@openlup/platform/shipping";
 import type { CarrierRateQuoteRequest } from "@openlup/platform/shipping/contracts";
-import type { UspsBaseRatesResponse } from "../server/index.js";
+import type { UspsBaseRatesResponse } from "../server/index.ts";
 
 export const FIXTURE_NOW_MS = 1_900_000_000_000; // Deterministic offline epoch ms
 export const FIXTURE_AT_TIME_ISO = "2030-03-17T10:13:20.000Z";

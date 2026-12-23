@@ -20,8 +20,8 @@ import {
   toSafeKlarnaDiagnosticCode,
   type KlarnaClient,
   type KlarnaOrderResource,
-} from "./client-contract.js";
-import { createKlarnaWebhookVerifier, mapKlarnaRefusal } from "./webhook.js";
+} from "./client-contract.ts";
+import { createKlarnaWebhookVerifier, mapKlarnaRefusal } from "./webhook.ts";
 
 export interface KlarnaPaymentAdapterConfig {
   /** Narrow structural REST client (use createKlarnaHttpClient for zero-SDK REST). */

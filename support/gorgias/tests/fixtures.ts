@@ -1,5 +1,5 @@
 import { Buffer } from "node:buffer";
-import type { GorgiasCustomerPayload, GorgiasTicketPayload } from "../server/index.js";
+import type { GorgiasCustomerPayload, GorgiasTicketPayload } from "../server/index.ts";
 
 export const FIXTURE_SUBDOMAIN = "openlup-demo";
 export const FIXTURE_ORIGIN = `https://${FIXTURE_SUBDOMAIN}.gorgias.com` as const;

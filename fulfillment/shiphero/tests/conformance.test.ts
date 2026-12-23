@@ -27,7 +27,7 @@ import {
   shipheroFulfillmentCapabilities,
   type ShipHeroFetchLike,
   type ShipHeroOrderRecord,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_EARLIER_ISO,
   FIXTURE_LATER_ISO,
@@ -39,7 +39,7 @@ import {
   buildDispatchRequest,
   buildShipHeroOrderNode,
   buildSignedShipHeroWebhookInput,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const RECIPE_ROOT = resolve(THIS_DIR, "..");

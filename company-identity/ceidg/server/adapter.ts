@@ -21,7 +21,7 @@ import {
   type CeidgRegistryClient,
   type MfWhiteListSubject,
   type PolishRegistryQueryKind,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const CEIDG_PROVIDER_KIND = "ceidg_pl" as const;
 

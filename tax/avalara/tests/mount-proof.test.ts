@@ -14,7 +14,7 @@ import {
   type AvalaraCreateTransactionPayload,
   type AvalaraTransactionResponse,
   type FetchLike,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_COMPANY_CODE,
   FIXTURE_FOREIGN_SCOPE,
@@ -27,7 +27,7 @@ import {
   buildCoverage,
   buildFixtureCredentials,
   buildFixtureMarketPack,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 /**
  * Stage 3 Real-Flow Mount Proof (provider recipe contract, four-stage proof):

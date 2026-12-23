@@ -13,7 +13,7 @@ import {
   type PostmarkClient,
   type PostmarkEmailHeader,
   type PostmarkSendResponse,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const POSTMARK_PROVIDER_KIND = "postmark" as const;
 

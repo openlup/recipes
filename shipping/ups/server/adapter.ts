@@ -22,7 +22,7 @@ import {
   type UpsRateClient,
   type UpsRatedShipment,
   type UpsRateShopRequest,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const UPS_PROVIDER_KIND = "ups" as const;
 export const UPS_CARRIER_CODE = "ups" as const;

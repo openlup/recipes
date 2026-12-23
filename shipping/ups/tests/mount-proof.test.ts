@@ -18,12 +18,12 @@ import {
   UPS_RATING_SHOP_URLS,
   createUpsCarrierRateAdapter,
   createUpsHttpClient,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   UPS_HAPPY_PAYLOAD,
   UPS_TEST_CANARIES,
   buildUpsOAuthTokenPayload,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const AT = "2030-06-15T12:00:00.000Z";
 

@@ -12,7 +12,7 @@ import {
   createAxiomTelemetryAdapter,
   type AxiomEventRecord,
   type FetchLike,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_API_TOKEN,
   FIXTURE_CANARY_TOKEN,
@@ -20,7 +20,7 @@ import {
   FIXTURE_NOW_ISO,
   FIXTURE_PII_EMAIL,
   FIXTURE_SERVICE,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 function createTestQuoteEngine() {
   const catalogItem: CommerceQuoteCatalogItem = {

@@ -19,12 +19,12 @@ import {
   toSafeDiagnosticCode,
   type AdyenCheckoutClient,
   type AdyenCreatePaymentResponse,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 import {
   createAdyenWebhookVerifier,
   deriveAdyenFailureHints,
   type AdyenCaptureMode,
-} from "./webhook.js";
+} from "./webhook.ts";
 
 export interface AdyenPaymentAdapterConfig {
   /** Narrow structural client (use createAdyenHttpClient for zero-SDK REST v71). */

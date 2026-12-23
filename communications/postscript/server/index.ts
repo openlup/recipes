@@ -6,14 +6,14 @@ export {
   POSTSCRIPT_UNSUBSCRIBE_ENDPOINT,
   PostscriptTransportError,
   createPostscriptHttpClient,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 export type {
   PostscriptClient,
   PostscriptConsentMutationInput,
   PostscriptHttpClientOptions,
   PostscriptSendMessageInput,
   PostscriptSendMessageResponse,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export {
   POSTSCRIPT_PROVIDER_KIND,
@@ -22,20 +22,20 @@ export {
   createPostscriptSmsTransport,
   postscriptStaticCapabilities,
   projectPostscriptStaticCapabilities,
-} from "./adapter.js";
+} from "./adapter.ts";
 export type {
   CreatePostscriptConsentPushPortOptions,
   CreatePostscriptSmsTransportOptions,
   PostscriptStaticCapabilities,
-} from "./adapter.js";
+} from "./adapter.ts";
 
 export {
   createPostscriptWebhookHandler,
   verifyPostscriptWebhookSignature,
-} from "./webhook.js";
+} from "./webhook.ts";
 export type {
   PostscriptWebhookEvent,
   PostscriptWebhookHandlerOptions,
   PostscriptWebhookRequest,
   PostscriptWebhookResponse,
-} from "./webhook.js";
+} from "./webhook.ts";

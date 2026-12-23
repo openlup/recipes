@@ -15,7 +15,7 @@ import {
   BraintreeTransportError,
   type BraintreeClient,
   type BraintreeTransactionResource,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export interface BraintreeWebhookVerifierConfig {
   mode: "live" | "test";

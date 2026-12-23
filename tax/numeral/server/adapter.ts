@@ -41,7 +41,7 @@ import {
   type NumeralLineItemInput,
   type NumeralTransactionResponse,
   type NumeralUsAddress,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 import {
   buildNumeralCommitReference,
   buildNumeralReversalReference,
@@ -51,7 +51,7 @@ import {
   fractionalRateToPercentString,
   getCurrencyExponent,
   taxTaggedDigest,
-} from "./digests.js";
+} from "./digests.ts";
 
 export const NUMERAL_ADAPTER_NAME = "numeral" as const;
 export const NUMERAL_ADAPTER_VERSION = "1" as const;

@@ -17,12 +17,12 @@ import {
   DPD_RATES_URLS,
   createDpdCarrierRateAdapter,
   createDpdHttpClient,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   DPD_HAPPY_PAYLOAD,
   DPD_TEST_CANARIES,
   FIXED_CLOCK_MS,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const AT = "2030-06-15T12:00:00.000Z";
 

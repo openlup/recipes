@@ -13,7 +13,7 @@ import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
-import { buildRecipeIndex, syncRecipeIndex } from "../generate-index.js";
+import { buildRecipeIndex, syncRecipeIndex } from "../generate-index.ts";
 
 const RECIPES_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const SCRIPT_PATH = path.resolve(RECIPES_ROOT, "scripts", "generate-index.ts");

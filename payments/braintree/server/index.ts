@@ -8,8 +8,8 @@ export {
   braintreePaymentCapabilities,
   createBraintreePaymentAdapter,
   projectBraintreeStaticCapabilities,
-} from "./adapter.js";
-export type { BraintreePaymentAdapterConfig } from "./adapter.js";
+} from "./adapter.ts";
+export type { BraintreePaymentAdapterConfig } from "./adapter.ts";
 
 export {
   BRAINTREE_API_ORIGINS,
@@ -22,7 +22,7 @@ export {
   minorToBraintreeAmount,
   resolveBraintreeCurrencyExponent,
   toSafeBraintreeDiagnosticCode,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 export type {
   BraintreeCaptureTransactionRequest,
   BraintreeChargePaymentMethodRequest,
@@ -41,12 +41,12 @@ export type {
   BraintreeRequestOptions,
   BraintreeTransactionResource,
   BraintreeTransactionStatus,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export {
   createBraintreeWebhookVerifier,
   deriveBraintreeFailureHints,
   mapBraintreeRefusal,
   parseStrictBraintreeMoney,
-} from "./webhook.js";
-export type { BraintreeWebhookVerifierConfig } from "./webhook.js";
+} from "./webhook.ts";
+export type { BraintreeWebhookVerifierConfig } from "./webhook.ts";

@@ -25,7 +25,7 @@ import {
   type ShipHeroClient,
   type ShipHeroCreateOrderInput,
   type ShipHeroOrderRecord,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 import {
   SHIPHERO_MAPPER_VERSION,
   SHIPHERO_PROVIDER_REF,
@@ -33,7 +33,7 @@ import {
   createShipHeroWebhookVerifier,
   deterministicEvidenceReference,
   mapShipHeroStatus,
-} from "./webhook.js";
+} from "./webhook.ts";
 
 const SAFE_REF_REGEX = /^[A-Za-z0-9][A-Za-z0-9._:=/-]{0,127}$/u;
 const ISO_DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/u;

@@ -8,7 +8,7 @@ export {
   mapConversionEventToGoogleGa4Event,
   projectGoogleConversionsStaticCapabilities,
   type CreateGoogleConversionsAdapterOptions,
-} from "./adapter.js";
+} from "./adapter.ts";
 export {
   GOOGLE_CONVERSIONS_ORIGIN,
   GOOGLE_MEASUREMENT_ID_PATTERN,
@@ -26,4 +26,4 @@ export {
   type GoogleGa4RequestBody,
   type GoogleGa4UserAddress,
   type GoogleGa4UserData,
-} from "./client-contract.js";
+} from "./client-contract.ts";

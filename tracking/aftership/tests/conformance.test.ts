@@ -30,7 +30,7 @@ import {
   verifyAfterShipWebhook,
   type AfterShipFetchLike,
   type AfterShipTrackingPayload,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_API_KEY,
   FIXTURE_CARRIER_CODE,
@@ -40,7 +40,7 @@ import {
   FIXTURE_PROVIDER_TRACKING_ID,
   FIXTURE_TRACKING_NUMBER,
   FIXTURE_WEBHOOK_SECRET,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const RECIPE_ROOT = resolve(THIS_DIR, "..");
@@ -398,8 +398,8 @@ describe("tracking/aftership — Stages 1 & 2 conformance", () => {
     expect(manifest.domain).toBe("tracking");
     expect(manifest.providerKind).toBe("aftership");
     expect(manifest.status).toBe("exemplar");
-    expect(manifest.openlupPlatformRange).toBe("^1.8.0");
-    expect(manifest.testedAgainstPlatformVersion).toBe("1.8.0");
+    expect(manifest.openlupPlatformRange).toBe("^1.17.0");
+    expect(manifest.testedAgainstPlatformVersion).toBe("1.17.0");
     expect(manifest.sdkPolicy).toBe("zero-dep-fetch");
     expect(manifest.egressOrigins).toEqual([AFTERSHIP_API_ORIGIN]);
     expect(manifest.webhookAuth).toBe("hmac-sha256-raw");

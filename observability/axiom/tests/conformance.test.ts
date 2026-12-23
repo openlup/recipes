@@ -28,7 +28,7 @@ import {
   type AxiomEventRecord,
   type AxiomIngestResponse,
   type FetchLike,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_API_TOKEN,
   FIXTURE_CANARY_TOKEN,
@@ -37,7 +37,7 @@ import {
   FIXTURE_PII_EMAIL,
   FIXTURE_SAMPLE_EVENTS,
   FIXTURE_SERVICE,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const RECIPE_ROOT = resolve(THIS_DIR, "..");
@@ -291,8 +291,8 @@ describe("recipes/observability/axiom — Stages 1 & 2 conformance", () => {
     expect(manifest.domain).toBe("observability");
     expect(manifest.providerKind).toBe("axiom");
     expect(manifest.status).toBe("exemplar");
-    expect(manifest.openlupPlatformRange).toBe("^1.4.0");
-    expect(manifest.testedAgainstPlatformVersion).toBe("1.6.0");
+    expect(manifest.openlupPlatformRange).toBe("^1.17.0");
+    expect(manifest.testedAgainstPlatformVersion).toBe("1.17.0");
     expect(manifest.egressOrigins).toEqual([AXIOM_ORIGIN]);
     expect(manifest.sdkPolicy).toBe("zero-dep-fetch");
     expect(manifest.webhookAuth).toBe("none");

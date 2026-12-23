@@ -16,7 +16,7 @@ import {
   decimalAmountToMinor,
   minorToMajorString,
   projectUpsStaticCapabilities,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   UPS_BASE_REQUEST,
   UPS_HAPPY_PAYLOAD,
@@ -24,7 +24,7 @@ import {
   buildUpsOAuthTokenPayload,
   createUpsFullSubject,
   createUpsScenarioHarness,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const RECIPE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 

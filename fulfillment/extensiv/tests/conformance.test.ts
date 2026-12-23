@@ -27,7 +27,7 @@ import {
   projectExtensivStaticCapabilities,
   type ExtensivFetchLike,
   type ExtensivOrderRecord,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_CUSTOMER_ID,
   FIXTURE_EARLIER_ISO,
@@ -39,7 +39,7 @@ import {
   approveFixtureTrackingUrl,
   buildDispatchRequest,
   buildExtensivOrderPayload,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const RECIPE_ROOT = resolve(THIS_DIR, "..");

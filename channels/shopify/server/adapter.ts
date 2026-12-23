@@ -22,7 +22,7 @@ import {
   parseShopifyDecimalToMinor,
   type ShopifyAdminClient,
   type ShopifyOrderResource,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export interface ShopifyChannelAdapterConfig {
   /** Narrow structural Admin client (use createShopifyHttpClient for zero-SDK REST). */

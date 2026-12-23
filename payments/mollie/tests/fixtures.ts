@@ -18,7 +18,7 @@ import {
   MollieTransportError,
   type MollieClient,
   type MolliePaymentResource,
-} from "../server/index.js";
+} from "../server/index.ts";
 
 /** Synthetic high-visibility canaries used to prove zero secret/PII leakage (provider recipe contract). */
 export const MOLLIE_TEST_CANARIES = Object.freeze({

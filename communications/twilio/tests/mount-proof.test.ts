@@ -10,7 +10,7 @@ import {
   createTwilioSmsTransport,
   createTwilioWebhookHandler,
   type TwilioWebhookEvent,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_ACCOUNT_SID,
   FIXTURE_MESSAGING_SERVICE_SID,
@@ -20,7 +20,7 @@ import {
   FIXTURE_WEBHOOK_URL,
   SAMPLE_MARKETING_SMS_UNVERIFIED,
   SAMPLE_TRANSACTIONAL_SMS,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 function createMountedOwnedSmsSeam(transport: SmsTransport | null) {
   return {

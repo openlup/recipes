@@ -22,7 +22,7 @@ export {
   type FedExRateQuotesResponse,
   type FedExRateReplyDetail,
   type FedExTransportErrorKind,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export {
   FEDEX_CARRIER_CODE,
@@ -33,4 +33,4 @@ export {
   isValidFedExPostalCode,
   projectFedExStaticCapabilities,
   type FedExCarrierRateAdapterOptions,
-} from "./adapter.js";
+} from "./adapter.ts";

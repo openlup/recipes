@@ -19,8 +19,8 @@
     "us-state-subdivision"
   ],
   "status": "verified",
-  "openlupPlatformRange": "^1.7.0",
-  "testedAgainstPlatformVersion": "1.7.0",
+  "openlupPlatformRange": "^1.17.0",
+  "testedAgainstPlatformVersion": "1.17.0",
   "contractImports": [
     "@openlup/platform/adapter-kit",
     "@openlup/platform/fulfillment",

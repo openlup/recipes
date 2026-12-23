@@ -9,8 +9,8 @@ import {
   auditUpstreamDrift,
   formatUpstreamDriftMarkdown,
   type UpstreamDriftReport,
-} from "../check-upstream-drift.js";
-import { syncRecipeIndex } from "../generate-index.js";
+} from "../check-upstream-drift.ts";
+import { syncRecipeIndex } from "../generate-index.ts";
 
 const RECIPES_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const SCRIPT_PATH = path.resolve(RECIPES_ROOT, "scripts", "check-upstream-drift.ts");
@@ -93,12 +93,13 @@ describe("recipes/scripts/check-upstream-drift", () => {
 
     const adyenPath = path.join(tmpCatalog, "payments", "adyen", "recipe.json");
     const adyen = JSON.parse(readFileSync(adyenPath, "utf8")) as Record<string, unknown>;
-    adyen.testedAgainstPlatformVersion = "1.9.0";
+    // Newer than every recipe of the catalogue, so a raise of the catalogue does not change this test.
+    adyen.testedAgainstPlatformVersion = "1.90.0";
     adyen.liveQualification = {
       status: "dated-sandbox-receipt",
       checklist: "LIVE_QUALIFICATION.md",
       qualifiedAt: "2025-01-01T00:00:00.000Z",
-      qualifiedPlatformVersion: "1.9.0",
+      qualifiedPlatformVersion: "1.90.0",
     };
     writeFileSync(adyenPath, `${JSON.stringify(adyen, null, 2)}\n`, "utf8");
 
@@ -118,7 +119,7 @@ describe("recipes/scripts/check-upstream-drift", () => {
       now: "2026-04-15T00:00:00.000Z",
     });
 
-    expect(report.highestPlatformVersion).toBe("1.9.0");
+    expect(report.highestPlatformVersion).toBe("1.90.0");
     expect(report.countsByLiveQualification["dated-sandbox-receipt"]).toBe(2);
     expect(report.countsByLiveQualification["offline-protocol-only"]).toBe(1);
 

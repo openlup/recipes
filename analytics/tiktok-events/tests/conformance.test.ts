@@ -29,7 +29,7 @@ import {
   projectTikTokEventsStaticCapabilities,
   type FetchLike,
   type TikTokEventsRequestBody,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_ACCESS_TOKEN,
   FIXTURE_PIXEL_CODE,
@@ -37,7 +37,7 @@ import {
   FIXTURE_RAW_PHONE,
   FIXTURE_SAMPLE_EVENT,
   FIXTURE_TEST_EVENT_CODE,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const RECIPE_ROOT = resolve(THIS_DIR, "..");
@@ -264,8 +264,8 @@ describe("analytics/tiktok-events — Stages 1 & 2 conformance", () => {
     expect(validateRecipeManifest(manifest)).toEqual({ ok: true, errors: [] });
     expect(validateRecipeManifest({ ...manifest, unknownTopLevelKey: true }).ok).toBe(false);
     expect(manifest["status"]).toBe("verified");
-    expect(manifest["openlupPlatformRange"]).toBe("^1.8.0");
-    expect(manifest["testedAgainstPlatformVersion"]).toBe("1.8.0");
+    expect(manifest["openlupPlatformRange"]).toBe("^1.17.0");
+    expect(manifest["testedAgainstPlatformVersion"]).toBe("1.17.0");
     expect(manifest["staticCapabilities"]).toEqual(
       projectTikTokEventsStaticCapabilities(TIKTOK_EVENTS_STATIC_CAPABILITIES),
     );

@@ -19,7 +19,7 @@ import {
   createShipHeroGraphQlClient,
   shipheroFulfillmentCapabilities,
   type ShipHeroFetchLike,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_EARLIER_ISO,
   FIXTURE_NOW_ISO,
@@ -30,7 +30,7 @@ import {
   buildDispatchRequest,
   buildShipHeroOrderNode,
   buildSignedShipHeroWebhookInput,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 function createInMemoryFulfillmentStore(candidate: FulfillmentDispatchRequest): {
   readonly store: FulfillmentStorePort;

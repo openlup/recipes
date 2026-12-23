@@ -10,7 +10,7 @@ import type {
   NumeralJurisdictionTax,
   NumeralMarketPack,
   NumeralUsAddress,
-} from "../server/index.js";
+} from "../server/index.ts";
 
 export const NUMERAL_NOW_ISO = "2030-06-15T12:00:00.000Z";
 export const NUMERAL_LATER_ISO = "2030-06-15T13:00:00.000Z";

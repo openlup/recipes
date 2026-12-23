@@ -15,7 +15,7 @@ import {
   MollieTransportError,
   type MollieClient,
   type MolliePaymentStatus,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export interface MollieWebhookVerifierConfig {
   mode: "live" | "test";

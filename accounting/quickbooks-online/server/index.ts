@@ -6,7 +6,7 @@ export {
   projectQuickBooksOnlineStaticCapabilities,
   quickBooksOnlineDefaultCapabilities,
   type CreateQuickBooksOnlineAdapterOptions,
-} from "./adapter.js";
+} from "./adapter.ts";
 export {
   QBO_EGRESS_ORIGINS,
   QBO_MINOR_VERSION,
@@ -26,4 +26,4 @@ export {
   type QuickBooksOnlineClientErrorKind,
   type QuickBooksOnlineEnvironment,
   type QuickBooksOnlineHttpClientOptions,
-} from "./client-contract.js";
+} from "./client-contract.ts";

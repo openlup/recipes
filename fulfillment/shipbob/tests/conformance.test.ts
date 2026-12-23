@@ -32,7 +32,7 @@ import {
   shipbobFulfillmentCapabilities,
   type FetchLike,
   type ShipBobOrderRecord,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_CHANNEL_ID,
   FIXTURE_EARLIER_ISO,
@@ -47,7 +47,7 @@ import {
   buildShipBobOrderPayload,
   buildSignedShipBobWebhookInput,
   toEpochSecondsString,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const RECIPE_ROOT = resolve(THIS_DIR, "..");

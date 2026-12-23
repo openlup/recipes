@@ -17,7 +17,7 @@ import {
   createExtensivHttpClient,
   extensivFulfillmentCapabilities,
   type ExtensivFetchLike,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_CUSTOMER_ID,
   FIXTURE_EARLIER_ISO,
@@ -29,7 +29,7 @@ import {
   approveFixtureTrackingUrl,
   buildDispatchRequest,
   buildExtensivOrderPayload,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 function createInMemoryFulfillmentStore(candidate: FulfillmentDispatchRequest): {
   readonly store: FulfillmentStorePort;

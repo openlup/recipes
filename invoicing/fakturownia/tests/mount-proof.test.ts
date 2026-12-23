@@ -4,13 +4,13 @@ import {
   runInvoiceIssueJob,
 } from "@openlup/platform/invoicing";
 import type { InvoiceProviderPort } from "@openlup/platform/invoicing/contracts";
-import { fakturowniaInvoiceCapabilities } from "../server/index.js";
+import { fakturowniaInvoiceCapabilities } from "../server/index.ts";
 import {
   FAKTUROWNIA_TEST_CANARIES,
   ISSUE_IDENTITY_HAPPY,
   SAMPLE_INVOICE_FACTS,
   createFakturowniaHarness,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 function createMountedInvoiceIssueRunner(provider: InvoiceProviderPort | null) {
   const issuedReceipts: Array<{

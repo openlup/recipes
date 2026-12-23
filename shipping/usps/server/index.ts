@@ -9,7 +9,7 @@ export {
   type UspsEnvironment,
   type UspsOAuth2TokenManager,
   type UspsOAuth2TokenManagerOptions,
-} from "./oauth.js";
+} from "./oauth.ts";
 
 export {
   USPS_API_ORIGINS,
@@ -27,7 +27,7 @@ export {
   type UspsRateClient,
   type UspsRateDetail,
   type UspsRateOption,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export {
   USPS_CARRIER_CODE,
@@ -38,4 +38,4 @@ export {
   projectUspsStaticCapabilities,
   uspsCarrierRateCapabilities,
   type UspsCarrierRateAdapterOptions,
-} from "./adapter.js";
+} from "./adapter.ts";

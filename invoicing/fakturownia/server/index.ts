@@ -4,7 +4,7 @@ export {
   fakturowniaInvoiceCapabilities,
   projectFakturowniaStaticCapabilities,
   type FakturowniaInvoiceProviderOptions,
-} from "./adapter.js";
+} from "./adapter.ts";
 export {
   FAKTUROWNIA_DEFAULT_PER_PAGE,
   FakturowniaTransportError,
@@ -18,4 +18,4 @@ export {
   type FakturowniaInvoicePositionPayload,
   type FakturowniaInvoiceRecord,
   type FakturowniaTransportErrorKind,
-} from "./client-contract.js";
+} from "./client-contract.ts";

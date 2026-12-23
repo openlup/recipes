@@ -27,7 +27,7 @@ import {
   type AvalaraCreateTransactionPayload,
   type AvalaraTransactionResponse,
   type FetchLike,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_COMPANY_CODE,
   FIXTURE_EXPIRED_ISO,
@@ -41,7 +41,7 @@ import {
   buildCoverage,
   buildFixtureCredentials,
   buildFixtureMarketPack,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const RECIPE_ROOT = resolve(THIS_DIR, "..");

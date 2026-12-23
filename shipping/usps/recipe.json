@@ -17,8 +17,8 @@
     "courier"
   ],
   "status": "verified",
-  "openlupPlatformRange": "^1.4.0",
-  "testedAgainstPlatformVersion": "1.6.0",
+  "openlupPlatformRange": "^1.17.0",
+  "testedAgainstPlatformVersion": "1.17.0",
   "contractImports": [
     "@openlup/platform/shipping",
     "@openlup/platform/shipping/contracts"

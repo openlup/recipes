@@ -11,7 +11,7 @@ import type {
   AvalaraMarketPack,
   AvalaraTaxDetail,
   AvalaraTransactionResponse,
-} from "../server/index.js";
+} from "../server/index.ts";
 
 export const FIXTURE_NOW_ISO = "2030-06-15T12:00:00.000Z";
 export const FIXTURE_LATER_ISO = "2030-06-15T13:00:00.000Z";

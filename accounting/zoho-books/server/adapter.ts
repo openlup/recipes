@@ -27,7 +27,7 @@ import {
   type ZohoBooksJournalPayload,
   type ZohoBooksResourceKind,
   type ZohoBooksResourcePayload,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const ZOHO_BOOKS_PROVIDER_KIND = "zoho_books" as const;
 

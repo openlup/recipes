@@ -22,7 +22,7 @@ import {
   type OtlpMetric,
   type OtlpResource,
   type OtlpSpan,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const OTEL_OTLP_PROVIDER_KIND = "otel_otlp" as const;
 export const DEFAULT_OTEL_OTLP_MAX_BATCH_SIZE = 100;

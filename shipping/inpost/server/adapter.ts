@@ -22,7 +22,7 @@ import {
   type InpostCalculateRequest,
   type InpostParcelPayload,
   type InpostRateClient,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const INPOST_PROVIDER_KIND = "inpost" as const;
 export const INPOST_CARRIER_CODE = "inpost" as const;

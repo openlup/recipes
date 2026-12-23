@@ -7,7 +7,7 @@ export {
   isValidDpdPostalCode,
   projectDpdStaticCapabilities,
   type DpdCarrierRateAdapterOptions,
-} from "./adapter.js";
+} from "./adapter.ts";
 export {
   DPD_API_ORIGIN,
   DPD_RATES_PATHS,
@@ -30,4 +30,4 @@ export {
   type DpdRatesResponse,
   type DpdTransitDays,
   type DpdTransportErrorKind,
-} from "./client-contract.js";
+} from "./client-contract.ts";

@@ -10,7 +10,7 @@ export {
   type NormalizedEuVatId,
   type ViesVatCompanyIdentityAdapterOptions,
   type ViesVatStaticCapabilities,
-} from "./adapter.js";
+} from "./adapter.ts";
 export {
   VIES_API_ORIGIN,
   VIES_CHECK_VAT_PATH,
@@ -23,4 +23,4 @@ export {
   type ViesHttpClientOptions,
   type ViesTransportErrorKind,
   type ViesVatClient,
-} from "./client-contract.js";
+} from "./client-contract.ts";

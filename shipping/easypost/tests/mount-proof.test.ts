@@ -24,12 +24,12 @@ import {
   createEasyPostCarrierRateAdapter,
   createEasyPostHttpClient,
   EASYPOST_SHIPMENTS_URL,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   createHappyMultiCarrierShipmentResponse,
   EASYPOST_TEST_AT_TIME,
   EASYPOST_TEST_CANARIES,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 interface MountQuoteRequest extends CreateQuoteRequest {
   destination: CarrierRateAddress;

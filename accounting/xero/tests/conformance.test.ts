@@ -34,12 +34,12 @@ import {
   minorUnitsToMajorDecimalString,
   projectXeroStaticCapabilities,
   xeroDefaultCapabilities,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   buildXeroExportRecord,
   FIXTURE_SENSITIVE_CANARIES,
   FIXTURE_TENANT_ID,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const RECIPE_ROOT = resolve(THIS_DIR, "..");

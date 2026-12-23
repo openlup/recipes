@@ -23,7 +23,7 @@ import {
   createPostscriptHttpClient,
   PostscriptTransportError,
   type PostscriptClient,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const POSTSCRIPT_PROVIDER_KIND = "postscript" as const;
 

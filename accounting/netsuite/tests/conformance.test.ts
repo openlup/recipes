@@ -39,7 +39,7 @@ import {
   netSuiteDefaultCapabilities,
   projectNetSuiteStaticCapabilities,
   resolvePinnedNetSuiteOrigin,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   buildNetSuiteExportRecord,
   FIXTURE_ACCOUNT_ID,
@@ -47,7 +47,7 @@ import {
   FIXTURE_PUBLIC_KEY_PEM,
   FIXTURE_SENSITIVE_CANARIES,
   FIXTURE_SUBSIDIARY_ID,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const RECIPE_ROOT = resolve(THIS_DIR, "..");

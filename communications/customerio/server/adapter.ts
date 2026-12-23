@@ -23,7 +23,7 @@ import {
   type CustomerIoClient,
   type CustomerIoRegion,
   type CustomerIoTrackEntityPayload,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const CUSTOMERIO_PROVIDER_KIND = "customerio" as const;
 const CONTROL_CHAR_PATTERN = /[\r\n\p{Cc}\p{Cf}]/u;

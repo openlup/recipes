@@ -7,7 +7,7 @@ import {
 import {
   createSquareHttpClient,
   createSquarePaymentAdapter,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   buildSignedSquareWebhook,
   SQUARE_TEST_CANARIES,
@@ -15,7 +15,7 @@ import {
   SQUARE_TEST_OCCURRED_AT,
   SQUARE_TEST_REDIRECT_URL,
   SQUARE_TEST_WEBHOOK_URL,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 /**
  * Stage 3 Real-Flow Mount Proof for payments/square.

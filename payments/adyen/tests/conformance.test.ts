@@ -19,15 +19,15 @@ import {
   escapeAdyenHmacField,
   projectAdyenStaticCapabilities,
   resolveAdyenCheckoutBaseUrl,
-} from "../server/index.js";
-import { mountAdyenDropin, parseAdyenSessionHandoff } from "../browser/index.js";
+} from "../server/index.ts";
+import { mountAdyenDropin, parseAdyenSessionHandoff } from "../browser/index.ts";
 import {
   ADYEN_TEST_CANARIES,
   ADYEN_TEST_MERCHANT_ACCOUNT,
   ADYEN_TEST_RETURN_URL,
   buildSignedAdyenWebhook,
   createAdyenSafetyFixture,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const RECIPE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 

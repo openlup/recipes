@@ -11,7 +11,7 @@ export {
   projectInpostStaticCapabilities,
   resolveInpostDeliveryKind,
   type InpostCarrierRateAdapterOptions,
-} from "./adapter.js";
+} from "./adapter.ts";
 export {
   INPOST_API_ORIGINS,
   InpostTransportError,
@@ -32,4 +32,4 @@ export {
   type InpostRateClient,
   type InpostShipmentCalculationSpec,
   type InpostTransportErrorKind,
-} from "./client-contract.js";
+} from "./client-contract.ts";

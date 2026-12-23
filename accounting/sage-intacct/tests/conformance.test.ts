@@ -38,13 +38,13 @@ import {
   minorUnitsToMajorDecimalString,
   projectSageIntacctStaticCapabilities,
   sageIntacctDefaultCapabilities,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   buildSageIntacctExportRecord,
   FIXTURE_ENTITY_ID,
   FIXTURE_JOURNAL_SYMBOL,
   FIXTURE_SENSITIVE_CANARIES,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const RECIPE_ROOT = resolve(THIS_DIR, "..");

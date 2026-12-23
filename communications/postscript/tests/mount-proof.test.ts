@@ -10,7 +10,7 @@ import {
   POSTSCRIPT_SUBSCRIBERS_ENDPOINT,
   createPostscriptConsentPushPort,
   createPostscriptSmsTransport,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_AUDIENCE,
   FIXTURE_BINDING,
@@ -19,7 +19,7 @@ import {
   FIXTURE_SENSITIVE_CANARIES,
   SAMPLE_CONSENT_GRANT_SMS,
   SAMPLE_SMS_MARKETING_VERIFIED,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 function createMountedPostscriptSeams(ports: {
   readonly sms: SmsTransport | null;

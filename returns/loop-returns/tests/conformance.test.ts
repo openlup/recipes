@@ -30,7 +30,7 @@ import {
   projectLoopReturnsStaticCapabilities,
   verifyLoopReturnsWebhook,
   type LoopReturnsFetchLike,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_API_KEY,
   FIXTURE_CANCELLED_RETURN_PAYLOAD,
@@ -41,7 +41,7 @@ import {
   FIXTURE_RMA_NUMBER,
   FIXTURE_RMA_REFERENCE,
   FIXTURE_WEBHOOK_SECRET,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const RECIPE_ROOT = resolve(THIS_DIR, "..");
@@ -420,8 +420,8 @@ describe("returns/loop-returns — Stages 1 & 2 conformance", () => {
     expect(manifest.domain).toBe("returns");
     expect(manifest.providerKind).toBe("loop_returns");
     expect(manifest.status).toBe("exemplar");
-    expect(manifest.openlupPlatformRange).toBe(">=1.9.0 <2.0.0");
-    expect(manifest.testedAgainstPlatformVersion).toBe("1.9.0");
+    expect(manifest.openlupPlatformRange).toBe("^1.17.0");
+    expect(manifest.testedAgainstPlatformVersion).toBe("1.17.0");
     expect(manifest.sdkPolicy).toBe("zero-dep-fetch");
     expect(manifest.egressOrigins).toEqual([LOOP_RETURNS_API_ORIGIN]);
     expect(manifest.webhookAuth).toBe("hmac-sha256-raw");

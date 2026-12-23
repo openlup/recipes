@@ -18,7 +18,7 @@ import {
   type SquareClient,
   type SquarePaymentLinkResource,
   type SquarePaymentResource,
-} from "../server/index.js";
+} from "../server/index.ts";
 
 /** Synthetic high-visibility canaries used to prove zero secret/PII leakage. */
 export const SQUARE_TEST_CANARIES = Object.freeze({

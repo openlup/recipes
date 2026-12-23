@@ -25,7 +25,7 @@ import {
   postscriptStaticCapabilities,
   projectPostscriptStaticCapabilities,
   type PostscriptWebhookEvent,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_AUDIENCE,
   FIXTURE_BINDING,
@@ -39,7 +39,7 @@ import {
   SAMPLE_SMS_MARKETING_UNVERIFIED,
   SAMPLE_SMS_MARKETING_VERIFIED,
   SAMPLE_SMS_TRANSACTIONAL,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const RECIPE_ROOT = resolve(THIS_DIR, "..");

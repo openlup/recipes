@@ -7,7 +7,7 @@ export {
   mapConversionEventToPostHogRecord,
   projectPostHogStaticCapabilities,
   type CreatePostHogConversionAdapterOptions,
-} from "./adapter.js";
+} from "./adapter.ts";
 export {
   POSTHOG_ALLOWED_DEFAULT_ORIGINS,
   POSTHOG_EU_ORIGIN,
@@ -23,4 +23,4 @@ export {
   type PostHogEventProperties,
   type PostHogEventRecord,
   type PostHogHttpClientOptions,
-} from "./client-contract.js";
+} from "./client-contract.ts";

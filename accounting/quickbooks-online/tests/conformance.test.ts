@@ -35,12 +35,12 @@ import {
   minorUnitsToMajorDecimalString,
   projectQuickBooksOnlineStaticCapabilities,
   quickBooksOnlineDefaultCapabilities,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   buildQuickBooksExportRecord,
   FIXTURE_REALM_ID,
   FIXTURE_SENSITIVE_CANARIES,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const RECIPE_ROOT = resolve(THIS_DIR, "..");

@@ -24,7 +24,7 @@ import {
   createShipBobHttpClient,
   shipbobFulfillmentCapabilities,
   type FetchLike,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_CHANNEL_ID,
   FIXTURE_EARLIER_ISO,
@@ -37,7 +37,7 @@ import {
   buildShipBobInventoryPayload,
   buildShipBobOrderPayload,
   buildSignedShipBobWebhookInput,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 function createInMemoryFulfillmentStore(candidate: FulfillmentDispatchRequest): {
   readonly store: FulfillmentStorePort;

@@ -22,7 +22,7 @@ import {
   type DpdRateClient,
   type DpdRateQuote,
   type DpdRatesRequest,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const DPD_PROVIDER_KIND = "dpd" as const;
 export const DPD_CARRIER_CODE = "dpd" as const;

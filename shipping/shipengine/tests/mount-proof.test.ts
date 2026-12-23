@@ -17,8 +17,8 @@ import {
   createShipEngineHttpClient,
   createShipEngineRateAdapter,
   SHIPENGINE_API_ORIGIN,
-} from "../server/index.js";
-import { SHIPENGINE_HAPPY_PAYLOAD, SHIPENGINE_TEST_CANARIES } from "./fixtures.js";
+} from "../server/index.ts";
+import { SHIPENGINE_HAPPY_PAYLOAD, SHIPENGINE_TEST_CANARIES } from "./fixtures.ts";
 
 const AT = "2030-06-15T12:00:00.000Z";
 

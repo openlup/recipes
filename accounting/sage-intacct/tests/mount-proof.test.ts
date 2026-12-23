@@ -12,12 +12,12 @@ import {
   SAGE_INTACCT_QUERY_PATH,
   createSageIntacctAdapter,
   createSageIntacctHttpClient,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   buildSageIntacctExportRecord,
   FIXTURE_ENTITY_ID,
   FIXTURE_SENSITIVE_CANARIES,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 interface OutboxRecord {
   readonly exportKey: string;

@@ -7,12 +7,12 @@ import {
 import {
   createBraintreeHttpClient,
   createBraintreePaymentAdapter,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   BRAINTREE_TEST_CANARIES,
   BRAINTREE_TEST_OCCURRED_AT,
   buildBraintreeWebhookInput,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 /**
  * Stage 3 Real-Flow Mount Proof for payments/braintree.

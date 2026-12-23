@@ -17,7 +17,7 @@ import {
   createPostmarkEmailTransport,
   createPostmarkHttpClient,
   createPostmarkWebhookHandler,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_ENVIRONMENT_TAG_NAME,
   FIXTURE_MESSAGE_STREAM,
@@ -28,7 +28,7 @@ import {
   buildPostmarkWebhookPayload,
   encodeBasicAuthHeader,
   makeFixtureEgressPolicy,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 interface InMemorySendRecord {
   readonly sendId: string;

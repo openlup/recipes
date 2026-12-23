@@ -8,7 +8,7 @@ import {
   createGorgiasHelpdeskAdapter,
   verifyGorgiasWebhook,
   type GorgiasFetchLike,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_API_EMAIL,
   FIXTURE_API_KEY,
@@ -22,7 +22,7 @@ import {
   FIXTURE_TICKET_ID,
   FIXTURE_TICKET_PAYLOAD,
   FIXTURE_WEBHOOK_SECRET,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 /**
  * Simulated adopter seam matching `owned/helpdesk-port.ts` (`createOwnedHelpdeskPort`).

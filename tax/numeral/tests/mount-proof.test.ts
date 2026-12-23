@@ -13,7 +13,7 @@ import {
   type NumeralFetchLike,
   type NumeralRefundRequest,
   type NumeralTransactionResponse,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   buildBaseNumeralQuoteInput,
   buildNumeralCalculationResponse,
@@ -23,7 +23,7 @@ import {
   NUMERAL_NOW_ISO,
   NUMERAL_SCOPE,
   NUMERAL_SENSITIVE_CANARIES,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 /**
  * Stage 3 Real-Flow Mount Proof for tax/numeral.

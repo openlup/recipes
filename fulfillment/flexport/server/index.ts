@@ -7,7 +7,7 @@ export {
   projectFlexportStaticCapabilities,
   type CreateFlexportFulfillmentAdapterOptions,
   type MappedFlexportStatus,
-} from "./adapter.js";
+} from "./adapter.ts";
 export {
   FLEXPORT_ORIGINS,
   FlexportTransportError,
@@ -22,4 +22,4 @@ export {
   type FlexportHttpClientOptions,
   type FlexportOrderRecord,
   type FlexportShipmentRecord,
-} from "./client-contract.js";
+} from "./client-contract.ts";

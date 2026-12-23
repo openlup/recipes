@@ -14,7 +14,7 @@ import {
   isValidPolishRegon,
   normalizePolishIdentifier,
   projectCeidgStaticCapabilities,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   CEIDG_NIP_REQUEST,
   CEIDG_REGON_REQUEST,
@@ -27,7 +27,7 @@ import {
   MF_WHITELIST_PARTIAL_RESPONSE,
   VALID_PL_NIP,
   VALID_PL_REGON,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const RECIPE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 

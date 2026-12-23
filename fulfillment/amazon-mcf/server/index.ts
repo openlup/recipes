@@ -3,7 +3,7 @@ export {
   createAmazonMcfFulfillmentAdapter,
   projectAmazonMcfStaticCapabilities,
   type CreateAmazonMcfFulfillmentAdapterOptions,
-} from "./adapter.js";
+} from "./adapter.ts";
 export {
   AMAZON_MCF_ENDPOINTS,
   AmazonMcfTransportError,
@@ -23,7 +23,7 @@ export {
   type AmazonMcfOrderRecord,
   type AmazonMcfRegion,
   type FetchLike,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 export {
   AMAZON_LWA_TOKEN_ORIGIN,
   AMAZON_LWA_TOKEN_URL,
@@ -32,7 +32,7 @@ export {
   type LwaCredentials,
   type LwaTokenClient,
   type LwaTokenClientOptions,
-} from "./lwa.js";
+} from "./lwa.ts";
 export {
   awsUriEncode,
   buildCanonicalQueryString,
@@ -42,7 +42,7 @@ export {
   type AwsSigV4Credentials,
   type SignAwsRequestInput,
   type SignedAwsHeaders,
-} from "./sigv4.js";
+} from "./sigv4.ts";
 export {
   AMAZON_MCF_MAPPER_VERSION,
   AMAZON_MCF_PROVIDER_REF,
@@ -54,4 +54,4 @@ export {
   sanitizeTrackingUrl,
   type AmazonMcfWebhookVerifierOptions,
   type MappedAmazonMcfStatus,
-} from "./webhook.js";
+} from "./webhook.ts";

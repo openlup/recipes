@@ -33,12 +33,12 @@ import {
   projectZohoBooksStaticCapabilities,
   resolveZohoTokenUrl,
   zohoBooksDefaultCapabilities,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   buildZohoBooksExportRecord,
   FIXTURE_ORG_ID,
   FIXTURE_SENSITIVE_CANARIES,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const RECIPE_ROOT = resolve(THIS_DIR, "..");

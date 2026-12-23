@@ -14,7 +14,7 @@ import {
   createInpostCarrierRateAdapter,
   createInpostHttpClient,
   type InpostCalculateResponse,
-} from "../server/index.js";
+} from "../server/index.ts";
 
 /** Synthetic high-visibility canaries used to prove zero secret/PII leakage. */
 export const INPOST_TEST_CANARIES = Object.freeze({

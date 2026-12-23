@@ -10,7 +10,7 @@ import {
   createShopifyChannelAdapter,
   createShopifyHttpClient,
   type ShopifyOrderResource,
-} from "../server/index.js";
+} from "../server/index.ts";
 
 /** Synthetic high-visibility canaries used to prove zero secret/PII leakage (provider recipe contract). */
 export const SHOPIFY_TEST_CANARIES = Object.freeze({

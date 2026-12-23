@@ -2,7 +2,7 @@ import type {
   ExternalFraudEvaluationRequest,
   ExternalFraudOutcomeReport,
 } from "@openlup/platform/risk/contracts";
-import type { SignifydDecisionResponse } from "../server/index.js";
+import type { SignifydDecisionResponse } from "../server/index.ts";
 
 export const FIXTURE_API_KEY = "sig_test_secret+key/canary=001";
 export const FIXTURE_WEBHOOK_SECRET = "sig_whsec_canary+secret/002";

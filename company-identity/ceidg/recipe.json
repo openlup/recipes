@@ -17,8 +17,8 @@
     "poland-registry"
   ],
   "status": "verified",
-  "openlupPlatformRange": "^1.8.0",
-  "testedAgainstPlatformVersion": "1.8.0",
+  "openlupPlatformRange": "^1.17.0",
+  "testedAgainstPlatformVersion": "1.17.0",
   "contractImports": [
     "@openlup/core/company-identity",
     "@openlup/platform/company-identity/contracts",

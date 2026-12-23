@@ -17,14 +17,14 @@ import {
   projectShipEngineStaticCapabilities,
   SHIPENGINE_API_ORIGIN,
   ShipEngineTransportError,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   createShipEngineFullSubject,
   createShipEngineScenarioHarness,
   SHIPENGINE_BASE_REQUEST,
   SHIPENGINE_HAPPY_PAYLOAD,
   SHIPENGINE_TEST_CANARIES,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const RECIPE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 

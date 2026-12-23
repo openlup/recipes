@@ -7,7 +7,7 @@ export {
   mapConversionEventToMetaCapiPayload,
   projectMetaCapiStaticCapabilities,
   type CreateMetaCapiConversionAdapterOptions,
-} from "./adapter.js";
+} from "./adapter.ts";
 export {
   META_CAPI_API_VERSION,
   META_CAPI_ORIGIN,
@@ -27,4 +27,4 @@ export {
   type MetaCapiRequestBody,
   type MetaCapiResponseBody,
   type MetaCapiUserData,
-} from "./client-contract.js";
+} from "./client-contract.ts";

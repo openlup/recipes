@@ -17,13 +17,13 @@ import {
   createPostHogHttpClient,
   type FetchLike,
   type PostHogBatchRequestBody,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_API_KEY,
   FIXTURE_NOW_ISO,
   FIXTURE_RAW_EMAIL,
   FIXTURE_RAW_PHONE,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 function createTestQuoteEngine() {
   const catalogItem: CommerceQuoteCatalogItem = {

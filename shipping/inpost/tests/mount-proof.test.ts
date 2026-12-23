@@ -17,12 +17,12 @@ import {
   buildInpostCalculateUrl,
   createInpostCarrierRateAdapter,
   createInpostHttpClient,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXED_CLOCK_MS,
   INPOST_HAPPY_PAYLOAD,
   INPOST_TEST_CANARIES,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const AT = "2030-06-15T12:00:00.000Z";
 

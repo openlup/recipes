@@ -24,7 +24,7 @@ import {
   QuickBooksOnlineClientError,
   type QuickBooksCreateJournalEntryPayload,
   type QuickBooksOnlineClient,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const QBO_PROVIDER_KIND = "quickbooks_online" as const;
 

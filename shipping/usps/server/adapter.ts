@@ -20,9 +20,9 @@ import type {
   UspsRateClient,
   UspsRateDetail,
   UspsRateOption,
-} from "./client-contract.js";
-import { UspsTransportError } from "./client-contract.js";
-import { UspsOAuth2Error } from "./oauth.js";
+} from "./client-contract.ts";
+import { UspsTransportError } from "./client-contract.ts";
+import { UspsOAuth2Error } from "./oauth.ts";
 
 export const USPS_PROVIDER_KIND = "usps" as const;
 export const USPS_CARRIER_CODE = "usps" as const;

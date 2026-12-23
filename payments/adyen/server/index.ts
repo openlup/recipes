@@ -8,8 +8,8 @@ export {
   adyenPaymentCapabilities,
   createAdyenPaymentAdapter,
   projectAdyenStaticCapabilities,
-} from "./adapter.js";
-export type { AdyenPaymentAdapterConfig } from "./adapter.js";
+} from "./adapter.ts";
+export type { AdyenPaymentAdapterConfig } from "./adapter.ts";
 
 export {
   ADYEN_TEST_CHECKOUT_ORIGIN,
@@ -18,7 +18,7 @@ export {
   createAdyenHttpClient,
   resolveAdyenCheckoutBaseUrl,
   toSafeDiagnosticCode,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 export type {
   AdyenAmount,
   AdyenCancelPaymentRequest,
@@ -35,15 +35,15 @@ export type {
   AdyenRefundPaymentRequest,
   AdyenRefundPaymentResponse,
   AdyenRequestOptions,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export {
   computeAdyenNotificationHmac,
   createAdyenWebhookVerifier,
   escapeAdyenHmacField,
-} from "./webhook.js";
+} from "./webhook.ts";
 export type {
   AdyenCanonicalHmacFields,
   AdyenCaptureMode,
   AdyenWebhookVerifierConfig,
-} from "./webhook.js";
+} from "./webhook.ts";

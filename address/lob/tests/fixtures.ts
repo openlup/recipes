@@ -1,5 +1,5 @@
 import type { AddressValidationInput } from "@openlup/platform/shipping";
-import type { LobUsVerificationResponsePayload } from "../server/index.js";
+import type { LobUsVerificationResponsePayload } from "../server/index.ts";
 
 export const FIXTURE_LOB_API_KEY = "test_lob_canary_key_7a8b9c0d/+=999";
 export const FIXTURE_PII_RECIPIENT = "Alex Canary Buyer";

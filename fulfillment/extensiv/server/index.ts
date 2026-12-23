@@ -7,7 +7,7 @@ export {
   projectExtensivStaticCapabilities,
   type CreateExtensivFulfillmentAdapterOptions,
   type MappedExtensivStatus,
-} from "./adapter.js";
+} from "./adapter.ts";
 export {
   EXTENSIV_ORIGIN,
   EXTENSIV_TOKEN_URL,
@@ -20,4 +20,4 @@ export {
   type ExtensivFetchLike,
   type ExtensivHttpClientOptions,
   type ExtensivOrderRecord,
-} from "./client-contract.js";
+} from "./client-contract.ts";

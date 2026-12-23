@@ -8,7 +8,7 @@ import {
   createLoopReturnsAdapter,
   normalizeLoopReturnsWebhookEvent,
   type LoopReturnsFetchLike,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_API_KEY,
   FIXTURE_CANCELLED_RETURN_PAYLOAD,
@@ -18,7 +18,7 @@ import {
   FIXTURE_PII_EMAIL,
   FIXTURE_RMA_REFERENCE,
   FIXTURE_WEBHOOK_SECRET,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 /**
  * Simulated adopter seam matching `owned/returns-port.ts` (`createOwnedReturnsPort`).

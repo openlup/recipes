@@ -12,13 +12,13 @@ import {
   KLARNA_API_VERSION,
   KlarnaTransportError,
   projectKlarnaStaticCapabilities,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   buildKlarnaWebhookInput,
   createKlarnaSafetyFixture,
   KLARNA_TEST_CANARIES,
   KLARNA_TEST_OCCURRED_AT,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const RECIPE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -86,8 +86,8 @@ describe("recipes/payments/klarna — Stage 1 & Stage 2 conformance + security i
     expect((manifest.summary as string).length).toBeLessThanOrEqual(240);
     expect(manifest.providerApiVersion).toBe(KLARNA_API_VERSION);
     expect(manifest.webhookAuth).toBe("none");
-    expect(manifest.openlupPlatformRange).toBe("^1.8.0");
-    expect(manifest.testedAgainstPlatformVersion).toBe("1.8.0");
+    expect(manifest.openlupPlatformRange).toBe("^1.17.0");
+    expect(manifest.testedAgainstPlatformVersion).toBe("1.17.0");
 
     const invalidResult = validateRecipeManifest({
       ...manifest,

@@ -12,7 +12,7 @@ import {
   createChargeflowDisputeAutomationAdapter,
   normalizeChargeflowWebhookEvent,
   type ChargeflowFetchLike,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_API_KEY,
   FIXTURE_DISPUTE_REFERENCE,
@@ -20,7 +20,7 @@ import {
   FIXTURE_SUBMITTED_RECORD,
   FIXTURE_WEBHOOK_SECRET,
   FIXTURE_WON_RECORD,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 /**
  * Simulated adopter seam matching `owned/dispute-automation.ts` (`createOwnedDisputeAutomation`).

@@ -8,7 +8,7 @@ export {
   resolveNetSuiteRecordType,
   type CreateNetSuiteAdapterOptions,
   type NetSuiteDocumentMode,
-} from "./adapter.js";
+} from "./adapter.ts";
 export {
   NETSUITE_DEFAULT_SCOPE,
   NETSUITE_JWT_ASSERTION_TYPE,
@@ -34,4 +34,4 @@ export {
   type NetSuiteTransactionPayload,
   type NetSuiteTransactionRef,
   type NetSuiteWriteMethod,
-} from "./client-contract.js";
+} from "./client-contract.ts";

@@ -1,6 +1,6 @@
 # OpenLup Provider Recipes Catalog
 
-Status: standalone official OpenLup Provider Recipes catalog — **49 recipes across 16 domains**, verified against `@openlup/platform@^1.9.0` on Node.js `>=24.0.0`.  
+Status: standalone official OpenLup Provider Recipes catalog — **49 recipes across 16 domains**, verified against `@openlup/platform@^1.17.0` on Node.js `>=24.0.0`.  
 Contract: [Provider Recipe Contract](https://github.com/openlup/openlup/blob/main/docs/platform/ARCHITECTURE_AND_EXTENSIONS.md#provider-recipe-contract) · Reader guide: [Install or scaffold a provider recipe](https://github.com/openlup/openlup/blob/main/packages/core/docs/guide/how-to/extend/provider-recipes.md) · Author guide: [AGENTS.md](AGENTS.md) · Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Provider Recipes are lightweight, source-owned, zero-SDK TypeScript adapters that implement OpenLup's neutral Tier 1 domain ports and live directly inside an adopter's store repository (`owned/adapters/<domain>/<provider>`) — with **0% app tax**, **zero third-party hosting**, **SHA-256 provenance verification**, and **full offline conformance + real-flow mount proofs**.
@@ -21,7 +21,7 @@ OpenLup separates neutral commerce contracts, built-in platform adapters, and so
 
 ## Quick Start (CLI & AI Agents)
 
-Run these commands from an OpenLup store repository (with `@openlup/platform@^1.9.0` installed):
+Run these commands from an OpenLup store repository (with `@openlup/platform@^1.17.0` installed):
 
 ### Discover & Inspect Providers
 

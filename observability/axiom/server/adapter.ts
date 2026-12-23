@@ -13,7 +13,7 @@ import {
   AxiomClientError,
   type AxiomClient,
   type AxiomEventRecord,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const AXIOM_PROVIDER_KIND = "axiom" as const;
 export const DEFAULT_AXIOM_MAX_BATCH_SIZE = 100;

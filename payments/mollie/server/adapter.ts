@@ -19,8 +19,8 @@ import {
   type MollieCreatePaymentRequest,
   type MolliePaymentResource,
   type MollieSequenceType,
-} from "./client-contract.js";
-import { createMollieWebhookVerifier, mapMollieRefusal } from "./webhook.js";
+} from "./client-contract.ts";
+import { createMollieWebhookVerifier, mapMollieRefusal } from "./webhook.ts";
 
 export interface MolliePaymentAdapterConfig {
   /** Narrow structural client (use createMollieHttpClient for zero-SDK REST v2). */

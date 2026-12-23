@@ -24,7 +24,7 @@ import {
   XeroClientError,
   type XeroClient,
   type XeroCreateManualJournalPayload,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const XERO_PROVIDER_KIND = "xero" as const;
 

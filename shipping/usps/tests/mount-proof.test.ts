@@ -29,14 +29,14 @@ import {
   createUspsHttpClient,
   createUspsOAuth2TokenManager,
   type FetchLike,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXTURE_AT_TIME_ISO,
   FIXTURE_CANARIES,
   FIXTURE_NOW_MS,
   buildOAuthTokenPayload,
   buildUspsMultiServiceRatesResponse,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 /**
  * Stage 3 Real-Flow Mount Proof (provider recipe contract, four-stage proof):

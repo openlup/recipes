@@ -22,8 +22,8 @@ import {
   toSafeBraintreeDiagnosticCode,
   type BraintreeClient,
   type BraintreeTransactionResource,
-} from "./client-contract.js";
-import { createBraintreeWebhookVerifier, mapBraintreeRefusal } from "./webhook.js";
+} from "./client-contract.ts";
+import { createBraintreeWebhookVerifier, mapBraintreeRefusal } from "./webhook.ts";
 
 export interface BraintreePaymentAdapterConfig {
   /** Narrow structural GraphQL client (use createBraintreeHttpClient for zero-SDK GraphQL). */

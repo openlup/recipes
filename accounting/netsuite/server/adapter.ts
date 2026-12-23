@@ -23,7 +23,7 @@ import {
   type NetSuiteJournalEntryPayload,
   type NetSuiteRecordType,
   type NetSuiteTransactionPayload,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const NETSUITE_PROVIDER_KIND = "netsuite" as const;
 

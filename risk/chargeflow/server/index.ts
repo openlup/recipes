@@ -6,7 +6,7 @@ export {
   ChargeflowClientError,
   assertValidChargeflowApiKey,
   createChargeflowHttpClient,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 export type {
   ChargeflowClient,
   ChargeflowClientErrorKind,
@@ -18,7 +18,7 @@ export type {
   ChargeflowSubmitDisputeParams,
   ChargeflowSubmitDisputePayload,
   CreateChargeflowHttpClientOptions,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 export {
   CHARGEFLOW_PROVIDER_KIND,
   CHARGEFLOW_STATIC_CAPABILITIES,
@@ -27,9 +27,9 @@ export {
   normalizeChargeflowWebhookEvent,
   projectChargeflowStaticCapabilities,
   verifyChargeflowWebhook,
-} from "./adapter.js";
+} from "./adapter.ts";
 export type {
   ChargeflowDisputeAutomationAdapterOptions,
   ChargeflowWebhookNormalizationResult,
   VerifyChargeflowWebhookInput,
-} from "./adapter.js";
+} from "./adapter.ts";

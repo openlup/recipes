@@ -17,7 +17,7 @@ import {
   decimalAmountToMinor,
   minorToMajorNumber,
   projectInpostStaticCapabilities,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   FIXED_CLOCK_MS,
   INPOST_BASE_REQUEST,
@@ -25,7 +25,7 @@ import {
   INPOST_TEST_CANARIES,
   createInpostFullSubject,
   createInpostScenarioHarness,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const RECIPE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -58,7 +58,7 @@ describe("recipes/shipping/inpost — Stage 1 & Stage 2 conformance + security i
   it("performs zero ambient fetch/I/O on cold import and factory construction", async () => {
     const globalFetchSpy = vi.spyOn(globalThis, "fetch");
     try {
-      const mod = await import("../server/index.js");
+      const mod = await import("../server/index.ts");
       const injectedFetch = vi.fn(async () => {
         throw new Error("should not be called");
       });

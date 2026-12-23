@@ -8,8 +8,8 @@ export {
   createSquarePaymentAdapter,
   projectSquareStaticCapabilities,
   squarePaymentCapabilities,
-} from "./adapter.js";
-export type { SquarePaymentAdapterConfig } from "./adapter.js";
+} from "./adapter.ts";
+export type { SquarePaymentAdapterConfig } from "./adapter.ts";
 
 export {
   SQUARE_API_ORIGINS,
@@ -20,7 +20,7 @@ export {
   createSquareHttpClient,
   isSupportedIsoCurrency,
   toSafeSquareDiagnosticCode,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 export type {
   SquareCardDetails,
   SquareClient,
@@ -35,7 +35,7 @@ export type {
   SquarePaymentStatus,
   SquareRefundStatus,
   SquareRequestOptions,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export {
   computeSquareWebhookSignature,
@@ -44,5 +44,5 @@ export {
   mapSquareRefusal,
   parseStrictSquareMoney,
   verifySquareWebhookSignature,
-} from "./webhook.js";
-export type { SquareWebhookVerifierConfig } from "./webhook.js";
+} from "./webhook.ts";
+export type { SquareWebhookVerifierConfig } from "./webhook.ts";

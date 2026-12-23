@@ -8,7 +8,7 @@ export {
   assertValidGorgiasSubdomain,
   buildGorgiasOrigin,
   createGorgiasHttpClient,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 export type {
   CreateGorgiasHttpClientOptions,
   GorgiasClient,
@@ -22,7 +22,7 @@ export type {
   GorgiasSyncCustomerParams,
   GorgiasTicketMessagePayload,
   GorgiasTicketPayload,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 export {
   GORGIAS_PROVIDER_KIND,
   GORGIAS_STATIC_CAPABILITIES,
@@ -30,8 +30,8 @@ export {
   mapGorgiasStatus,
   projectGorgiasStaticCapabilities,
   verifyGorgiasWebhook,
-} from "./adapter.js";
+} from "./adapter.ts";
 export type {
   GorgiasHelpdeskAdapterOptions,
   VerifyGorgiasWebhookInput,
-} from "./adapter.js";
+} from "./adapter.ts";

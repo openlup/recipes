@@ -28,7 +28,7 @@ import {
   type ExtensivClient,
   type ExtensivCreateOrderPayload,
   type ExtensivOrderRecord,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const EXTENSIV_PROVIDER_REF = "extensiv" as const;
 export const EXTENSIV_MAPPER_VERSION = "extensiv-3plcentral-v1" as const;

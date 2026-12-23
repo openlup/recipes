@@ -25,14 +25,14 @@ import {
   type EasyPostCreateShipmentInput,
   type EasyPostRateClient,
   type EasyPostShipmentResponse,
-} from "../server/index.js";
+} from "../server/index.ts";
 import {
   createEmptyRatesShipmentResponse,
   createHappyMultiCarrierShipmentResponse,
   EASYPOST_BASE_REQUEST,
   EASYPOST_DECIMAL_MONEY_CASES,
   EASYPOST_TEST_CANARIES,
-} from "./fixtures.js";
+} from "./fixtures.ts";
 
 const RECIPE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 

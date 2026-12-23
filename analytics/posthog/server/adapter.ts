@@ -20,7 +20,7 @@ import {
   type PostHogClient,
   type PostHogEventProperties,
   type PostHogEventRecord,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const POSTHOG_PROVIDER_KIND = "posthog" as const;
 export const DEFAULT_POSTHOG_MAX_BATCH_SIZE = 1000;

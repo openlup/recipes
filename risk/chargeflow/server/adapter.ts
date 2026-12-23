@@ -21,7 +21,7 @@ import {
   type ChargeflowDisputeRecord,
   type ChargeflowEvidencePayload,
   type ChargeflowFetchLike,
-} from "./client-contract.js";
+} from "./client-contract.ts";
 
 export const CHARGEFLOW_PROVIDER_KIND = "chargeflow" as const;
 

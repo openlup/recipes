@@ -15,8 +15,8 @@ import {
   toSafeSquareDiagnosticCode,
   type SquareClient,
   type SquarePaymentResource,
-} from "./client-contract.js";
-import { createSquareWebhookVerifier, mapSquareRefusal } from "./webhook.js";
+} from "./client-contract.ts";
+import { createSquareWebhookVerifier, mapSquareRefusal } from "./webhook.ts";
 
 export interface SquarePaymentAdapterConfig {
   /** Narrow structural client (use createSquareHttpClient for zero-SDK REST v2). */
