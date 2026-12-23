@@ -1,6 +1,6 @@
 # OpenLup Provider Recipes — Agent & Author Guide
 
-Status: standalone orientation and author guide for `openlup/recipes` (**49 recipes across 16 domains**, `@openlup/platform@^1.9.0`).
+Status: standalone orientation and author guide for `openlup/recipes` (**49 recipes across 16 domains**, `@openlup/platform@^1.17.0`).
 
 Provider Recipes are small, zero-SDK (or structurally injected), source-owned adapters that implement OpenLup's neutral Tier 1 domain ports and run directly inside an adopter's store (`owned/adapters/<domain>/<provider>`).
 

@@ -292,8 +292,8 @@ describe("address/lob — Stages 1 & 2 conformance", () => {
     expect(manifest.domain).toBe("address");
     expect(manifest.providerKind).toBe("lob");
     expect(manifest.status).toBe("exemplar");
-    expect(manifest.openlupPlatformRange).toBe("^1.8.0");
-    expect(manifest.testedAgainstPlatformVersion).toBe("1.8.0");
+    expect(manifest.openlupPlatformRange).toBe("^1.17.0");
+    expect(manifest.testedAgainstPlatformVersion).toBe("1.17.0");
     expect(manifest.sdkPolicy).toBe("zero-dep-fetch");
     expect(manifest.egressOrigins).toEqual([LOB_API_ORIGIN]);
     expect(manifest.webhookAuth).toBe("none");

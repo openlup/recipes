@@ -19,8 +19,8 @@
     "eu-domestic"
   ],
   "status": "verified",
-  "openlupPlatformRange": "^1.8.0",
-  "testedAgainstPlatformVersion": "1.8.0",
+  "openlupPlatformRange": "^1.17.0",
+  "testedAgainstPlatformVersion": "1.17.0",
   "contractImports": [
     "@openlup/platform/shipping",
     "@openlup/platform/adapter-kit"

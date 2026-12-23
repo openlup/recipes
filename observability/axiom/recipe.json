@@ -18,8 +18,8 @@
     "pii-scrubbing"
   ],
   "status": "exemplar",
-  "openlupPlatformRange": "^1.4.0",
-  "testedAgainstPlatformVersion": "1.6.0",
+  "openlupPlatformRange": "^1.17.0",
+  "testedAgainstPlatformVersion": "1.17.0",
   "contractImports": [
     "@openlup/platform/observability",
     "@openlup/platform/observability/contracts",

@@ -18,8 +18,8 @@
     "eu-invoicing"
   ],
   "status": "exemplar",
-  "openlupPlatformRange": "^1.8.0",
-  "testedAgainstPlatformVersion": "1.8.0",
+  "openlupPlatformRange": "^1.17.0",
+  "testedAgainstPlatformVersion": "1.17.0",
   "contractImports": [
     "@openlup/platform/invoicing/contracts",
     "@openlup/platform/adapter-kit"

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "platformVersion": "1.9.0",
+  "platformVersion": "1.17.0",
   "recipes": [
     {
       "id": "accounting/netsuite",
@@ -37,12 +37,12 @@
         "NETSUITE_PRIVATE_KEY_PEM",
         "NETSUITE_SUBSIDIARY_ID"
       ],
-      "openlupPlatformRange": "^1.7.0",
-      "testedAgainstPlatformVersion": "1.7.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "accounting/netsuite/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:c7095475c6439a991016854bd4e5b73d2e4501ab041441094ede4c2a4d4d84cb",
-        "recipe.json": "sha256:b376fd9738745e9d59646b5bd10eced31bb8f3112f23a073c8cf1da527d0e98d",
+        "recipe.json": "sha256:d349c62bb9efa4b7adcca869fa26d9882744b1317a6dd25989622fb48790cf94",
         "server/adapter.ts": "sha256:1ff85233d7c00e3bd304a3d8cf4f44bb552e08b5ced12b775f27844aa2c9bec5",
         "server/client-contract.ts": "sha256:6e347ab0d6772726a28f91a2e28c927dc92cb437c6649985c96271223d39204c",
         "server/index.ts": "sha256:8a8b2d73c304d51a88a3ea10384e6bee42ded0b63915c27f120a586da67c7242",
@@ -88,12 +88,12 @@
         "QUICKBOOKS_CLIENT_SECRET",
         "QUICKBOOKS_REFRESH_TOKEN"
       ],
-      "openlupPlatformRange": "^1.4.0",
-      "testedAgainstPlatformVersion": "1.6.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "accounting/quickbooks-online/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:67947d15837592be0771d06b8d69fc7fd3cb1438702eecde5cd59d19de596e79",
-        "recipe.json": "sha256:45d409955d90addef85740602b848d0408017559e28107ed476ca29bf908993f",
+        "recipe.json": "sha256:727c78e045067544b39afdec1959f3ef70cc000d1e03eb1a9d8aa47c4208f3ce",
         "server/adapter.ts": "sha256:202f34ea398d362bc9306c390f9796b9cf216e4404ae96536157b1e0d7c28954",
         "server/client-contract.ts": "sha256:955f3b708ae22818de7a9671fb19e165fdda071ccbd99f1ce8064411b36ce71b",
         "server/index.ts": "sha256:50bbfa603a94b9399abf74c720b379cb22ab8ec31a09078d2c8af024d8f8cd62",
@@ -139,12 +139,12 @@
         "SAGE_INTACCT_ENTITY_ID",
         "SAGE_INTACCT_JOURNAL_SYMBOL"
       ],
-      "openlupPlatformRange": "^1.7.0",
-      "testedAgainstPlatformVersion": "1.7.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "accounting/sage-intacct/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:ad5f9562e82f658fbdf039dc422230724b2722eefcf3678fd249bd08211f1e84",
-        "recipe.json": "sha256:60e62995259bd22887ec34567afd86d2ee81dda02a6e25556b6886b34dba99c6",
+        "recipe.json": "sha256:eeb06e2cce590198afcb0459ca9451e6b5fe5f2192ea9e593e133d72f7e54137",
         "server/adapter.ts": "sha256:be2e64b95708bc931708f404bf9459bc13210393f88d0e12cd6912d949c1d5bf",
         "server/client-contract.ts": "sha256:614e941ec18acb673b10da9932142d55be31b62384606d364c75aedd35368a39",
         "server/index.ts": "sha256:8950ba9072c40d1ee56d8cebd9205df2926571b97e1f23a2b7a98fddeb83bdb4",
@@ -190,12 +190,12 @@
         "XERO_CLIENT_SECRET",
         "XERO_REFRESH_TOKEN"
       ],
-      "openlupPlatformRange": "^1.4.0",
-      "testedAgainstPlatformVersion": "1.6.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "accounting/xero/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:b3b37822ce3dbcbd0b13a30cddb5d737f04ebee6820f1b94c9edeca481ee57eb",
-        "recipe.json": "sha256:7832cf937b9ab345c3f25faa2c94818866893da9f464641bc28a6a12b287185a",
+        "recipe.json": "sha256:d3670b4c425c96cebf6d2b32e85890387b5fc0e78e0b8e5de5aae9325b9e09ad",
         "server/adapter.ts": "sha256:22db809082d3d8ad48fc87af58017d6950daeb6556befcaabdc951cc32c7161e",
         "server/client-contract.ts": "sha256:730aea88c23e043c1a595d76f32385e1f596b02949e5acbc73ff5c0b2758d65d",
         "server/index.ts": "sha256:e5ec637000327f69d9fb2db32eeec469d50236ddb9582dba20abd5c66f6e6d96",
@@ -242,12 +242,12 @@
         "ZOHO_BOOKS_REFRESH_TOKEN",
         "ZOHO_BOOKS_DATA_CENTER"
       ],
-      "openlupPlatformRange": "^1.7.0",
-      "testedAgainstPlatformVersion": "1.7.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "accounting/zoho-books/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:78a8c425265faf722ae3f1e01f1301d474ce8d11ad70050e2f1ed89de2452d46",
-        "recipe.json": "sha256:6d429f39f83c7738f06f8ac69b803663d041b7ca4f438090b554716c2a59ef0a",
+        "recipe.json": "sha256:9c6da10f9c2c774d6bb1de88b15dada8b59937c7481bed25200443891058433e",
         "server/adapter.ts": "sha256:1c6f1ea31f0f2f9729e419abd8fa3185bfc6790240e16c8ec81dbdab74dfe463",
         "server/client-contract.ts": "sha256:24add7b586dd00d10f12be731ae94dc09cea820ded166e0d87d2853b423e0ccd",
         "server/index.ts": "sha256:3c6d1c00220f2ac8c85c9c447dd5c446ec6075a2f2a372a40b5b90be04221c2f",
@@ -286,16 +286,16 @@
       "credentialKeys": [
         "LOB_API_KEY"
       ],
-      "openlupPlatformRange": "^1.8.0",
-      "testedAgainstPlatformVersion": "1.8.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "address/lob/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:47fb6e367fba9c93f854da083cb54f8218f524c265713a07dc8f1365b39380a3",
-        "recipe.json": "sha256:4a740418a234c8456d6b55538077f9248107fd044704f8fdfa7aa879e02f8824",
+        "recipe.json": "sha256:b271580f197d494b2993fa8b93e92e84af2ca17400bff77e3083886e2e747554",
         "server/adapter.ts": "sha256:4d0401cc5847095174bbe47c66d3a9d83f09d91aa7526878519f38fb04a98a7a",
         "server/client-contract.ts": "sha256:278eeb5d3a1f5df4c55e0a3f0f5f488e3350b39d9626440bf6a9e726ec7a65d3",
         "server/index.ts": "sha256:bc6def5f4734ee32d7888d7f2ebc399adc707de172db3fb37c9c42256a63f223",
-        "tests/conformance.test.ts": "sha256:db114477d0f01f1dc5d441a9a68cd28e1bc48692219ff69630b36f04f2b64ae1",
+        "tests/conformance.test.ts": "sha256:1da30c4b4297581de0e7fad40361f3bfd923182c8072ad31d3217cfb7406bc78",
         "tests/fixtures.ts": "sha256:69a50ff6f47fe54a44ba11ab2a75dd98a5001d853776a8987b65ac778f4403ed",
         "tests/mount-proof.test.ts": "sha256:4959a5fac68105a6e835454897b062b8c41022e74be7741092132fb9179eefb4"
       }
@@ -335,16 +335,16 @@
         "GOOGLE_GA4_MEASUREMENT_ID",
         "GOOGLE_GA4_API_SECRET"
       ],
-      "openlupPlatformRange": "^1.8.0",
-      "testedAgainstPlatformVersion": "1.8.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "analytics/google-conversions/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:3211774d7f08ebc7590048ed1bc376995e6c164b839d30fda2a71a4633fd6448",
-        "recipe.json": "sha256:cf98f00753da1bcb0c6aea0da7d3426ec7b3125ac0fa6e514f9e0f6fd9d82270",
+        "recipe.json": "sha256:23a51fe7e766f9597838a9a516fd5ef1c0e30cc46f47524818c409acada9742e",
         "server/adapter.ts": "sha256:8c8af11ab73dbf5e03aa920a8b6b6e7f704fe662c8afd8c77988887ff26e62b8",
         "server/client-contract.ts": "sha256:e26b0b8c94704d07ef95160329fb7046c800ade534ddf50be22550f5ba6d2b7e",
         "server/index.ts": "sha256:3e0dea11eb244e961916ae6f838fd6d319025e1960f21676622ab9f2d5312f55",
-        "tests/conformance.test.ts": "sha256:e7889d099c0a3650d3ca8f44d832121a53a1623f8f1741a4653f95e6839bf39e",
+        "tests/conformance.test.ts": "sha256:ed4a0908b4dec50309ab964613baa2d98e9de326072f148be50983ce46b79710",
         "tests/fixtures.ts": "sha256:0a92d1bff4dead95edd269c8b0448fabd49899d031d36f9c30e1eb4d1f3db81e",
         "tests/mount-proof.test.ts": "sha256:06e27654aff34848de3cb09bd759c1fdd37a20d4e8e399907edb2dec4489d6d7"
       }
@@ -384,16 +384,16 @@
         "META_CAPI_ACCESS_TOKEN",
         "META_CAPI_TEST_EVENT_CODE"
       ],
-      "openlupPlatformRange": "^1.8.0",
-      "testedAgainstPlatformVersion": "1.8.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "analytics/meta-capi/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:1a0375a84efe54a1104272cbcceb7c9b96822aab9969ff93dae6eb5084846026",
-        "recipe.json": "sha256:bbfa0f0a36c1a0632745e4782382bd80a8ecf5f1d3012700f5963239308c9d10",
+        "recipe.json": "sha256:e81378eba070ffbadc285c7154743364ccb5f6554d132787c4b06146616822fb",
         "server/adapter.ts": "sha256:7c27d98673968a16d2db7bd0b2b73aa0883de65ccc16347980404261dfeeac37",
         "server/client-contract.ts": "sha256:9e2fd5ddb3f7b3f44aeb7482208142c52528a0402809f9390571c483cdc93559",
         "server/index.ts": "sha256:09d37af833a086f9e46ea28187144030d7ed0a16cdca5093d2b2aeaffd215ef9",
-        "tests/conformance.test.ts": "sha256:513bf68fe29635205e02642adfd4159eca13f285a104198e31097e218fbe3ef2",
+        "tests/conformance.test.ts": "sha256:20dc8edc7e809f579231654ef0a465c6141d7def75498341113863decff7aff3",
         "tests/fixtures.ts": "sha256:c5c7642b44752ec534c2f55181aec09b20dbf99bab3849b53225bd27ef285c00",
         "tests/mount-proof.test.ts": "sha256:0711eff521a90c858ec56209a047bfbda04e468d28f966779d9eff7108962d8d"
       }
@@ -433,16 +433,16 @@
         "POSTHOG_PROJECT_API_KEY",
         "POSTHOG_HOST"
       ],
-      "openlupPlatformRange": "^1.8.0",
-      "testedAgainstPlatformVersion": "1.8.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "analytics/posthog/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:b5a3f2b25f1189074647100c042e399335b56ba0cceb52e74120464bf4b0dc4f",
-        "recipe.json": "sha256:9235f8cc0fa639d47e0ca226673c92e1d856ccbc55337c0b8f561887445b4b94",
+        "recipe.json": "sha256:363e7a213d6f0f8daed51eb1018587d5adeaef621697cc431c1f8f79e5918b6e",
         "server/adapter.ts": "sha256:4e2e486eb1d3088b25b2d93a8b099720ac64a20871c9c8b3511399b30542648c",
         "server/client-contract.ts": "sha256:85d3b62d241b515274dee93b396d54873864e13ea4efdc4d72479fb242927f15",
         "server/index.ts": "sha256:4f86f657afde57b5b32f89bd41258efb0ec4236d437ff524c36226d503f3399e",
-        "tests/conformance.test.ts": "sha256:f2c9d959c93ea6874035dabf1a70f1472dffd5a150ed608aa6fb4029d0143d27",
+        "tests/conformance.test.ts": "sha256:b18ccd39da81a89ee1658cb5c7285c4405707d6db929a9d6143d72966f343599",
         "tests/fixtures.ts": "sha256:e38db9cae8ddb04e8ea743030bb9cb444063fc7f9a362a252b105232979de3b2",
         "tests/mount-proof.test.ts": "sha256:dcd51876c96397c0da0179fef6027ac6d9d1e3b3750bfcbe116df1d1446ff115"
       }
@@ -482,16 +482,16 @@
         "SEGMENT_WRITE_KEY",
         "SEGMENT_HOST"
       ],
-      "openlupPlatformRange": "^1.8.0",
-      "testedAgainstPlatformVersion": "1.8.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "analytics/segment/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:7dc07c4e09c7fe50c560076647e5de0a52f6bb0a013b2768a8bdeabafd05baad",
-        "recipe.json": "sha256:fca6af0ef170eb478c73c1af1d847cea270ecdd21950484b3324998ddd43a461",
+        "recipe.json": "sha256:c27039a68e26b80577b91b58282397e2522436c91b969b3dfd4648e16a3e9a27",
         "server/adapter.ts": "sha256:1c2e209cf794bbcdd72877f671ed612c053becfdce6738cff1259bc8e736425b",
         "server/client-contract.ts": "sha256:74445a9fad429a97c003ffc0dfe2049aa6177afe99e3d733b90cb29f303ae9f8",
         "server/index.ts": "sha256:154b6dbf88e210596984e80f509b724bd892658e52fc70a2a2142d97dac5b980",
-        "tests/conformance.test.ts": "sha256:68b14d0e263d3998b5cce524c3fbcb9038e80f20eb83bfd1837b4202dbe3bc98",
+        "tests/conformance.test.ts": "sha256:ae133b53a85ba3cbb478596483e6ea6ad63982f1360610b371f98a245476b049",
         "tests/fixtures.ts": "sha256:31985047c444cdfcf3d070ec9a41793b719dfeec0fb99c8fcd581b54fb339ba2",
         "tests/mount-proof.test.ts": "sha256:ce8c64206f226540c5f58942e1f3a5d15f8b61aa4495d5f8e0e5e39a634138d4"
       }
@@ -531,16 +531,16 @@
         "TIKTOK_EVENTS_ACCESS_TOKEN",
         "TIKTOK_TEST_EVENT_CODE"
       ],
-      "openlupPlatformRange": "^1.8.0",
-      "testedAgainstPlatformVersion": "1.8.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "analytics/tiktok-events/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:293763bf28b7f512e0b9f457253a0d27d65a6b1986c06fe8df93c9556aaa42be",
-        "recipe.json": "sha256:982632f541514cadc7878df0db1fbdc0fdd446ecaee1f6a77c8c900f3df92847",
+        "recipe.json": "sha256:4e438efed728e8fcce399329820239d9ceb8155c0b1264a8e1b5cd6b527b2fe4",
         "server/adapter.ts": "sha256:4aa375276f41d9cdb3afa0a88f13edc2adb46518485b29b4a510b276089982d2",
         "server/client-contract.ts": "sha256:1d376448e0d3f0a11c07008e1eb5cfc9c7a6683d30d2c60762b2fd9d3bf2d29d",
         "server/index.ts": "sha256:d5d2045db6e4ab663baa823dfe0602bd20f2fec00715dcdabbb01d371588f513",
-        "tests/conformance.test.ts": "sha256:83ee8b280ffd9a1b205c9f6bcef0734439821fe84db9bfe687fc462707bbd3f1",
+        "tests/conformance.test.ts": "sha256:f77639c8e5f560bc6c9881487571ace22d0257caf8692f9de1c2388bc0825544",
         "tests/fixtures.ts": "sha256:20566c03ea6365b4f6556b43d36a5a32cb316eb1b6fad2953e63c1001b8fa7c7",
         "tests/mount-proof.test.ts": "sha256:a070152fae2679569ad12ed78dc96538ee4478390adc8c5df698a7f74792a40a"
       }
@@ -581,12 +581,12 @@
         "SHOPIFY_ADMIN_ACCESS_TOKEN",
         "SHOPIFY_WEBHOOK_SECRET"
       ],
-      "openlupPlatformRange": "^1.4.0",
-      "testedAgainstPlatformVersion": "1.6.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "channels/shopify/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:999b79315c6bec47eec0958fbc0e6ae5de2bab016e26e2ec350fc6bdc36fc668",
-        "recipe.json": "sha256:3017111e63a3d4c70ba01cb43d1827fdd223ac7960e238801190cd513cc69db0",
+        "recipe.json": "sha256:81b39bced8e2c457ab95de6f1c9a4ac181320f3a144833cbc9c7b6dd6e3c8877",
         "server/adapter.ts": "sha256:b8958904155984089d06c919dccd611469b7475c877b5166d0c151eaaab67bbf",
         "server/client-contract.ts": "sha256:57f949373fa6a2cd24cc81b88d229871a79126876412930e18990da7dda832b6",
         "server/index.ts": "sha256:2f848a13b818e5769d6a6f13bd6457a1cb1482fe3be6b9c60298ec1e5c734411",
@@ -629,12 +629,12 @@
         "CUSTOMERIO_TRACK_API_KEY",
         "CUSTOMERIO_WEBHOOK_SECRET"
       ],
-      "openlupPlatformRange": "^1.8.0",
-      "testedAgainstPlatformVersion": "1.8.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "communications/customerio/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:fa00e3fc1e2a6c3da65d32ac48cfd7c7ad0bc51718d17ea8401d0d7d2ae5dfe1",
-        "recipe.json": "sha256:b4c36e260ba1002d63246155dc27f4282b632a4c0aee880b780bd1cd45e9ae8a",
+        "recipe.json": "sha256:c49658978447c0a127775fa7d60f9f645a993569cc1de55a85f36165f651e79b",
         "server/adapter.ts": "sha256:7194783ded587700071c477debed2dc180d44a6aeaf6ec4c866857663e5a2b7c",
         "server/client-contract.ts": "sha256:eace896c48f916f7078b4056740e5739b96c170c7fea1be2f785c41fd263858e",
         "server/index.ts": "sha256:1fe4e3b0326b42141784e293cf488f1ee7dd95c9709f2175cab1298b2aaad4c4",
@@ -677,12 +677,12 @@
         "OMNISEND_API_KEY",
         "OMNISEND_WEBHOOK_SECRET"
       ],
-      "openlupPlatformRange": "^1.8.0",
-      "testedAgainstPlatformVersion": "1.8.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "communications/omnisend/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:942c374c1de4775e0855f0c716c41209757180bff473ba3c5803417768c48ad4",
-        "recipe.json": "sha256:a2bbb50f70afa9245fe8964b0c03b1da592125591bc8a62d89d06a76966aa15d",
+        "recipe.json": "sha256:d0613404674cc168e0250f111d933e1d3ba383d6dbb562c57c4a0d8747f94a8e",
         "server/adapter.ts": "sha256:46af3ab6f3ae76494b748be27dbf3330268256944e86c8bf96bff9c4053455ec",
         "server/client-contract.ts": "sha256:7f1136095661fdff44a76fc2639b21be93b1d8a50f76a087504e4d7444858d89",
         "server/index.ts": "sha256:71bc9bb122a97c329540b23abfc5e3d2c282410494328fd08397b73789f2d80d",
@@ -725,12 +725,12 @@
         "POSTMARK_WEBHOOK_USERNAME",
         "POSTMARK_WEBHOOK_PASSWORD"
       ],
-      "openlupPlatformRange": "^1.4.0",
-      "testedAgainstPlatformVersion": "1.6.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "communications/postmark/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:1c12644ccf56ac544d3943dc66b816fec19fc2953b2ea4494a6f3ef79e8040f1",
-        "recipe.json": "sha256:d420d3a599e2ec854516dbc927f3e6346ccc3d16b1613b43a5a2ade816638cbe",
+        "recipe.json": "sha256:cb68ef515883884d39fd2d288f193c1625c19045a891e4f3a134c9ed15527b45",
         "server/adapter.ts": "sha256:7b517db3571e264b3be160dbf56741870ff7b0eef448d557f979e0441f2597f9",
         "server/client-contract.ts": "sha256:402d9fd8cd01b4299e04506cb009882874eca907653bdc06e2ff6edf8dd5b90f",
         "server/index.ts": "sha256:330792371c039745ecfab3e7729f39df54fbab0d6ba7bbe0935b863594d1a470",
@@ -774,12 +774,12 @@
         "POSTSCRIPT_KEYWORD_ID",
         "POSTSCRIPT_WEBHOOK_SECRET"
       ],
-      "openlupPlatformRange": "^1.8.0",
-      "testedAgainstPlatformVersion": "1.8.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "communications/postscript/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:76c93d83703030e56cd159781a42eeb530cce7ef71e32a88504f6a7f1f194e7c",
-        "recipe.json": "sha256:41bd93bb5d1766f67aa3d02f68c846cd1ccde8df5fd7774f7b6c4d21f6591162",
+        "recipe.json": "sha256:16ff048d6d4fbdf23121a4de71f3d768bb6d0bad03d13be9ce4b4bf55005da5c",
         "server/adapter.ts": "sha256:5d70d335f64ec00dc6760b238f6785fb4d6908b94ce1877d6d9e5e064d3fe72a",
         "server/client-contract.ts": "sha256:5de126d9bc2a7f6c9bdaa454eecc024f27a6e2e795904759ea6b45cac48bc8b3",
         "server/index.ts": "sha256:729e76a789744df4e0f8314dd7a695f5398399798bbb576390d1b12945db0c41",
@@ -825,12 +825,12 @@
         "TWILIO_MESSAGING_SERVICE_SID",
         "TWILIO_AUTH_TOKEN"
       ],
-      "openlupPlatformRange": "^1.8.0",
-      "testedAgainstPlatformVersion": "1.8.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "communications/twilio/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:d763f68d4ae4174e7eae0bfeaadc1e9b7ba781bf85fe895bee847be2881a30b1",
-        "recipe.json": "sha256:8c00028c0f839c12d8bde7d8bc1dc81d01560c69793cb8e666943c244f4606d1",
+        "recipe.json": "sha256:64933f658c3ef63700f3fdd17883713c32c4b59d6494414b1e0e80994d676b55",
         "server/adapter.ts": "sha256:b26ff9e2f7e9ac89f01f7926a4cb32c56aaae8a82e5c1664c93d4ba98193a126",
         "server/client-contract.ts": "sha256:246849ad13308982caab80f466b5ef4c3a4df90da511f5ac752555abdca10932",
         "server/index.ts": "sha256:deabafe9a11855bcdb08e61457edba54affe7ebf1712f4a08fc2729d5eef1694",
@@ -871,12 +871,12 @@
       "credentialKeys": [
         "CEIDG_API_TOKEN"
       ],
-      "openlupPlatformRange": "^1.8.0",
-      "testedAgainstPlatformVersion": "1.8.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "company-identity/ceidg/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:d3ef80b6ed4ca95dbf82e17f070b2da1227820c6c5ef18a3f1f2234735af7fbb",
-        "recipe.json": "sha256:6a212a5e749aa6f195ad778649a7b42987ab72ee473647b056fb53e9d3ba5532",
+        "recipe.json": "sha256:f17728b782b98d075fd501b96d8621b850233887d1cdf5b5e54de6f1c8f80c4b",
         "server/adapter.ts": "sha256:2a8c976435940276fca9d491b7bd9ec94d4788f193a3660098bd4684e4b5f83b",
         "server/client-contract.ts": "sha256:d893f458875b350c93fff52c71f26ed0194d36a40c7dfcdb64dc237e7a970fa8",
         "server/index.ts": "sha256:010173073cc42c15bd13fe6dfa949d3b84b0e447aa04307412eddfdea478c748",
@@ -914,12 +914,12 @@
       "liveQualificationStatus": "offline-protocol-only",
       "starterSeam": "owned/company-identity.ts",
       "credentialKeys": [],
-      "openlupPlatformRange": "^1.8.0",
-      "testedAgainstPlatformVersion": "1.8.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "company-identity/vies-vat/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:b1a0b6f477101c0c7888f901cca3c956f467d45ea6f88377033d3ac9504a6ac8",
-        "recipe.json": "sha256:252830cc8bd4406f53286f5b1eda162baff3d5741bef0056625023c407b2c05c",
+        "recipe.json": "sha256:b6a4ba247b9b00ef7f1bba0e4f18b29eaf1b66b29e1a046b0be80a839d4898ad",
         "server/adapter.ts": "sha256:4acf5e2097c949e970423f4f575b38f5d06ea618d206d4abf5fc2d0c42eb55b8",
         "server/client-contract.ts": "sha256:2c92a1a8114a50f58737f053d8031c07db2744ae9e0d38b0301ba88a884e7ea8",
         "server/index.ts": "sha256:df66a2b9aa8d13a11a4962b2bf3f78640766cb8e779ee3e28e97730c3ae079e0",
@@ -971,12 +971,12 @@
         "AMAZON_MCF_MARKETPLACE_ID",
         "AMAZON_MCF_WEBHOOK_SIGNING_SECRET"
       ],
-      "openlupPlatformRange": "^1.3.0",
-      "testedAgainstPlatformVersion": "1.6.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "fulfillment/amazon-mcf/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:4a263046c346b180b4c99813b08b3b0fac3c665c60e98106c2258ff5065e1f8d",
-        "recipe.json": "sha256:44fc0a86dbf2a256e6c68beb375d9a4c924a50a1b0c68af45c5d5937e83449d5",
+        "recipe.json": "sha256:6b7fdf4af70a8924f81eee4ce71c953aba9154c9a872955fe7bcf06be78e34fa",
         "server/adapter.ts": "sha256:558b5e6ed6de728f3b4c67dab0bdf0e96b8a66c1a7ed2981911fe41db66dc52e",
         "server/client-contract.ts": "sha256:60c647e385a5d52663667e4d9c3868af962a6953ad86151537d03787d4b15361",
         "server/index.ts": "sha256:4f60913b571d54e73a2fd20d80815d2c9e7c2fe3dd7603b472248a97b7a96d54",
@@ -1026,12 +1026,12 @@
         "EXTENSIV_CUSTOMER_ID",
         "EXTENSIV_FACILITY_ID"
       ],
-      "openlupPlatformRange": "^1.7.0",
-      "testedAgainstPlatformVersion": "1.7.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "fulfillment/extensiv/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:c5d8cf60ec5e936b3ea0422c683e97e292a855bb62150c9052976e52dd3a9511",
-        "recipe.json": "sha256:1cbf40a180cb4f27799ea60f4f49487f54d5fc23379dfa010d1bb141b273b423",
+        "recipe.json": "sha256:bba66ebff4fb64a9c7390422590271a64e217cc6d9a97d1f980a4e0676b3ac54",
         "server/adapter.ts": "sha256:38c6438e44b0cb93faaa756ac449544ffe6ace175eabfab56a2c0a78f0063642",
         "server/client-contract.ts": "sha256:107afe1dc3bd928edaca669922b3c4e5145ef9f1f83e7609ac5bb30963a5ae07",
         "server/index.ts": "sha256:4fa59965dcc07b489bfd9cc25a48aa4fadb0e7d9c5d3c01bf2d86932daf9a5a4",
@@ -1073,12 +1073,12 @@
         "FLEXPORT_CLIENT_ID",
         "FLEXPORT_CLIENT_SECRET"
       ],
-      "openlupPlatformRange": "^1.7.0",
-      "testedAgainstPlatformVersion": "1.7.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "fulfillment/flexport/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:8409c742ce547b99c3dd3baa0b9ff5811ed8cb6746dcdbe1dd3c40e0ca8d668d",
-        "recipe.json": "sha256:304b9053a98f7f378407f47fc5ab35c485371700b9c19aa768523d4a3d69861a",
+        "recipe.json": "sha256:cd0838095724b83deabebed802776143b0029f5c5ed295891e4de84c39bff308",
         "server/adapter.ts": "sha256:68d1915a8f0be64960eb226df32ba32507e2ffadf5b044b74971ca8e0fe0cc98",
         "server/client-contract.ts": "sha256:89b62afa1b77fc1923ae05e872f8caa8777873e519fff22fa4ea6b094e73c122",
         "server/index.ts": "sha256:d53a0c35ea2379448457286536c5672744305369b161922ef46e8591c9db32c1",
@@ -1124,12 +1124,12 @@
         "SHIPBOB_CHANNEL_ID",
         "SHIPBOB_WEBHOOK_SIGNING_SECRET"
       ],
-      "openlupPlatformRange": "^1.3.0",
-      "testedAgainstPlatformVersion": "1.6.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "fulfillment/shipbob/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:46413eb44501592c9b58316dd0fbabf32a1d150a9af77622f8104f3764073a91",
-        "recipe.json": "sha256:67027aeede4cecae05ecd0b7d376a899f908f4bf4b00e1045ded3505da0b62be",
+        "recipe.json": "sha256:ee1ef0746a968e6de104314f30211b422d882dde1a2df7fcbfc38a6a270f1ce4",
         "server/adapter.ts": "sha256:19d798fdf19d33c023698eea390ec08a76c8ebe12d84a2136429a055eae9e4bd",
         "server/client-contract.ts": "sha256:901d2863844f147d5d50a85dff4cc5f051049190c1ff9331807da8970fc7a011",
         "server/index.ts": "sha256:d224ebf225329e8b5ab1e90c5c9dea38c9049307e6decfc825a6620e08566612",
@@ -1173,12 +1173,12 @@
         "SHIPHERO_API_TOKEN",
         "SHIPHERO_WEBHOOK_SECRET"
       ],
-      "openlupPlatformRange": "^1.7.0",
-      "testedAgainstPlatformVersion": "1.7.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "fulfillment/shiphero/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:d6b2302549f403ff87b4b39b0414635345ca5c6fa912e97b5258b4bad04bd5a9",
-        "recipe.json": "sha256:9d85a7c981ca5c1b3ee576c5c90013c7a0da08b284819b8f35189b121a1b7159",
+        "recipe.json": "sha256:575acf9d46a4ff36e684ae43070b699dd7cad72f0d3e1b8911af718804a07437",
         "server/adapter.ts": "sha256:2a05f5b6f501ea598696ec0c7ae2007e9e5e8ed36f9ddee62b4705d907542be9",
         "server/client-contract.ts": "sha256:f95a5aa10c3470d5d85e4c7b38a39f8c0da237472dabec3e0e23f86d4279beae",
         "server/index.ts": "sha256:5647b525039d1db6f8878245c045ecb1d161e897ea7ee0adb214e312559b10f9",
@@ -1223,12 +1223,12 @@
         "SHIPMONK_STORE_ID",
         "SHIPMONK_WEBHOOK_SECRET"
       ],
-      "openlupPlatformRange": "^1.7.0",
-      "testedAgainstPlatformVersion": "1.7.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "fulfillment/shipmonk/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:cc5b2f79768964cb30653018bf3aa7651730f69e59099865e3f1efdcd6d1698e",
-        "recipe.json": "sha256:1de6c92048ea2340dfbc4526e441ea9b2a92f7406a83e27f45a61c2865fdc795",
+        "recipe.json": "sha256:e14e7d7c614f18429972b8567bd430fa2f366eedd095cd6880d607235b1b0aac",
         "server/adapter.ts": "sha256:0635704361130f2bffa31050121795b7d3b9075e28726bd932ea4f412668f373",
         "server/client-contract.ts": "sha256:81d7d01e038f3deb604a99d1c58b32a4a5fb1bcc2e376be523d2ff7f051ef876",
         "server/index.ts": "sha256:1e3a8a146c26fd07429cde98ad5fddaf6e20d9d2bee9ecf41a731e90a38f1926",
@@ -1270,12 +1270,12 @@
         "FAKTUROWNIA_API_TOKEN",
         "FAKTUROWNIA_DEPARTMENT_ID"
       ],
-      "openlupPlatformRange": "^1.8.0",
-      "testedAgainstPlatformVersion": "1.8.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "invoicing/fakturownia/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:1fb69c58ab1dfe574586949eac341c8f065f9bf5c55062206db9dac18ea55670",
-        "recipe.json": "sha256:b13523f4fa18e6219ca33bcbeb6b717efe4c1aa4268c07b5ea3204b116ce577e",
+        "recipe.json": "sha256:c9a39eb3841670455c336e665d681db9a564e7d4e1b94552e257a85782eddcb5",
         "server/adapter.ts": "sha256:1fb318fcea22c99c6ffe3f4a2e7f6a09dcdd4eb1904eb10a0a45a462415c4185",
         "server/client-contract.ts": "sha256:d4613ce44c2c3bc4ff9a4ddc4db23e6bfa6ccf5bcd1f722310ce39281395372e",
         "server/index.ts": "sha256:fb49d548ed75fe68168aa6b783fb019df00cdef032e70c19ce312830b77d8419",
@@ -1316,16 +1316,16 @@
         "AXIOM_DATASET",
         "AXIOM_API_TOKEN"
       ],
-      "openlupPlatformRange": "^1.4.0",
-      "testedAgainstPlatformVersion": "1.6.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "observability/axiom/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:ac41c5dfe069738c0967f125257ca087cb62bd29eb78a72352f1e7e48a06fdee",
-        "recipe.json": "sha256:37b8952af74c68b4973ef9ba888bbedeb48da6b0e1b56603f772023a0ef06bf0",
+        "recipe.json": "sha256:8f77bba777bf915f359aba18e2d83ef37a6718c53ae7dd9f9945b74b9dd35e3e",
         "server/adapter.ts": "sha256:b38f22023441f7c440b01a39be9e81ffdd9a7c92d7274b6b55f924d31f3e5099",
         "server/client-contract.ts": "sha256:711bc50ad542572f28f42d434d65798ba57aafaf3f76789225155fc59da7ca6d",
         "server/index.ts": "sha256:08a449a920b4250e8e2c9c1469a387dabe4731654e02dc79f8a009f59672838f",
-        "tests/conformance.test.ts": "sha256:538289d9ca825dc59f255b3830c237406a5a7ff18c83c6225abada4fa0015282",
+        "tests/conformance.test.ts": "sha256:d4491bf4e15b78798bd1116e46cce66aa71a284454fd4c33b614f7800865e538",
         "tests/fixtures.ts": "sha256:ce302201172d3b3651a14e2a9d3092e4ed448300364b4cdffe2afab90b1c89ba",
         "tests/mount-proof.test.ts": "sha256:94cf5b984185bbd725b627d33f64cf0d903229e11006f3197e9dd8d743b34891"
       }
@@ -1363,16 +1363,16 @@
         "OTEL_EXPORTER_OTLP_ENDPOINT",
         "OTEL_EXPORTER_OTLP_AUTHORIZATION"
       ],
-      "openlupPlatformRange": "^1.4.0",
-      "testedAgainstPlatformVersion": "1.6.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "observability/otel-otlp/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:c9164a21eac2e2beff1dc1b801ab013b8dd4f2e51c19de2b67c00d1985fb13c3",
-        "recipe.json": "sha256:6489f3b806f22bcb5ec2cd2ba0966cfe7bec7a69238aa9acc95eb742dbaadc00",
+        "recipe.json": "sha256:5878014f05b3e2643148c24676fd2c74a1bf761fe8748b81e2006c56a2319828",
         "server/adapter.ts": "sha256:d36f985129b8ae9e70f3bcf05d9c78a8a025f1790e56b9d7767b6072331c9b6a",
         "server/client-contract.ts": "sha256:258d74261cdf92ccb66e00a4e5483c77c5f8c450ee04ed94d521d3414c48a0ae",
         "server/index.ts": "sha256:3ecce965be3d44d3c0e41548924bf11d3a75b9f83a03f879e4a2a4895b649aa6",
-        "tests/conformance.test.ts": "sha256:0091a3cea8f5c1b1427e5484eadb3cf4c05b7fa5b496a62041dfe10fdf75e512",
+        "tests/conformance.test.ts": "sha256:b05465e48eabb14a0d573127b507049114500a6e7df71a9777abaabf07df99a4",
         "tests/fixtures.ts": "sha256:850bc241cf95de56b9ec593d9015c836882236f0033ef4f481922ab454523289",
         "tests/mount-proof.test.ts": "sha256:b18163d12d165875cc74aa10348c19c1ed5ce35472db7e7af28c3aef79e653a4"
       }
@@ -1423,14 +1423,14 @@
         "ADYEN_HMAC_KEY_HEX",
         "ADYEN_CLIENT_KEY"
       ],
-      "openlupPlatformRange": "^1.8.0",
-      "testedAgainstPlatformVersion": "1.8.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "payments/adyen/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:c7f266e6788b0a8f096a48fc0cc8cbfa26cc5afa3fd6901a88fd46c88aeea776",
         "browser/csp.json": "sha256:cc1726122987a9b944cb11fc994cef55d138cadc9ec263efb5df3c80a62bd261",
         "browser/index.ts": "sha256:e02f48cbf74dd0128e68451b9cc34f2408da5ef287493e120d775df8224f0db9",
-        "recipe.json": "sha256:89675b7c4434c9b6d076a4bde3ed194559289dbf33678618ca5600ad01321ab8",
+        "recipe.json": "sha256:5a2557e731b0eedb0c6767723a74b8cf407878961285ee232b6a182114fbf1d1",
         "server/adapter.ts": "sha256:a7a682003271727c6cfdd44bb96ce2b3a335d06020cbe8d2e45363b22b85a904",
         "server/client-contract.ts": "sha256:91201a21e3a4c7fc5ba0a6ef2b8af6c7737aa0bf467b4787170b9854e85bff6d",
         "server/index.ts": "sha256:7d7156b22b5125417d08b89d14163f8a3d20f6bc05fb51e16b710e28c4ed91cc",
@@ -1482,12 +1482,12 @@
         "BRAINTREE_PRIVATE_KEY",
         "BRAINTREE_MERCHANT_ACCOUNT_ID"
       ],
-      "openlupPlatformRange": "^1.8.0",
-      "testedAgainstPlatformVersion": "1.8.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "payments/braintree/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:620606d2f177e0ff12c2e3356296c561193c549292fdd4bbe47f5c437f80e521",
-        "recipe.json": "sha256:9648c760993044a3136ecd6a9a274cded726d61f7ebe4ffbf79147ee60f1d01e",
+        "recipe.json": "sha256:7956697c9cfa1f2d2fa4b4361b3a08849ff0b1b6fe4184b11824691fc0e08ee2",
         "server/adapter.ts": "sha256:48b95227e1c5b42dd271fddfc6dc587eff368abb662dea50760d6c0bd5119a88",
         "server/client-contract.ts": "sha256:a7a2b4cc98a35aa38d005960990065e5e2e00214fa99d542c9730591d470d41d",
         "server/index.ts": "sha256:4293b6d53eae582caba9cffec55f0ecabb9c926af2513fa0272f26f1de936bec",
@@ -1535,17 +1535,17 @@
         "KLARNA_API_PASSWORD",
         "KLARNA_REGION"
       ],
-      "openlupPlatformRange": "^1.8.0",
-      "testedAgainstPlatformVersion": "1.8.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "payments/klarna/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:2491d86c8df122cda365e9443143a4b961fa692e2325e74dc11b5207cf67ef80",
-        "recipe.json": "sha256:2d697ee23fdbca8c7d87776b4b4f5519da3e6efac08ed70b45bafb58842c9306",
+        "recipe.json": "sha256:1f693f846ee32168e16d3565a443024e7affb18c8e16ebbaa08b4b82d038b8bb",
         "server/adapter.ts": "sha256:de8605b0c494754c91701742dbda5d37043506b78ccdbb9234a81ce07d44fa40",
         "server/client-contract.ts": "sha256:da8ee8a6f7c361e6c8b6873b2d022cdc257684e334c96d3e25e7d71d477f4731",
         "server/index.ts": "sha256:3104c7edaa43c1993bce527056dae3ab83373c3babb6eef2b13c62c6d494e412",
         "server/webhook.ts": "sha256:dccbc37e16fa9c13c6eb0d61e6b5e5140063b881f2fb06f8e901511cdcbc3985",
-        "tests/conformance.test.ts": "sha256:df31ad9789ec77c2744fea757e1aa030a95cb2927cfd52ab886e6c5b19fda484",
+        "tests/conformance.test.ts": "sha256:97912944ee8743f3a327728e404951d4410ae7cb277fa396f004a0117945c9d4",
         "tests/fixtures.ts": "sha256:92a3fb299fcb9b70728bcbb3ee86ab676194ba3faeca36b7ea8d1da71d7ba936",
         "tests/mount-proof.test.ts": "sha256:fe53cba96670a8974b67b97d0c26714cb1ec87a552833e691acffa545089bd24"
       }
@@ -1588,12 +1588,12 @@
       "credentialKeys": [
         "MOLLIE_API_KEY"
       ],
-      "openlupPlatformRange": "^1.3.0",
-      "testedAgainstPlatformVersion": "1.6.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "payments/mollie/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:86b6fbf8b98a622f78a72d198afa41d392f890c269ffb9d5080d9205c0775bab",
-        "recipe.json": "sha256:1278361eedb4406c14be9c1eb57bb66c1fb680df98c07638632b02847d2e2955",
+        "recipe.json": "sha256:ad234287052f4d344a11b08886a59487345f439ed528a89232a213d6d5467c73",
         "server/adapter.ts": "sha256:6fdeb9ffdce9230124cacf7bb7d51581b0437f666cf172dba7d08c842b2850ba",
         "server/client-contract.ts": "sha256:44e658e3244968a2cca2d4125ccef2f2b7f26c01e54f127798c9abe733cf84e0",
         "server/index.ts": "sha256:7577afbeb034659f0eb111d043970ef8bce2cdf29f854e278ff77ec5b1a1ca8a",
@@ -1643,12 +1643,12 @@
         "PAYPAL_CLIENT_SECRET",
         "PAYPAL_WEBHOOK_ID"
       ],
-      "openlupPlatformRange": "^1.4.0",
-      "testedAgainstPlatformVersion": "1.6.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "payments/paypal/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:db2f8cce280da35b807b2997f5790151622d1ffb8c5234a76449e78416dafc9f",
-        "recipe.json": "sha256:56a9016c2d2a2919f22a32107b990d2e873cd9cfdd1dd8493dc23f49dad631e3",
+        "recipe.json": "sha256:e47219918cbe3277e63b91ddce421d9780f0ac02e66858a3bb481d5ad1eb2e35",
         "server/adapter.ts": "sha256:4926b18a4930964eb44ce7ac50d6811600f41fcf4e768542b8df6dab1658253c",
         "server/client-contract.ts": "sha256:895eeced5aeb08b328668289048426a76b600acca75e44d3e80490c85aadc282",
         "server/index.ts": "sha256:f576557bc1cbfe78df476933da56ebfa9adc79a842b72498d0a5547e236a2eb1",
@@ -1696,12 +1696,12 @@
         "SQUARE_LOCATION_ID",
         "SQUARE_WEBHOOK_SIGNATURE_KEY"
       ],
-      "openlupPlatformRange": "^1.7.0",
-      "testedAgainstPlatformVersion": "1.7.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "payments/square/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:28d5c2e249ab680b5c0f633d5d56ce6978deaab77d926aa1069ffb78a3d18afe",
-        "recipe.json": "sha256:184b16354196b2ec5afda1e104582a4fe17517a370fbf65298604917c465ae52",
+        "recipe.json": "sha256:e0f5b09a4d09badbae9a73fc5f32b71543fa2a0ca5270e2d18d24548c794cb21",
         "server/adapter.ts": "sha256:d5ba7e3e54400e9d53f3261fce3ff62fe9ea0f0300b20929865618367a7207bb",
         "server/client-contract.ts": "sha256:e536ffe40f013a3be0facafaaca311189bf54c018f36882dff809f28cd7de0ec",
         "server/index.ts": "sha256:526f97a50e3cb788ccb281676397e95bf6aa8845ecbeb4269cf1aaa3d7540bdd",
@@ -1745,17 +1745,17 @@
         "LOOP_RETURNS_API_KEY",
         "LOOP_RETURNS_WEBHOOK_SECRET"
       ],
-      "openlupPlatformRange": ">=1.9.0 <2.0.0",
-      "testedAgainstPlatformVersion": "1.9.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "returns/loop-returns/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:20f0ac1d9e4a46f7f47bd2ce6615c314bbe927a6afa38e3e6a405bec7a22cdc1",
         "README.md": "sha256:57bb4049fa1a2e35d1121875276904a8d9705b72268329517c9986383c03a510",
-        "recipe.json": "sha256:925a1c0f82f0a3df00e11f2e693b83aa2b6d802814c0d1854e5b1936924c1bfa",
+        "recipe.json": "sha256:666a29de77c938ec3ab8537de1df34fbf95f9446613c7d25110bbab6df922862",
         "server/adapter.ts": "sha256:80eba48465590558e96ffda5445ff4b9419f0b8123b3072d030fe23102370f41",
         "server/client-contract.ts": "sha256:559b9b4f3c08de0f1d6eaf1d08c971a10c8a98ab5ce439d77541e222beac8f03",
         "server/index.ts": "sha256:46f3b1137de49d5cd6e223bd508bd920ed910d525ea836432dac6feceadf0b64",
-        "tests/conformance.test.ts": "sha256:250ab7c0692fc9e6832804b5d15fe0b6de990eb1f838e4fa6a0787e3ce0ef43c",
+        "tests/conformance.test.ts": "sha256:217a02ab57e22a2cfaea0d587cddb2962ae32718a959d3c1d90f5f073efca3eb",
         "tests/fixtures.ts": "sha256:9ab2276680e6ffd46dec34f1459891b7368dbe4a9bf4889ac7bef2aeb21e7d4f",
         "tests/mount-proof.test.ts": "sha256:74e143a8a11be1ccfc4d4cef13fad6b3a8476d5f48851641c447b54e75026b45"
       }
@@ -1794,17 +1794,17 @@
         "CHARGEFLOW_API_KEY",
         "CHARGEFLOW_WEBHOOK_SECRET"
       ],
-      "openlupPlatformRange": ">=1.9.0 <2.0.0",
-      "testedAgainstPlatformVersion": "1.9.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "risk/chargeflow/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:4c74c41a871dc50305db1dce68db8528ab1a71cf761a5837d7b808c14e72fbde",
         "README.md": "sha256:eb720b6f52eff6ddbbe1bdc8008a5d475bb0fccb20258cbdd1159044475be67a",
-        "recipe.json": "sha256:f6e808df8387ea2f7ec89fb2ec3cb09193f31b0e533a18c3bbcdf475c922f817",
+        "recipe.json": "sha256:f0559f80b750bd107eae783533fbb7ae520de5b65ac02044b8b078163ab5ade8",
         "server/adapter.ts": "sha256:aa23c0d19d5832272c5f7ca7d5ca49b793a2e219cc3ba7f9f8d82fcac81101b8",
         "server/client-contract.ts": "sha256:412ca57709def3ccc195c798cca0c2e526195010371296c9e922755d69e053b3",
         "server/index.ts": "sha256:17d1eccdd1d275f8257529e5de90a8e92687c5ee6d3ec1a54501d00087fca4af",
-        "tests/conformance.test.ts": "sha256:9c7b399770659bdf110cf3d95becfeda5403cde7d062cec72aba59713366d687",
+        "tests/conformance.test.ts": "sha256:2326dc17a67c87a8be58741096519faf2f89a034e80fd20d30ef55f220e5d5fd",
         "tests/fixtures.ts": "sha256:7fd69173bb8e97ea55f30bc9ea228f54c2ac19406483dc251380e1694050f732",
         "tests/mount-proof.test.ts": "sha256:d8cd76f2d417243f16a83ecf414d2d54e512d75aceeec32af87ee2f445fa939d"
       }
@@ -1844,17 +1844,17 @@
         "SIGNIFYD_API_KEY",
         "SIGNIFYD_WEBHOOK_SECRET"
       ],
-      "openlupPlatformRange": ">=1.9.0 <2.0.0",
-      "testedAgainstPlatformVersion": "1.9.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "risk/signifyd/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:18b93be6142c8c919d591c2116dc84aa642c724fd631dab2db78c4688c029dd7",
         "README.md": "sha256:da057c480acfcc850ffb8dfcd323bdda0d0c1aaed1d9ccc60fa290cdd00fe321",
-        "recipe.json": "sha256:2ad147dcdccd23b019c704835ea287154141607e44062f70b325c96fe47ab6d1",
+        "recipe.json": "sha256:a67420539da102227e4eaaa8e1ac8e08c3472a5e9e80e0b38977ba2f485455cc",
         "server/adapter.ts": "sha256:48d053976760532fa249564265b6b117db3836c20b6a6b555511b8459b6c2c01",
         "server/client-contract.ts": "sha256:0fef481b7fce8e48ed833cb7647a65d29df478e212e68133f3b514edbe539693",
         "server/index.ts": "sha256:225d1d0dd8e1c283406b4315f7e00c19ae5e144a0fc2db47627f83a5b0b11bfa",
-        "tests/conformance.test.ts": "sha256:88aacf455192d40492646a4725ac28a09064308a812ebcaefd56a6070bd44c80",
+        "tests/conformance.test.ts": "sha256:40d11ed1cfe5e48d5620593011ea5fcd9dd741453222f40b12844119fcbb433d",
         "tests/fixtures.ts": "sha256:62323cd945b3daef16a0cd8503d9439091f7a298260b36a14ac21259500f70cd",
         "tests/mount-proof.test.ts": "sha256:8a07942511f3eb28513efe6521dc31c4492bd92c38800112ebd1591bd3c52380"
       }
@@ -1892,12 +1892,12 @@
         "DHL_API_SECRET",
         "DHL_ACCOUNT_NUMBER"
       ],
-      "openlupPlatformRange": "^1.8.0",
-      "testedAgainstPlatformVersion": "1.8.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "shipping/dhl/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:ba4c5041b557f72c911712e3ef3feed4f941262cdbc3a210791ca2cb0f625382",
-        "recipe.json": "sha256:1746128520596da8eb725aa863fccaac68bdce7b223783ab7dd296ad7148e5ba",
+        "recipe.json": "sha256:f8d1b343d27450048943c422fe26648a4bcdfe2da12d8d3d65391b3b26d37977",
         "server/adapter.ts": "sha256:de01896219aedf0a758d241163fa114ac44fb585f3c36a387a438ae222f6206a",
         "server/client-contract.ts": "sha256:acd6d38c9d2c05b54e2074460a202cec5cb9c02eedc948f1127677454ec62552",
         "server/index.ts": "sha256:a0d1a9b123603218116fabc77066683fbb3331ddc00fad6066b3c20e97d40c9a",
@@ -1936,12 +1936,12 @@
         "DPD_API_KEY",
         "DPD_ACCOUNT_NUMBER"
       ],
-      "openlupPlatformRange": "^1.8.0",
-      "testedAgainstPlatformVersion": "1.8.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "shipping/dpd/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:a0fd8b600d09814046ffed9833d707c4eb0e43e7341361ed3a79d89a7cc398f6",
-        "recipe.json": "sha256:f96c73b6cef1293f38f0a5a56eddb31681ee3dff95247203e8ee74e44fdccc1e",
+        "recipe.json": "sha256:ece93d6e6efd19a89771bdac3f6d9c7be0a3114e93db594a0a22602cde9813f2",
         "server/adapter.ts": "sha256:be71ed0fa3fd7308106719910a78c4b0ca46288302bd979088d789d0fbfc9832",
         "server/client-contract.ts": "sha256:5743f1444172381fca33d08caa694da1321d49720378b7cd0dcdaaab6f83cad1",
         "server/index.ts": "sha256:7434b3a1fbc9ccdb3dc90e951aa9dfef04a5964910343b23e829bfbaa9e7bbcf",
@@ -1981,12 +1981,12 @@
       "credentialKeys": [
         "EASYPOST_API_KEY"
       ],
-      "openlupPlatformRange": "^1.4.0",
-      "testedAgainstPlatformVersion": "1.6.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "shipping/easypost/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:8f5090b337543826aeb8fcb5db5dab479fc4941fc6154eb620af41c0944dbdc6",
-        "recipe.json": "sha256:4858862df0705f24028393df470000ee152740ef8bbc657fde4575f79e9d0bbb",
+        "recipe.json": "sha256:1f27ec5afc40b8b906b076d854040271aa5049e332920daa6584bea549beb8dc",
         "server/adapter.ts": "sha256:b0dd0575709d17f5fd7d8cdba7861e2b4b794851e6b690d3eaa6958106f0dedd",
         "server/client-contract.ts": "sha256:d8b3639a934143cac7208dab02c1a58b4d20c52d8ddead0f34cf46967e849475",
         "server/index.ts": "sha256:fc3b344379ff535b43d9c5046b2017af92b3e5062b8127b5007f29fcc44cf7e3",
@@ -2029,12 +2029,12 @@
         "FEDEX_CLIENT_SECRET",
         "FEDEX_ACCOUNT_NUMBER"
       ],
-      "openlupPlatformRange": "^1.7.0",
-      "testedAgainstPlatformVersion": "1.7.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "shipping/fedex/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:9b3e095245874020b0e88cd27ed0fa95414467f9a0dcb08be0cd9f3eaadf9a0e",
-        "recipe.json": "sha256:950291333f91913009cdf354eccb99d128b38a2e319eb0532f8953830585165d",
+        "recipe.json": "sha256:07e3400832c481c67f6cad32f43c152492ab1b852a226a1a37a04f65a50b823b",
         "server/adapter.ts": "sha256:4aa3a1b84ffe21ba03b14b8226051dc901fd6386720b035735c2a5c8e30adf18",
         "server/client-contract.ts": "sha256:da60be1e06f68f5dad2db3538fe86e0d00d415b3e56a4b569865acb2c386ddba",
         "server/index.ts": "sha256:ea19753852505026d665ba0b9a39825862371bbecb770431502f78b1395159bc",
@@ -2075,12 +2075,12 @@
         "INPOST_API_TOKEN",
         "INPOST_ORGANIZATION_ID"
       ],
-      "openlupPlatformRange": "^1.8.0",
-      "testedAgainstPlatformVersion": "1.8.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "shipping/inpost/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:078f5ca3be4224d4019117ec5c0668921a038e4d558b069ce0225df2e1c13dd0",
-        "recipe.json": "sha256:90319015387b7ec447d16e1edcce85d3de8b31a3aaa2410b2161daa53838699a",
+        "recipe.json": "sha256:9cb8ccc3a147e475aba28c97935f974285a1389506c47dab364b99d53ed16f6b",
         "server/adapter.ts": "sha256:b8fdc66e67d2bf9a0c1910977a50ded3b1df225033c41cd2f9298fdca89f93ac",
         "server/client-contract.ts": "sha256:65331f8e390094e851213f5209aa4aec924d41796c9802853c761ba9d9c293c3",
         "server/index.ts": "sha256:0aecc265ce3738b17323302a8a8b080c3054e9b0f863bfea04b99bd634e50547",
@@ -2121,12 +2121,12 @@
       "credentialKeys": [
         "SHIPENGINE_API_KEY"
       ],
-      "openlupPlatformRange": "^1.4.0",
-      "testedAgainstPlatformVersion": "1.6.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "shipping/shipengine/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:74ae7b6df2c3e0ef85fab680cb79074cf429db835cea3d2cb2b145a9e4f734f4",
-        "recipe.json": "sha256:d780aff2a4ccc46c7181deaf13e544600c0457ab4d4392a20393fc65b84a7e23",
+        "recipe.json": "sha256:813e66b4dfe89f072082b162ae4eed3201104df78ee6b32f2ff13e1c6cfcbc2f",
         "server/adapter.ts": "sha256:686522e8efd332c16866d79ba3bcb69c8b77d67dcf7db0ff1d2e44f07f87b602",
         "server/client-contract.ts": "sha256:414117648ee2064edef948bca5f5eda6d634e2b074d6677903fc861a37fc6e27",
         "server/index.ts": "sha256:f0332054328e607da1134ff4b8602add6ef6e2f4b3eea9668642e157e7f937ff",
@@ -2169,12 +2169,12 @@
         "UPS_CLIENT_SECRET",
         "UPS_ACCOUNT_NUMBER"
       ],
-      "openlupPlatformRange": "^1.7.0",
-      "testedAgainstPlatformVersion": "1.7.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "shipping/ups/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:a08ab7ddde98e0690cb39aa74024544908a2ef0db53679d9bc2da0ce4a1eddc9",
-        "recipe.json": "sha256:9dae4a586d44d605453988715e2b9a8c5a66e30f4a5306577eacee5973db6f78",
+        "recipe.json": "sha256:15e00989c1cb3512decb68afe581ca7084913cee85f1b67483cfbe3e9463af13",
         "server/adapter.ts": "sha256:64837e0642351340a39b8b14ebf9826a06f7924d59283ded660783b9faa9388b",
         "server/client-contract.ts": "sha256:43ba100b7b47902b2925c3d340ac933e3da79fd4ac9b18390c71a73d1f0ea446",
         "server/index.ts": "sha256:b00ba927dcbd61397d70dbd66e415f61303ae2a270832b1685141eaa295b5a06",
@@ -2213,12 +2213,12 @@
         "USPS_CLIENT_ID",
         "USPS_CLIENT_SECRET"
       ],
-      "openlupPlatformRange": "^1.4.0",
-      "testedAgainstPlatformVersion": "1.6.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "shipping/usps/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:57cd55e7aea6e0e4a82da3279c8b251cdf9aa7bf6620d6b67215975c8ff4b049",
-        "recipe.json": "sha256:1ce719160605948e72cdb0f9c00fc76b7d7abe63c7eb0861d8b0455d66c45abb",
+        "recipe.json": "sha256:7955aed208d6c61a963e675987bafddc91ea7294f61712876a9a6035c8fb3b9b",
         "server/adapter.ts": "sha256:7e51026c74c10840d3d8bdecc11642507c54aef1c704e9a0a34ce5c322857618",
         "server/client-contract.ts": "sha256:f2de603ef4064847758028537edfc9866508af7b42dbf598d8cbd584a63132a9",
         "server/index.ts": "sha256:5d329f7ab06de162d7789a0e8898e1476b7161cca57d95626769591225861b6f",
@@ -2264,17 +2264,17 @@
         "GORGIAS_API_KEY",
         "GORGIAS_WEBHOOK_SECRET"
       ],
-      "openlupPlatformRange": ">=1.9.0 <2.0.0",
-      "testedAgainstPlatformVersion": "1.9.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "support/gorgias/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:cba85fa77696b11bd182d31296eac1b0621fcd9adc7bef8da53169308256f970",
         "README.md": "sha256:953f64517edae44a1c31bb5e79eee289822d4cbf3c870106de564f9686b7a491",
-        "recipe.json": "sha256:fe36de83c086d490fd144dd887d294a1992647bfd18a52fc245756800c66d932",
+        "recipe.json": "sha256:f21f9a41ce208dd354e18fb74894357744f51d839d0e057f1a21ffb5cba3ba5f",
         "server/adapter.ts": "sha256:7f7895bbd8755cf9a0948abe3472e47f79fb58bc7eb65b95ed0e3043d6ac6d30",
         "server/client-contract.ts": "sha256:7415b2c362af5f5dced0b6c5193dc82dfe315c5928727b6b59faa8ab4b59f32f",
         "server/index.ts": "sha256:5e4ddc0bd2f11daab668ef1d3c224dd89a49024b669ad03b8d771982e6b75a79",
-        "tests/conformance.test.ts": "sha256:e668683b2d40e22808f60884db671ae35c35476b61e57d8deda83445068abfd6",
+        "tests/conformance.test.ts": "sha256:f58d60184c803eac9ebb3677bb0146d7581ff8e80e3d377b170a60f5bce1181b",
         "tests/fixtures.ts": "sha256:4e145173b04201febd6cdf6c5f0aaadb89b5df1ba43c9f1e4d92cf8e68c332e9",
         "tests/mount-proof.test.ts": "sha256:e53325eed9850be98644dced187f4d178e26822061bcaba05781ffc47f08fb09"
       }
@@ -2317,12 +2317,12 @@
         "AVALARA_LICENSE_KEY",
         "AVALARA_COMPANY_CODE"
       ],
-      "openlupPlatformRange": "^1.3.0",
-      "testedAgainstPlatformVersion": "1.6.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "tax/avalara/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:b64f4e64a43ed97b57ab712d8f62b4a5da048b39ca228ed6a290b15c56c77ade",
-        "recipe.json": "sha256:e5ac6f93aed1e1267b8cc7739745e2c6e452b9372622a0c9cb6aba0679ba7167",
+        "recipe.json": "sha256:fcb5085b4df0d74b1fe6eb9dce2abb9ceeb84f6abef579a7e752daef8e6ebed0",
         "server/adapter.ts": "sha256:216656f0f0fbe7464cb5de8020aab4d66c89fd082e88f5b14c2aecdea9badd5d",
         "server/client-contract.ts": "sha256:dc15f164215ef81c7ab336e0377327b8b3aab297a79fd4c9dec09c354fc48ea1",
         "server/digests.ts": "sha256:835231457aeb565193657b8f3895317a19d754ca34e5eef2129b261491c50e5c",
@@ -2362,12 +2362,12 @@
       "credentialKeys": [
         "NUMERAL_API_KEY"
       ],
-      "openlupPlatformRange": "^1.7.0",
-      "testedAgainstPlatformVersion": "1.7.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "tax/numeral/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:7cbc1d1bd6154a0c50d873a5019b840ddf2053c6390316c9fe28ed9211ae9eb7",
-        "recipe.json": "sha256:6576e8bf26cd3240b4569955a9134876a604691b53cf9bc8bcca1666cd2e98c7",
+        "recipe.json": "sha256:8a3b442f157537242fcc7951f5ab320d1c3035476d31b235fa2f42e017b9cb62",
         "server/adapter.ts": "sha256:d6010ef14c4d16d41b0c452e74d5d220c3615b67003772047f25bfa5089bd72a",
         "server/client-contract.ts": "sha256:9d82ee575f245f3c656fc2e7c45992b9a9b85478a53db81f0d2c4257c7524e84",
         "server/digests.ts": "sha256:6da903c72360c82ac786d4b0aff20f426ffc1989bf1f4ddd955dcdf825557d6e",
@@ -2411,16 +2411,16 @@
         "AFTERSHIP_API_KEY",
         "AFTERSHIP_WEBHOOK_SECRET"
       ],
-      "openlupPlatformRange": "^1.8.0",
-      "testedAgainstPlatformVersion": "1.8.0",
+      "openlupPlatformRange": "^1.17.0",
+      "testedAgainstPlatformVersion": "1.17.0",
       "manifestPath": "tracking/aftership/recipe.json",
       "fileDigests": {
         "LIVE_QUALIFICATION.md": "sha256:49b143eb7c679630c0c32c7f94e192477c7e7bf4ba9e8bd086cf33adb0e42d30",
-        "recipe.json": "sha256:9245dfab59ec38d88ecd6f27874dce773fc254399cb4ba66b8cd091492f62e5a",
+        "recipe.json": "sha256:a196148cd995b2bb86b41cc9fe81ebfae3f6ee1ccee7bbcad22a8e886bc6dbb4",
         "server/adapter.ts": "sha256:29ab031436909a342da530ca39f003e0811fd01111e7d10ef9dafea85aea334f",
         "server/client-contract.ts": "sha256:d8080b888445433d19f9a886432d7d0d33edaa9eb479e85d2820be941f0391ee",
         "server/index.ts": "sha256:4f3e377486bc4d3bc902bffc9fc381499c1d8e413c8f52cef1e0e6f72f74039f",
-        "tests/conformance.test.ts": "sha256:a129a7c8e72bdf8f27a5e546d5706aa59d45f6974e3a9cfddfb835b373450627",
+        "tests/conformance.test.ts": "sha256:35f3d79c8aed71876d481d88c5396d166dfa1c276a9161725639a4299544e5a7",
         "tests/fixtures.ts": "sha256:a4fef28b4ad486d731567cb59ad4077eb63bb102ace88a6158c31b74fc64a205",
         "tests/mount-proof.test.ts": "sha256:235e06d40b7515f55e1526e0f8070a73aecf6e553079c3776dc90e4909a661da"
       }

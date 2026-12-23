@@ -22,8 +22,8 @@
     "recovery"
   ],
   "status": "experimental",
-  "openlupPlatformRange": "^1.3.0",
-  "testedAgainstPlatformVersion": "1.6.0",
+  "openlupPlatformRange": "^1.17.0",
+  "testedAgainstPlatformVersion": "1.17.0",
   "contractImports": [
     "@openlup/core/pricing",
     "@openlup/platform/catalog/contracts",

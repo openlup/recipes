@@ -21,8 +21,8 @@
     "credit-notes"
   ],
   "status": "verified",
-  "openlupPlatformRange": "^1.7.0",
-  "testedAgainstPlatformVersion": "1.7.0",
+  "openlupPlatformRange": "^1.17.0",
+  "testedAgainstPlatformVersion": "1.17.0",
   "contractImports": [
     "@openlup/platform/accounting",
     "@openlup/platform/accounting/contracts",

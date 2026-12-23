@@ -442,8 +442,8 @@ describe("support/gorgias — Stages 1 & 2 conformance", () => {
     expect(manifest.domain).toBe("support");
     expect(manifest.providerKind).toBe("gorgias");
     expect(manifest.status).toBe("exemplar");
-    expect(manifest.openlupPlatformRange).toBe(">=1.9.0 <2.0.0");
-    expect(manifest.testedAgainstPlatformVersion).toBe("1.9.0");
+    expect(manifest.openlupPlatformRange).toBe("^1.17.0");
+    expect(manifest.testedAgainstPlatformVersion).toBe("1.17.0");
     expect(manifest.sdkPolicy).toBe("zero-dep-fetch");
     expect(manifest.egressOrigins).toEqual(["https://{subdomain}.gorgias.com"]);
     expect(manifest.webhookAuth).toBe("hmac-sha256-raw");

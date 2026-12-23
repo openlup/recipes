@@ -280,8 +280,8 @@ describe("analytics/meta-capi — Stages 1 & 2 conformance", () => {
     expect(validateRecipeManifest(manifest)).toEqual({ ok: true, errors: [] });
     expect(validateRecipeManifest({ ...manifest, unknownTopLevelKey: true }).ok).toBe(false);
     expect(manifest["status"]).toBe("exemplar");
-    expect(manifest["openlupPlatformRange"]).toBe("^1.8.0");
-    expect(manifest["testedAgainstPlatformVersion"]).toBe("1.8.0");
+    expect(manifest["openlupPlatformRange"]).toBe("^1.17.0");
+    expect(manifest["testedAgainstPlatformVersion"]).toBe("1.17.0");
     expect(manifest["staticCapabilities"]).toEqual(
       projectMetaCapiStaticCapabilities(META_CAPI_STATIC_CAPABILITIES),
     );
