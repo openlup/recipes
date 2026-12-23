@@ -61,9 +61,9 @@ jobs:
             RECIPE_DIRS=$(echo "$CHANGED_FILES" | awk -F/ 'NF>=3 {print $1"/"$2}' | sort -u | while read -r d; do [ -f "$d/recipe.json" ] && echo "$d"; done | tr '\n' ' ')
             if [ -n "$RECIPE_DIRS" ]; then
               echo "Running tests for changed recipes: $RECIPE_DIRS"
-              npx vitest run $RECIPE_DIRS scripts/tests/generate-index.test.ts
+              npx vitest run $RECIPE_DIRS scripts/tests/generate-index.test.ts scripts/tests/starter-seams.test.ts
             else
               echo "No recipe directories changed — running catalog script tests."
-              npx vitest run scripts/tests/generate-index.test.ts
+              npx vitest run scripts/tests/generate-index.test.ts scripts/tests/starter-seams.test.ts
             fi
           fi

@@ -127,9 +127,9 @@ Machine-readable index: [index.json](index.json) · Platform version matrix: [co
 
 **In the Starter** says what the OpenLup starter store (`examples/neutral-store`) does with the recipe's seam:
 
-- `called`: the starter calls the seam. Return the recipe's adapter from it.
-- `refused`: the starter has the seam but stops at startup when you fill it. To use the recipe, add the provider work to your own host. For email, the starter offers only `createOwnedTestEmailTransport`, which sends in test mode to one approved recipient and does not take the recipe's transport.
-- `host-composed`: the starter has no such seam. The file and symbol are suggested names; your own host must import and call them.
+- `called`: the starter calls the seam. Connect a payment adapter through `ownedPaymentAdapters` in `owned/payment-rail.ts`, and a tax adapter through `taxQuoteAdapter` in `owned/tax-adapter.ts`. Use a shipping rate adapter inside `createQuoteShipping`, which still returns the store's own shipping quote.
+- `refused`: the starter has the seam, but with a database it stops at startup when you fill it. To use the recipe, call its adapter from `storeOperations` or `storeJobs` in `owned/host-mount.ts`, or compose your own host. For email, the starter offers only `createOwnedTestEmailTransport`, which sends in test mode to one approved recipient and does not take the recipe's transport.
+- `host-composed`: the starter has no such seam. The file and symbol are suggested names. Call the adapter from `storeOperations` or `storeJobs` in `owned/host-mount.ts`, or compose your own host.
 
 The [webhook path](AGENTS.md#starter-seams) that a recipe suggests is one that the starter accepts. You still add the route and its handler to `providerWebhookRoutes` in `owned/host-mount.ts`, except for the mounted payment rail.
 

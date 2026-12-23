@@ -27,7 +27,7 @@ Provider Recipes are small, zero-SDK (or structurally injected), source-owned ad
 
 ## Starter Seams
 
-The starter calls only `createOwnedPaymentRail`, `createQuoteShipping` and `createOwnedTaxQuoteAdapter`. It stops at startup when `createOwnedFulfillmentRegistry`, `createOwnedEmailTransport` or `createOwnedInvoiceProvider` is filled. Every other seam in the matrix is a suggested name for a file that the adopter's own host must import and call. The [catalogue](README.md#all-49-recipes) marks each recipe `called`, `refused` or `host-composed`, and `scripts/tests/starter-seams.test.ts` checks the marks.
+Of the seams that recipes name, the starter calls only `createOwnedPaymentRail`, `createQuoteShipping` and `createOwnedTaxQuoteAdapter`. With a database it stops at startup when `createOwnedFulfillmentRegistry`, `createOwnedEmailTransport` or `createOwnedInvoiceProvider` is filled. Every other seam in the matrix is a suggested name: the adopter calls the adapter from `owned/host-mount.ts` or from their own host. For email the starter also calls `createOwnedTestEmailTransport`, for test mail only; no recipe names it. The [catalogue](README.md#all-49-recipes) marks each recipe `called`, `refused` or `host-composed`, and `scripts/tests/starter-seams.test.ts` checks the marks.
 
 Set `wiring.webhookRoute.suggestedPath` to `/api/webhooks/<provider>`, with the name of the recipe's directory. The starter refuses any other shape.
 
