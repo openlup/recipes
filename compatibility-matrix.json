@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+  "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
   "recipes": {
     "accounting/netsuite": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.7.0": {
           "status": "verified",
@@ -73,6 +73,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -139,12 +143,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "accounting/quickbooks-online": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.7.0": {
           "status": "verified",
@@ -213,6 +221,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -279,12 +291,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "accounting/sage-intacct": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.7.0": {
           "status": "verified",
@@ -353,6 +369,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -419,12 +439,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "accounting/xero": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.7.0": {
           "status": "verified",
@@ -493,6 +517,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -559,12 +587,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "accounting/zoho-books": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.7.0": {
           "status": "verified",
@@ -633,6 +665,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -699,12 +735,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "address/lob": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.8.0": {
           "status": "verified",
@@ -769,6 +809,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -831,12 +875,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "analytics/google-conversions": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.8.0": {
           "status": "verified",
@@ -901,6 +949,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -963,12 +1015,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "analytics/meta-capi": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.8.0": {
           "status": "verified",
@@ -1033,6 +1089,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -1095,12 +1155,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "analytics/posthog": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.8.0": {
           "status": "verified",
@@ -1165,6 +1229,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -1227,12 +1295,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "analytics/segment": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.8.0": {
           "status": "verified",
@@ -1297,6 +1369,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -1359,12 +1435,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "analytics/tiktok-events": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.8.0": {
           "status": "verified",
@@ -1429,6 +1509,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -1491,12 +1575,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "channels/shopify": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.7.0": {
           "status": "verified",
@@ -1565,6 +1653,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -1631,12 +1723,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "communications/customerio": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.8.0": {
           "status": "verified",
@@ -1701,6 +1797,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -1763,12 +1863,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "communications/omnisend": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.8.0": {
           "status": "verified",
@@ -1833,6 +1937,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -1895,12 +2003,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "communications/postmark": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.7.0": {
           "status": "verified",
@@ -1969,6 +2081,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -2035,12 +2151,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "communications/postscript": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.8.0": {
           "status": "verified",
@@ -2105,6 +2225,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -2167,12 +2291,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "communications/twilio": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.8.0": {
           "status": "verified",
@@ -2237,6 +2365,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -2299,12 +2431,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "company-identity/ceidg": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.8.0": {
           "status": "verified",
@@ -2369,6 +2505,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -2431,12 +2571,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "company-identity/vies-vat": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.8.0": {
           "status": "verified",
@@ -2501,6 +2645,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -2563,12 +2711,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "fulfillment/amazon-mcf": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.7.0": {
           "status": "verified",
@@ -2637,6 +2789,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -2703,12 +2859,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "fulfillment/extensiv": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.7.0": {
           "status": "verified",
@@ -2777,6 +2937,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -2843,12 +3007,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "fulfillment/flexport": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.7.0": {
           "status": "verified",
@@ -2917,6 +3085,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -2983,12 +3155,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "fulfillment/shipbob": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.7.0": {
           "status": "verified",
@@ -3057,6 +3233,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -3123,12 +3303,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "fulfillment/shiphero": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.7.0": {
           "status": "verified",
@@ -3197,6 +3381,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -3263,12 +3451,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "fulfillment/shipmonk": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.7.0": {
           "status": "verified",
@@ -3337,6 +3529,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -3403,12 +3599,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "invoicing/fakturownia": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.8.0": {
           "status": "verified",
@@ -3473,6 +3673,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -3535,12 +3739,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "observability/axiom": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.7.0": {
           "status": "verified",
@@ -3609,6 +3817,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -3675,12 +3887,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "observability/otel-otlp": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.7.0": {
           "status": "verified",
@@ -3749,6 +3965,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -3815,12 +4035,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "payments/adyen": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.7.0": {
           "status": "verified",
@@ -3889,6 +4113,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -3955,12 +4183,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "payments/braintree": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.7.0": {
           "status": "verified",
@@ -4029,6 +4261,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -4095,12 +4331,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "payments/klarna": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.8.0": {
           "status": "verified",
@@ -4165,6 +4405,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -4227,12 +4471,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "payments/mollie": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.7.0": {
           "status": "verified",
@@ -4301,6 +4549,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -4367,12 +4619,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "payments/paypal": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.7.0": {
           "status": "verified",
@@ -4441,6 +4697,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -4507,12 +4767,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "payments/square": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.7.0": {
           "status": "verified",
@@ -4581,6 +4845,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -4647,12 +4915,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "returns/loop-returns": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.9.0": {
           "status": "verified",
@@ -4713,6 +4985,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -4771,12 +5047,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "risk/chargeflow": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.9.0": {
           "status": "verified",
@@ -4837,6 +5117,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -4895,12 +5179,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "risk/signifyd": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.9.0": {
           "status": "verified",
@@ -4961,6 +5249,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -5019,12 +5311,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "shipping/dhl": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.8.0": {
           "status": "verified",
@@ -5089,6 +5385,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -5151,12 +5451,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "shipping/dpd": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.8.0": {
           "status": "verified",
@@ -5221,6 +5525,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -5283,12 +5591,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "shipping/easypost": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.7.0": {
           "status": "verified",
@@ -5357,6 +5669,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -5423,12 +5739,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "shipping/fedex": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.7.0": {
           "status": "verified",
@@ -5497,6 +5817,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -5563,12 +5887,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "shipping/inpost": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.8.0": {
           "status": "verified",
@@ -5633,6 +5961,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -5695,12 +6027,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "shipping/shipengine": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.7.0": {
           "status": "verified",
@@ -5769,6 +6105,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -5835,12 +6175,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "shipping/ups": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.7.0": {
           "status": "verified",
@@ -5909,6 +6253,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -5975,12 +6323,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "shipping/usps": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.7.0": {
           "status": "verified",
@@ -6049,6 +6401,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -6115,12 +6471,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "support/gorgias": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.9.0": {
           "status": "verified",
@@ -6181,6 +6541,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -6239,12 +6603,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "tax/avalara": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.7.0": {
           "status": "verified",
@@ -6313,6 +6681,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -6379,12 +6751,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "tax/numeral": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.7.0": {
           "status": "verified",
@@ -6453,6 +6829,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -6519,12 +6899,16 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     },
     "tracking/aftership": {
       "status": "verified",
-      "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147",
+      "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02",
       "byPlatformVersion": {
         "1.8.0": {
           "status": "verified",
@@ -6589,6 +6973,10 @@
         "1.25.0": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26.0": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       },
       "byPlatformMinor": {
@@ -6651,6 +7039,10 @@
         "1.25": {
           "status": "verified",
           "verifiedCommitSha": "5909c8bdaa59e3726a58a4deee9ea8a2a3911147"
+        },
+        "1.26": {
+          "status": "verified",
+          "verifiedCommitSha": "dbb47caea053ba8894f12eb3450f7782fd3a2d02"
         }
       }
     }
